@@ -1,12 +1,17 @@
 "use client";
 
 import { forwardRef } from "react";
-import Link from "next/link";
 import { ButtonProps, classes } from "./Button";
 
-type Ref = HTMLAnchorElement;
-type AllProps = React.ComponentPropsWithoutRef<"a"> & Omit<ButtonProps, "isLoading"> & { href: string };
-const LinkButton = forwardRef<Ref, AllProps>(function (
+type ButtonStyleProps = Omit<ButtonProps, "isLoading" | "type">;
+
+export type LinkButtonProps =
+  | (React.ComponentPropsWithoutRef<"a"> & ButtonStyleProps)
+  | (React.ComponentPropsWithoutRef<"button"> & ButtonStyleProps & { href?: undefined });
+
+type Ref = HTMLAnchorElement | HTMLButtonElement;
+
+const LinkButton = forwardRef<Ref, LinkButtonProps>(function (
   { className, preStyled = true, variation, href, children, iconButton = false, rounded = false, ...props },
   ref
 ) {
@@ -16,16 +21,28 @@ const LinkButton = forwardRef<Ref, AllProps>(function (
       ${!iconButton ? "min-w-6em" : ""}
   `;
 
+  if (typeof href === "string") {
+    return (
+      <a
+        ref={ref as React.ForwardedRef<HTMLAnchorElement>}
+        href={href}
+        className={`${preStyled ? cls : ""} ${className}`}
+        style={{ textDecoration: "none", ...(props as React.ComponentPropsWithoutRef<"a">).style }}
+        {...(props as React.ComponentPropsWithoutRef<"a">)}
+      >
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <a
-      ref={ref}
-      href={href}
+    <button
+      ref={ref as React.ForwardedRef<HTMLButtonElement>}
       className={`${preStyled ? cls : ""} ${className}`}
-      style={{ textDecoration: "none" }}
-      {...props}
+      {...(props as React.ComponentPropsWithoutRef<"button">)}
     >
       {children}
-    </a>
+    </button>
   );
 });
 

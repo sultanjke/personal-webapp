@@ -48,34 +48,31 @@ export default function ContactMe() {
             </li>
             <li>
               <Magnetic>
-                <GlassLinkButton accent href="mailto:s.mecheyev@outlook.com">
+                <GlassButton white target="_blank" href="mailto:s.mecheyev@outlook.com">
                   <Icon name="bf-i-ph-envelope-simple" className="-mb-0.2em" />
                   Email Me
-                </GlassLinkButton>
+                </GlassButton>
               </Magnetic>
             </li>
             <li>
               <Magnetic>
-                <GlassLinkButton target="_blank" href="https://github.com/sultanjke">
+                <GlassButton white target="_blank" href="https://github.com/sultanjke/">
                   <Icon name="bf-i-ph-github-logo" className="fs-lg -mb-0.2em" />
-                  GitHub
-                </GlassLinkButton>
+                </GlassButton>
               </Magnetic>
             </li>
             <li>
               <Magnetic>
-                <GlassLinkButton target="_blank" href="https://www.linkedin.com/in/mecheyev/">
+                <GlassButton white target="_blank" href="https://www.linkedin.com/in/mecheyev/">
                   <Icon name="bf-i-ph-linkedin-logo" className="fs-lg -mb-0.2em " />
-                  LinkedIn
-                </GlassLinkButton>
+                </GlassButton>
               </Magnetic>
             </li>
             <li>
               <Magnetic>
-                <GlassLinkButton target="_blank" href="https://t.me/mecheyev">
+                <GlassButton white target="_blank" href="https://t.me/mecheyev">
                   <Icon name="bf-i-ph-telegram-logo" className="fs-lg -mb-0.2em " />
-                  Telegram
-                </GlassLinkButton>
+                </GlassButton>
               </Magnetic>
             </li>
           </ul>
@@ -86,6 +83,8 @@ export default function ContactMe() {
 }
 
 function GlassButton({
+  href,
+  target,
   children,
   accent = false,
   white = false,
@@ -94,9 +93,49 @@ function GlassButton({
   children: React.ReactNode;
   accent?: boolean;
   white?: boolean;
-} & React.ComponentPropsWithoutRef<"button">) {
+} & (
+  | ({ href: string; target?: string } & Omit<React.ComponentPropsWithoutRef<"a">, "href" | "target" | "children">)
+  | ({ href?: undefined; target?: undefined } & React.ComponentPropsWithoutRef<"button">)
+)) {
+  if (typeof href === "string") {
+    const anchorProps = props as Omit<React.ComponentPropsWithoutRef<"a">, "href" | "target" | "children">;
+    return (
+      <LinkButton
+        href={href}
+        target={target}
+        {...anchorProps}
+        variation="outline"
+        preStyled={false}
+        className={`b-1 fw-500 cursor-pointer appearance-none underline-none text-center whitespace-nowrap leading-1em
+      focus-visible:outline-accent11
+      focus:outline-accent9
+      focus:outline-offset-3
+      focus:outline-1.5
+      items-center gap-3 lt-xs:!grid  xs:min-w-10 h-2.75em px-1em rd-0.5em block flex items-center justify-center
+      ${
+        white
+          ? "bg-white c-black hover:bg-gray-200 b-transparent"
+          : `!b-transparent relative !b-0 !rd-2 !bg-transparent  from-transparent bg-gradient-to-br ${
+              accent ? "to-accent3A hover:to-accent4A" : "to-base3A hover:to-base4A"
+            }`
+      }
+      transition ease duration-150ms relative group`}
+        style={{ gridTemplateColumns: "1em 1fr 1em" }}
+      >
+        {!white && (
+          <GradientBorderOverlay
+            direction="to bottom right"
+            from={accent ? "from-accent5A group:hover:from-accent6A" : "from-base5"}
+          />
+        )}
+        {children}
+      </LinkButton>
+    );
+  }
+
+  const buttonProps = props as React.ComponentPropsWithoutRef<"button">;
   return (
-    <Button
+    <LinkButton
       variation="outline"
       preStyled={false}
       className={`b-1 fw-500 cursor-pointer appearance-none underline-none text-center whitespace-nowrap leading-1em
@@ -114,7 +153,7 @@ function GlassButton({
       }
       transition ease duration-150ms relative group`}
       style={{ gridTemplateColumns: "1em 1fr 1em" }}
-      {...props}
+      {...buttonProps}
     >
       {!white && (
         <GradientBorderOverlay
@@ -123,7 +162,7 @@ function GlassButton({
         />
       )}
       {children}
-    </Button>
+    </LinkButton>
   );
 }
 
@@ -149,7 +188,7 @@ function GlassLinkButton({
       focus:outline-offset-3
       focus:outline-1.5
       items-center gap-3 lt-xs:!grid  xs:min-w-10 h-2.75em px-1em rd-0.5em block flex items-center justify-center
-      !b-transparent relative !b-0 !rd-2 !bg-transparent  from-transparent bg-gradient-to-br ${
+      !b-transparent relative !b-0 !rd-2 !bg-transparent from-transparent bg-gradient-to-br ${
         accent ? "to-accent3A hover:to-accent4A" : "to-base3A hover:to-base4A"
       }
       transition ease duration-150ms relative group`}
