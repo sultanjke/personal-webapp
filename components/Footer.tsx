@@ -13,7 +13,7 @@ const Footer = () => {
         <div className="max-w-page mx-auto">
           <div className="b-t-1 b-base4 mt-4 pt-8 pb-8 text-sm c-base11">
             <TextLoop className="text-xs text-zinc-500">
-              <span>© 2025 Sultan Mecheyev</span>
+              <span>© 2026 Sultan Mecheyev</span>
               <span>Build. Ship. Earn.</span>
             </TextLoop>
           </div>
