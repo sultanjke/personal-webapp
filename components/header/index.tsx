@@ -23,18 +23,22 @@ export default Header;
 
 function MobileHeader() {
   return (
-    <div className={` w-full max-w-page mx-auto grid `} style={{ gridTemplateColumns: "1fr auto 1fr" }}>
-      <div className="flex ">
-        <HamburgerButton />
-      </div>
-      <Link href="/" className="fs-sm fw-300 c-base11 tracking-wider font-display flex justify-center items-center">
+    <div className="w-full max-w-page mx-auto flex items-center gap-3">
+      <HamburgerButton />
+      <Link href="/" className="fs-sm fw-300 c-base11 tracking-wider font-display flex items-center">
         mecheyev.dev
       </Link>
-      <div className="flex justify-end items-center">
-        <LocationTag city="Almaty" country="Kazakhstan" timeZone="Asia/Almaty" size="sm" />
-        {/* <LocaleSwitcher /> */}
-        {/* <MobileAccountButtons /> */}
-      </div>
+      <div className="flex-1"></div>
+      <LocationTag
+        city="Almaty"
+        country="Kazakhstan"
+        cityCode="ALA"
+        timeZone="Asia/Almaty"
+        size="sm"
+        variant="compact"
+        compactContent="city-time"
+        showArrow={false}
+      />
     </div>
   );
 }
@@ -53,7 +57,9 @@ function PublicWebsiteNav() {
             >
               mecheyev.dev
             </HybridLink>
-            <LocationTag city="Almaty" country="Kazakhstan" timeZone="Asia/Almaty" size="sm" />
+            <div className="hidden sm:flex">
+              <LocationTag city="Almaty" country="Kazakhstan" timeZone="Asia/Almaty" size="sm" />
+            </div>
           </div>
         </li>
         <li className="mis-auto">

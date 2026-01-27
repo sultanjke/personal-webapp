@@ -5,10 +5,15 @@ import { useEffect, useMemo, useState } from "react";
 interface LocationTagProps {
   city?: string;
   country?: string;
+  cityCode?: string;
   timeZone?: string;
   timezone?: string;
   className?: string;
   size?: "sm" | "md";
+  variant?: "default" | "compact";
+  showArrow?: boolean;
+  showTimeInCompact?: boolean;
+  compactContent?: "city" | "time" | "city-time";
 }
 
 function getTimeParts(date: Date, timeZone: string) {
@@ -29,10 +34,15 @@ function getTimeParts(date: Date, timeZone: string) {
 export function LocationTag({
   city = "Almaty",
   country = "Kazakhstan",
+  cityCode,
   timeZone,
   timezone,
   className = "",
   size = "md",
+  variant = "default",
+  showArrow = true,
+  showTimeInCompact = false,
+  compactContent = "city",
 }: LocationTagProps) {
   const resolvedTimeZone = timeZone ?? timezone ?? "Asia/Almaty";
   const [isHovered, setIsHovered] = useState(false);
@@ -46,7 +56,6 @@ export function LocationTag({
         container: "gap-2.5 px-3 py-2",
         text: "text-xs",
         dot: "h-2 w-2",
-        offset: "left-9",
         arrow: "h-2.5 w-2.5",
       };
     }
@@ -54,10 +63,15 @@ export function LocationTag({
       container: "gap-3 px-4 py-2.5",
       text: "text-sm",
       dot: "h-2 w-2",
-      offset: "left-11",
       arrow: "h-3 w-3",
     };
   }, [size]);
+
+  const isCompact = variant === "compact";
+  const compactShowTimeOnly = isCompact && compactContent === "time";
+  const compactShowCityTime = isCompact && compactContent === "city-time";
+  const shouldShowTime = (!isCompact || showTimeInCompact) && !compactShowTimeOnly;
+  const timeOffsetClass = "left-0";
 
   useEffect(() => {
     const updateTime = () => {
@@ -83,8 +97,13 @@ export function LocationTag({
 
   return (
     <button
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerEnter={() => setIsHovered(true)}
+      onPointerLeave={() => setIsHovered(false)}
+      onClick={() => {
+        if (isCompact && showTimeInCompact) {
+          setIsHovered((prev) => !prev);
+        }
+      }}
       className={`group relative flex items-center rounded-xl b-1 b-base4A bg-base2A transition ease duration-200ms hover:b-base5A hover:bg-base3A ${sizeClasses.container} ${className}`}
       aria-label={`${city}, ${country}`}
       type="button"
@@ -102,41 +121,51 @@ export function LocationTag({
         </span>
       </div>
 
-      <div className="flex items-center gap-2 overflow-hidden pt-0.5">
+      <div className={`flex items-center gap-2 overflow-visible pt-0.5 ${shouldShowTime ? "relative" : ""}`}>
         <span
           className={`${sizeClasses.text} fw-500 c-base12 transition-all duration-500`}
           style={{
-            transform: isHovered ? "translateY(-100%)" : "translateY(0)",
-            opacity: isHovered ? 0 : 1,
+            transform: shouldShowTime && isHovered ? "translateY(-100%)" : "translateY(0)",
+            opacity: shouldShowTime && isHovered ? 0 : 1,
           }}
         >
-          {city}, {country}
+          {compactShowTimeOnly
+            ? `${currentTime} ${timeZoneLabel}`
+            : compactShowCityTime
+            ? `${cityCode ?? city} • ${currentTime} ${timeZoneLabel}`
+            : isCompact
+            ? cityCode ?? city
+            : `${city}, ${country}`}
         </span>
 
-        <span
-          className={`absolute ${sizeClasses.offset} ${sizeClasses.text} fw-500 c-base12 transition-all duration-500`}
-          style={{
-            transform: isHovered ? "translateY(0)" : "translateY(100%)",
-            opacity: isHovered ? 1 : 0,
-          }}
-        >
-          {currentTime} {timeZoneLabel}
-        </span>
+        {shouldShowTime && (
+          <span
+            className={`absolute ${timeOffsetClass} ${sizeClasses.text} fw-500 c-base12 transition-all duration-500 whitespace-nowrap`}
+            style={{
+              transform: isHovered ? "translateY(-0.01em)" : "translateY(1.4em)",
+              opacity: isHovered ? 1 : 0,
+            }}
+          >
+            {currentTime} {timeZoneLabel}
+          </span>
+        )}
       </div>
 
-      <svg
-        className={`${sizeClasses.arrow} c-base11 transition-all duration-300`}
-        style={{
-          transform: isHovered ? "translateX(2px) rotate(-45deg)" : "translateX(0) rotate(0)",
-          opacity: isHovered ? 1 : 0.5,
-        }}
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth={2}
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-      </svg>
+      {showArrow && (
+        <svg
+          className={`${sizeClasses.arrow} c-base11 transition-all duration-300`}
+          style={{
+            transform: isHovered ? "translateX(2px) rotate(-45deg)" : "translateX(0) rotate(0)",
+            opacity: isHovered ? 1 : 0.5,
+          }}
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2}
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+        </svg>
+      )}
     </button>
   );
 }
