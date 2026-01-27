@@ -10,17 +10,18 @@ export default function GradientBorderOverlay({
   via = "via-slate2A",
   direction = 'to bottom',
   borderWidth = "b-1",
-  mixBlendMode = "mix-blend-screen"
+  mixBlendMode = "mix-blend-screen",
+  inset = 0
 }) {
   return (
     <div
       style={{
         // gridArea: "1/1/-1/-1",
         position: "absolute",
-        top: 0,
-        left: 0,
-        bottom: 0,
-        right: 0,
+        top: inset,
+        left: inset,
+        bottom: inset,
+        right: inset,
         borderRadius: "inherit",
         // overflow: 'clip',
         // borderWidth: 'inherit',
@@ -33,7 +34,8 @@ export default function GradientBorderOverlay({
         WebkitMaskComposite: "xor" /*5'*/,
         maskComposite: "exclude" /*5*/,
         backdropFilter: "blur(5px)",
-        "--un-gradient-shape": direction
+        "--un-gradient-shape": direction,
+        pointerEvents: "none"
         // zIndex: 9,
       } as CSSProperties}
       className={` bg-gradient-to-br ${from} ${via} ${to} ${borderWidth} ${mixBlendMode} `}

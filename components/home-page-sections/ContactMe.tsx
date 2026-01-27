@@ -54,27 +54,6 @@ export default function ContactMe() {
                 </GlassButton>
               </Magnetic>
             </li>
-            <li>
-              <Magnetic>
-                <GlassButton white target="_blank" href="https://github.com/sultanjke/">
-                  <Icon name="bf-i-ph-github-logo" className="fs-lg -mb-0.2em" />
-                </GlassButton>
-              </Magnetic>
-            </li>
-            <li>
-              <Magnetic>
-                <GlassButton white target="_blank" href="https://www.linkedin.com/in/mecheyev/">
-                  <Icon name="bf-i-ph-linkedin-logo" className="fs-lg -mb-0.2em " />
-                </GlassButton>
-              </Magnetic>
-            </li>
-            <li>
-              <Magnetic>
-                <GlassButton white target="_blank" href="https://t.me/mecheyev">
-                  <Icon name="bf-i-ph-telegram-logo" className="fs-lg -mb-0.2em " />
-                </GlassButton>
-              </Magnetic>
-            </li>
           </ul>
         </div>
       </div>

@@ -333,21 +333,20 @@ function Li(props) {
       />
       <BgOverlay
         className="bg-base1 opacity-30 rd-inherit -z-2 md:backdrop-blur-20"
-        style={{ top: 1, left: 1, right: 1, bottom: 1 }}
+        style={{ top: 0, left: 0, right: 0, bottom: 0 }}
       />
       <BgOverlay
         className={` rd-inherit -z-1 bg-gradient-to-b ${props.bgGradient}`}
         style={{
           "--un-gradient-shape": "135deg",
-          top: 1,
-          left: 1,
-          right: 1,
-          bottom: 1,
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
         }}
       />
 
       <GradientBorderOverlay from={props?.borderGradeintFrom} to="to-transparent" direction="135deg" />
-      <GradientBorderOverlay from="from-transparent" direction="135deg" />
       <div className="flex justify-center items-center p-4  xxs:!p-3 xs:p-4 sm:p-4 h-full relative z-10 rounded-[inherit]">
         {props.icon && <Icon name={props.icon} className={`${props.size}`} />}
         {props.src && <img src={props.src} alt={props.alt} className={`object-cover  ${props?.size}`} />}
