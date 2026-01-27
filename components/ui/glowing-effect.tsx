@@ -16,6 +16,7 @@ interface GlowingEffectProps {
   movementDuration?: number;
   borderWidth?: number;
   gradient?: string;
+  forceActive?: boolean;
 }
 const GlowingEffect = memo(
   ({
@@ -30,6 +31,7 @@ const GlowingEffect = memo(
     borderWidth = 1,
     disabled = true,
     gradient,
+    forceActive = false,
   }: GlowingEffectProps) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const lastPosition = useRef({ x: 0, y: 0 });
@@ -93,7 +95,7 @@ const GlowingEffect = memo(
     );
 
     useEffect(() => {
-      if (disabled) return;
+      if (disabled || forceActive) return;
 
       const handleScroll = () => handleMove();
       const handlePointerMove = (e: PointerEvent) => handleMove(e);
@@ -111,6 +113,17 @@ const GlowingEffect = memo(
         document.body.removeEventListener("pointermove", handlePointerMove);
       };
     }, [handleMove, disabled]);
+
+    useEffect(() => {
+      const element = containerRef.current;
+      if (!element) return;
+      if (forceActive) {
+        element.style.setProperty("--active", "1");
+        element.style.setProperty("--start", "0");
+      } else if (disabled) {
+        element.style.setProperty("--active", "0");
+      }
+    }, [forceActive, disabled]);
 
     return (
       <>

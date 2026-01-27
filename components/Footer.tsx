@@ -42,12 +42,12 @@ const Footer = () => {
         <div className=" max-w-page mx-auto "></div>
         <div className="max-w-page mx-auto">
           <div className="b-t-1 b-base4 mt-4 pt-8 pb-8 text-sm">
-            <div className="flex flex-col gap-4 items-center text-center xs:flex-row xs:items-center xs:justify-between xs:text-left">
+            <div className="flex items-center justify-between gap-4 text-left">
               <TextLoop className="text-xs text-zinc-500">
                 <span>© 2026 Sultan Mecheyev</span>
                 <span>Build. Ship. Earn.</span>
               </TextLoop>
-              <div className="flex justify-center xs:justify-end w-full xs:w-auto">
+              <div className="flex justify-end">
                 <SocialIcons socials={footerSocials} size="sm" />
               </div>
             </div>

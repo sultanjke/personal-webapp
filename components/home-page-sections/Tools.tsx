@@ -313,11 +313,12 @@ function Li(props) {
       transition-filter duration-1s ease
       `}
     >
-      {!props.isMobile && (
+      {(!props.isMobile || (props.glowingCategory && props.isGlowing)) && (
         <GlowingEffect
           spread={40}
           glow={true}
           disabled={false}
+          forceActive={props.isMobile && props.glowingCategory && props.isGlowing}
           proximity={64}
           inactiveZone={0.01}
           borderWidth={1}
@@ -328,7 +329,13 @@ function Li(props) {
       <GlowOverlay
         className={`-z-3 rd-inherit  ${props?.glowColor ?? "bg-base4A"}
         ${props.glowBlur ?? "blur-20"} mix-blend-overlay
-        ${props.glowingCategory && props.isGlowing ? props.glowOpacity ?? "opacity-100" : "opacity-0"}
+        ${
+          props.glowingCategory && props.isGlowing
+            ? props.isMobile
+              ? "opacity-80"
+              : props.glowOpacity ?? "opacity-100"
+            : "opacity-0"
+        }
         transition-filter transition-opacity duration-1s ease`}
       />
       <BgOverlay
