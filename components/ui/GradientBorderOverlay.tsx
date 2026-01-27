@@ -1,43 +1,45 @@
-import { CSSProperties } from 'react';
+import { CSSProperties } from "react";
 
 // Usage:
-// Add relative class to the parrent. 
-// the paretnt shouldn't any border. 
+// Add relative class to the parrent.
+// the paretnt shouldn't any border.
 
 export default function GradientBorderOverlay({
   from = "from-slate4A",
   to = "to-slate3A",
   via = "via-slate2A",
-  direction = 'to bottom',
+  direction = "to bottom",
   borderWidth = "b-1",
   mixBlendMode = "mix-blend-screen",
-  inset = 0
+  inset = 0,
 }) {
   return (
     <div
-      style={{
-        // gridArea: "1/1/-1/-1",
-        position: "absolute",
-        top: inset,
-        left: inset,
-        bottom: inset,
-        right: inset,
-        borderRadius: "inherit",
-        // overflow: 'clip',
-        // borderWidth: 'inherit',
-        borderStyle: "solid",
-        borderColor: "transparent",
-        backgroundClip: "border-box",
-        backgroundOrigin: "border-box",
-        WebkitMask: "linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)",
-        mask: "linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)",
-        WebkitMaskComposite: "xor" /*5'*/,
-        maskComposite: "exclude" /*5*/,
-        backdropFilter: "blur(5px)",
-        "--un-gradient-shape": direction,
-        pointerEvents: "none"
-        // zIndex: 9,
-      } as CSSProperties}
+      style={
+        {
+          // gridArea: "1/1/-1/-1",
+          position: "absolute",
+          top: inset,
+          left: inset,
+          bottom: inset,
+          right: inset,
+          borderRadius: "inherit",
+          // overflow: 'clip',
+          // borderWidth: 'inherit',
+          borderStyle: "solid",
+          borderColor: "transparent",
+          backgroundClip: "border-box",
+          backgroundOrigin: "border-box",
+          WebkitMask: "linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)",
+          mask: "linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)",
+          WebkitMaskComposite: "xor" /*5'*/,
+          maskComposite: "exclude" /*5*/,
+          backdropFilter: "blur(5px)",
+          "--un-gradient-shape": direction,
+          pointerEvents: "none",
+          // zIndex: 9,
+        } as CSSProperties
+      }
       className={` bg-gradient-to-br ${from} ${via} ${to} ${borderWidth} ${mixBlendMode} `}
     ></div>
   );

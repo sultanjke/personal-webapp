@@ -4,6 +4,7 @@ import BlogLink from "./HybridLink";
 import DesktopHeaderTempalte from "./DesktopHeaderContainer";
 import HybridLink from "./HybridLink";
 import MobileHeaderTempalte from "./MobileHeaderContainer";
+import { LocationTag } from "@/components/ui/location-tag";
 
 const Header = () => {
   return (
@@ -30,6 +31,7 @@ function MobileHeader() {
         mecheyev.dev
       </Link>
       <div className="flex justify-end items-center">
+        <LocationTag city="Almaty" country="Kazakhstan" timeZone="Asia/Almaty" size="sm" />
         {/* <LocaleSwitcher /> */}
         {/* <MobileAccountButtons /> */}
       </div>
@@ -42,14 +44,17 @@ function PublicWebsiteNav() {
     <nav className="w-full font-display">
       <ul className="flex items-center gap-4  text-xs sm:text-base w-full ">
         <li className="flex items-center">
-          <HybridLink
-            pageUrl="/"
-            inSamePageHref={"#hero"}
-            href={"/"}
-            className="rd-1 text-xs sm:text-base flex justify-center  items-center  tracking-wider fw-300"
-          >
-            mecheyev.dev
-          </HybridLink>
+          <div className="flex items-center gap-3">
+            <HybridLink
+              pageUrl="/"
+              inSamePageHref={"#hero"}
+              href={"/"}
+              className="rd-1 text-xs sm:text-base flex justify-center  items-center  tracking-wider fw-300"
+            >
+              mecheyev.dev
+            </HybridLink>
+            <LocationTag city="Almaty" country="Kazakhstan" timeZone="Asia/Almaty" size="sm" />
+          </div>
         </li>
         <li className="mis-auto">
           <a href="#works" className="hover:c-base11 rd-1">

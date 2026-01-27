@@ -1,0 +1,125 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+
+interface LocationTagProps {
+  city?: string;
+  country?: string;
+  timeZone?: string;
+  timezone?: string;
+  className?: string;
+  size?: "sm" | "md";
+}
+
+function getTimeParts(date: Date, timeZone: string) {
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone,
+    timeZoneName: "short",
+  });
+  const parts = formatter.formatToParts(date);
+  const hour = parts.find((p) => p.type === "hour")?.value ?? "";
+  const minute = parts.find((p) => p.type === "minute")?.value ?? "";
+  const timeZoneName = parts.find((p) => p.type === "timeZoneName")?.value ?? timeZone;
+  return { time: `${hour}:${minute}`, timeZoneName };
+}
+
+export function LocationTag({
+  city = "Almaty",
+  country = "Kazakhstan",
+  timeZone,
+  timezone,
+  className = "",
+  size = "md",
+}: LocationTagProps) {
+  const resolvedTimeZone = timeZone ?? timezone ?? "Asia/Almaty";
+  const [isHovered, setIsHovered] = useState(false);
+  const [currentTime, setCurrentTime] = useState("");
+  const [timeZoneLabel, setTimeZoneLabel] = useState("");
+
+  const sizeClasses = useMemo(() => {
+    if (size === "sm") {
+      return {
+        container: "gap-2.5 px-3 py-2",
+        text: "text-xs",
+        dot: "h-2 w-2",
+        offset: "left-9",
+        arrow: "h-2.5 w-2.5",
+      };
+    }
+    return {
+      container: "gap-3 px-4 py-2.5",
+      text: "text-sm",
+      dot: "h-2 w-2",
+      offset: "left-11",
+      arrow: "h-3 w-3",
+    };
+  }, [size]);
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      const { time, timeZoneName } = getTimeParts(now, resolvedTimeZone);
+      setCurrentTime(time);
+      setTimeZoneLabel(timeZoneName);
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, [resolvedTimeZone]);
+
+  return (
+    <button
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className={`group relative flex items-center rounded-xl b-1 b-base4A bg-base2A transition ease duration-200ms hover:b-base5A hover:bg-base3A ${sizeClasses.container} ${className}`}
+      aria-label={`${city}, ${country}`}
+      type="button"
+    >
+      <div className="relative flex items-center justify-center">
+        <span className={`relative flex ${sizeClasses.dot}`}>
+          <span className="absolute inline-flex h-full w-full location-tag__ping rounded-full bg-jade9 opacity-75" />
+          <span className={`relative inline-flex rounded-full bg-jade9 ${sizeClasses.dot}`} />
+        </span>
+      </div>
+
+      <div className="flex items-center gap-2 overflow-hidden pt-0.5">
+        <span
+          className={`${sizeClasses.text} fw-500 c-base12 transition-all duration-500`}
+          style={{
+            transform: isHovered ? "translateY(-100%)" : "translateY(0)",
+            opacity: isHovered ? 0 : 1,
+          }}
+        >
+          {city}, {country}
+        </span>
+
+        <span
+          className={`absolute ${sizeClasses.offset} ${sizeClasses.text} fw-500 c-base12 transition-all duration-500`}
+          style={{
+            transform: isHovered ? "translateY(0)" : "translateY(100%)",
+            opacity: isHovered ? 1 : 0,
+          }}
+        >
+          {currentTime} {timeZoneLabel}
+        </span>
+      </div>
+
+      <svg
+        className={`${sizeClasses.arrow} c-base11 transition-all duration-300`}
+        style={{
+          transform: isHovered ? "translateX(2px) rotate(-45deg)" : "translateX(0) rotate(0)",
+          opacity: isHovered ? 1 : 0.5,
+        }}
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={2}
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+      </svg>
+    </button>
+  );
+}
