@@ -5,8 +5,8 @@ import GradientMask from "../ui/GradientMask";
 import MobileOnly from "../ui/MobileOnly";
 import Space from "../ui/Space";
 import BluredCircle from "./BluredCircle";
-import LinkButton from "../ui/button/LinkButton";
 import Icon from "../ui/Icon";
+import { LinkPreview } from "@/components/ui/link-preview";
 
 export default function Experiences() {
   return (
@@ -107,15 +107,13 @@ function WorkExperience({
           <div className="flex gap-2 mt-4 ml-3">
             {githubLink &&
               (githubLink.startsWith("http") ? (
-                <LinkButton
-                  href={githubLink}
-                  target="_blank"
-                  variation="ghost"
-                  className="flex items-center gap-1 hover:underline text-white !h-auto !py-1 !px-3 text-xs"
+                <LinkPreview
+                  url={githubLink}
+                  className="flex items-center gap-1 hover:underline text-white h-auto! py-1! px-3! text-xs b-1 b-base5A rd-1"
                 >
                   <Icon name="bf-i-ph-github-logo" />
                   Source
-                </LinkButton>
+                </LinkPreview>
               ) : (
                 <div className="flex items-center gap-1 text-gray-400 text-xs">
                   <Icon name="bf-i-ph-lock-key mr-1" />
@@ -123,15 +121,13 @@ function WorkExperience({
                 </div>
               ))}
             {projectLink && (
-              <LinkButton
-                href={projectLink}
-                target="_blank"
-                variation="ghost"
-                className="flex items-center gap-1 hover:underline text-white !h-auto !py-1 !px-3 text-xs"
+              <LinkPreview
+                url={projectLink}
+                className="flex items-center gap-1 hover:underline text-white h-auto! py-1! px-3! text-xs b-1 b-base5A rd-1"
               >
                 <Icon name="bf-i-ph-arrow-up-right" />
                 Project
-              </LinkButton>
+              </LinkPreview>
             )}
           </div>
         </ShowMore>
@@ -146,7 +142,7 @@ function Overlay({ expanded }) {
   return (
     <div className="relative">
       {!expanded && (
-        <div className="bg-gradient-to-b from-transparent  to-base1 h-20 absolute w-full bottom-0 -translate-y-0% z-10 "></div>
+        <div className="bg-linear-to-b from-transparent  to-base1 h-20 absolute w-full bottom-0 -translate-y-0% z-10 "></div>
       )}
     </div>
   );
