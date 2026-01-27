@@ -38,6 +38,7 @@ export function LocationTag({
   const [isHovered, setIsHovered] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
   const [timeZoneLabel, setTimeZoneLabel] = useState("");
+  const [isOffHours, setIsOffHours] = useState(false);
 
   const sizeClasses = useMemo(() => {
     if (size === "sm") {
@@ -64,6 +65,16 @@ export function LocationTag({
       const { time, timeZoneName } = getTimeParts(now, resolvedTimeZone);
       setCurrentTime(time);
       setTimeZoneLabel(timeZoneName);
+
+      const parts = new Intl.DateTimeFormat("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+        timeZone: resolvedTimeZone,
+      }).formatToParts(now);
+      const hour = parseInt(parts.find((p) => p.type === "hour")?.value ?? "0", 10);
+      const minute = parseInt(parts.find((p) => p.type === "minute")?.value ?? "0", 10);
+      setIsOffHours(hour > 23 || (hour === 23 && minute >= 25));
     };
     updateTime();
     const interval = setInterval(updateTime, 1000);
@@ -80,8 +91,14 @@ export function LocationTag({
     >
       <div className="relative flex items-center justify-center">
         <span className={`relative flex ${sizeClasses.dot}`}>
-          <span className="absolute inline-flex h-full w-full location-tag__ping rounded-full bg-jade9 opacity-75" />
-          <span className={`relative inline-flex rounded-full bg-jade9 ${sizeClasses.dot}`} />
+          <span
+            className={`absolute inline-flex h-full w-full location-tag__ping rounded-full opacity-75 ${
+              isOffHours ? "bg-tomato9" : "bg-jade9"
+            }`}
+          />
+          <span
+            className={`relative inline-flex rounded-full ${sizeClasses.dot} ${isOffHours ? "bg-tomato9" : "bg-jade9"}`}
+          />
         </span>
       </div>
 
