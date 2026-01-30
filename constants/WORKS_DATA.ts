@@ -38,6 +38,7 @@ const WORKS_DATA: WorkData = {
     subtitle: "A landing-page for an on-demand car wash platform",
     tools: ["NextJS", "React", "TypeScript", "Server Components", "Tailwind CSS"],
     imgs: [DarsoonImage],
+    githubLink: "https://github.com/sultanjke/washly-landing-page",
     description:
       "Next.js 16 + React 19 app-router landing page with TypeScript, Tailwind CSS v4, and Next Themes for light/dark theming.",
     whatIDid: [
@@ -72,7 +73,6 @@ const WORKS_DATA: WorkData = {
     imgs: [NumbersForThingsImage],
     githubLink: "https://github.com/sultanjke/mecheyev.dev",
     whatIDid: [
-      // "In order to create and host such a large number of images, we couldn't use raster file format such as .png of jpeg. (Let's say each image sizes 50Kb, the wole collection would take 4.65 Terrabytes) Therefore I wrote a script that genrate the svg for each item, base on the number. This way we only store the necessary information to produce each number and stored it on JSON.",
       "Designed and developed the entire portfolio website from scratch, focusing on responsive design and user experience.",
     ],
   },

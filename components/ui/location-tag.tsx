@@ -88,7 +88,9 @@ export function LocationTag({
       }).formatToParts(now);
       const hour = parseInt(parts.find((p) => p.type === "hour")?.value ?? "0", 10);
       const minute = parseInt(parts.find((p) => p.type === "minute")?.value ?? "0", 10);
-      setIsOffHours(hour > 23 || (hour === 23 && minute >= 25));
+      const isLate = hour === 23 && minute >= 25;
+      const isEarly = hour < 8;
+      setIsOffHours(isLate || isEarly);
     };
     updateTime();
     const interval = setInterval(updateTime, 1000);
