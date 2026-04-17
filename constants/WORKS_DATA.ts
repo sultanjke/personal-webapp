@@ -7,6 +7,16 @@ import DbiliaImage3 from "@/public/works/dbilia-3.png";
 import NumbersForThingsImage from "@/public/works/numbers-for-things.png";
 import MomentaImage from "@/public/works/momenta.png";
 import DbiliaPremierImage from "@/public/works/dbilia-premier.png";
+import AnpzMeImage1 from "@/public/works/anpzme-1.png";
+import AnpzMeImage2 from "@/public/works/anpzme-2.png";
+import AnpzMeImage3 from "@/public/works/anpzme-3.png";
+import AnpzMeImage4 from "@/public/works/anpzme-4.png";
+import AnpzMeImage5 from "@/public/works/anpzme-5.png";
+import AnpzMeImage6 from "@/public/works/anpzme-6.png";
+import AnpzMeImage7 from "@/public/works/anpzme-7.png";
+import AnpzMeImage8 from "@/public/works/anpzme-8.png";
+import AnpzMeImage9 from "@/public/works/anpzme-9.png";
+import AnpzMeImage10 from "@/public/works/anpzme-10.png";
 import { StaticImageData } from "next/image";
 
 type WorkDataItem = {
@@ -15,6 +25,8 @@ type WorkDataItem = {
   description: string;
   tools: string[];
   imgs: StaticImageData[];
+  cardImg?: StaticImageData;
+  cardImgs?: StaticImageData[];
   whatIDid: string[];
   githubLink?: string;
 };
@@ -89,6 +101,26 @@ const WORKS_DATA: WorkData = {
       "The project also includes a comprehensive deployment strategy using AWS services including RDS, EC2, API Gateway, Amplify, and S3."
     ],
   },
+  anpzme: {
+    title: "anpz.me",
+    subtitle: "Voting Management System for the local housing estate",
+    tools: ["NextJS", "Prisma", "PostgreSQL", "TypeScript", "React"],
+    cardImg: AnpzMeImage6,
+    cardImgs: [AnpzMeImage6, AnpzMeImage3, AnpzMeImage9],
+    imgs: [
+      AnpzMeImage3,
+      AnpzMeImage9,
+      AnpzMeImage10,
+    ],
+    githubLink: "https://github.com/sultanjke/voting-management-system",
+    description:
+      "A full-stack voting management platform for a housing estate where residents can securely vote, track active and past ballots, and review transparent results in real time.",
+    whatIDid: [
+      "Designed and developed the complete web app with a Next.js frontend and an Express API, including ballot creation, resident participation flows, and result dashboards.",
+      "Implemented passkey authentication and role-based access to keep the voting process secure and restricted to verified residents and admins.",
+      "Built the data layer with Prisma and PostgreSQL, then deployed the stack across Vercel and Railway for reliable production hosting.",
+    ],
+  }
 };
 
 export default WORKS_DATA;

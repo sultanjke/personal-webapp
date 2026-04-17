@@ -12,6 +12,8 @@ type Props = {
   description: string;
   tools: string[];
   imgs: StaticImageData[];
+  cardImg?: StaticImageData;
+  cardImgs?: StaticImageData[];
   gridRow: string;
   gridColumn: string;
   className?: string;
@@ -32,6 +34,8 @@ export default function WorkItem({
   gridColumn,
   className = "",
   imgs,
+  cardImg,
+  cardImgs,
   subtitle,
   description,
   tools,
@@ -51,7 +55,18 @@ export default function WorkItem({
         trigger={
           <button type="button" className="h-full w-full text-left rd-3" aria-label="Open Work Details">
             <WorkItemCard
-              {...{ title, subtitle, className, gradient, borderColor, imgs, borderGradeintFrom, borderGradeintTo }}
+              {...{
+                title,
+                subtitle,
+                className,
+                gradient,
+                borderColor,
+                imgs,
+                cardImg,
+                cardImgs,
+                borderGradeintFrom,
+                borderGradeintTo,
+              }}
             />
           </button>
         }

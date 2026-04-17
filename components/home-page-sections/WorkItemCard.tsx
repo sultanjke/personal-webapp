@@ -1,11 +1,20 @@
 import Image, { StaticImageData } from "next/image";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
 import GradientMask from "../ui/GradientMask";
+import type { CSSProperties } from "react";
+
+const STACK_STYLES: CSSProperties[] = [
+  { transform: "translate3d(0, 0, 0) scale(1)", zIndex: 30, opacity: 1 },
+  { transform: "translate3d(12px, 10px, 0) scale(0.97)", zIndex: 20, opacity: 0.96 },
+  { transform: "translate3d(24px, 20px, 0) scale(0.94)", zIndex: 10, opacity: 0.92 },
+];
 
 type Props = {
   title: string;
   subtitle: string;
   imgs: StaticImageData[];
+  cardImg?: StaticImageData;
+  cardImgs?: StaticImageData[];
   gradient: string;
   borderColor?: string;
   borderGradeintFrom: string;
@@ -15,6 +24,8 @@ type Props = {
 export default function WorkItemCard({
   title,
   imgs,
+  cardImg,
+  cardImgs,
   subtitle,
   gradient,
   borderGradeintFrom,
@@ -22,7 +33,7 @@ export default function WorkItemCard({
 }: Props) {
   return (
     <CardContainer {...{ title, gradient, borderGradeintFrom, borderGradeintTo }}>
-      <CardContent title={title} subtitle={subtitle} imgs={imgs} />
+      <CardContent title={title} subtitle={subtitle} imgs={imgs} cardImg={cardImg} cardImgs={cardImgs} />
     </CardContainer>
   );
 }
@@ -119,7 +130,23 @@ function GlassFrostEffectLayer() {
   );
 }
 
-function CardContent({ title, subtitle, imgs }) {
+function CardContent({
+  title,
+  subtitle,
+  imgs,
+  cardImg,
+  cardImgs,
+}: {
+  title: string;
+  subtitle: string;
+  imgs: StaticImageData[];
+  cardImg?: StaticImageData;
+  cardImgs?: StaticImageData[];
+}) {
+  const previewImg = cardImg ?? imgs[0];
+  const stackImgs = cardImgs && cardImgs.length > 0 ? cardImgs.slice(0, 3) : previewImg ? [previewImg] : [];
+  const backgroundImg = stackImgs[0];
+
   return (
     <>
       <div className="px-5 pt-5 xs:px-6  xs:pt-5 ">
@@ -127,37 +154,49 @@ function CardContent({ title, subtitle, imgs }) {
         <p className="c-base11 text-sm">{subtitle}</p>
       </div>
       <div className="lt-xs:h-4"></div>
-      <div className="grid items-end pl-10  xs:pl-16 pt-3  ">
-        <div className=" relative isolate">
-          {/* blured image */}
-          <Image
-            src={imgs[0]}
-            alt=""
-            className="block min-w-0 rd-lt-3 shadow-xl object-cover absolute top-0 left-0 right-0 bottom-0 blur-15 opacity-15 -z-10"
-            priority
-          />
-          <GradientMask
-            direction="to right"
-            transparencyStops={[
-              [0, 100],
-              // [60, 50],
-              // [90, 20],
-              [95, 0],
-            ]}
-          >
+      {stackImgs.length > 0 && (
+        <div className="grid items-start pl-10  xs:pl-16 pt-3  ">
+          <div className=" relative isolate">
+            {/* blured image */}
+            <Image
+              src={backgroundImg}
+              alt=""
+              className="block w-full min-w-0 rd-lt-3 shadow-xl object-cover object-top absolute top-0 left-0 right-0 bottom-0 blur-15 opacity-15 -z-10"
+              priority
+            />
             <GradientMask
-              direction="to bottom"
+              direction="to right"
               transparencyStops={[
                 [0, 100],
-                [50, 40],
-                [90, 0],
+                // [60, 50],
+                // [90, 20],
+                [95, 0],
               ]}
             >
-              <Image src={imgs[0]} alt="" className=" block min-w-0 rd-lt-3 shadow-xl object-cover" />
+              <GradientMask
+                direction="to bottom"
+                transparencyStops={[
+                  [0, 100],
+                  [50, 40],
+                  [90, 0],
+                ]}
+              >
+                <div className="relative">
+                  {stackImgs.map((img, index) => (
+                    <div
+                      key={`${title}-card-img-${index}`}
+                      className={index === 0 ? "relative" : "absolute inset-0"}
+                      style={STACK_STYLES[index] ?? STACK_STYLES[STACK_STYLES.length - 1]}
+                    >
+                      <Image src={img} alt="" className="block w-full min-w-0 rd-lt-3 shadow-xl object-cover object-top" />
+                    </div>
+                  ))}
+                </div>
+              </GradientMask>
             </GradientMask>
-          </GradientMask>
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

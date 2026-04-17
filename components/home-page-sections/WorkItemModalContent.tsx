@@ -117,9 +117,14 @@ function Tools({ tools }) {
               <li
                 key={`technologies-used-${index}`}
                 title={t}
-                className="rd-full b-1 b-base6 p-2 flex items-center justify-center bg-base2"
+                tabIndex={0}
+                aria-label={t}
+                className="group relative rd-full b-1 b-base6 p-2 flex items-center justify-center bg-base2 outline-none focus-visible:b-base8"
               >
                 <Icon name={iconClass} className="text-xl" />
+                <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rd-full b-1 b-base6 bg-base2 px-2 py-0.5 fs-xs c-base11 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+                  {t}
+                </span>
               </li>
             );
           }

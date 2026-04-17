@@ -67,22 +67,15 @@ export default function Works({ posts }: { posts: Post[] }) {
             gradient="from-[#8F4F3B] via-[#8F4F3B]/30"
             borderGradeintFrom="from-[#8F4F3B]/90"
           /> */}
-          <li className=" rd-3  sahdow-xl  bg-clip-padding xs:g-row-6/9 xs:g-col-2/3 grid">
-            <CardContainer
-              gradient={""}
-              borderGradeintFrom={"from-white/20 !via-slate3A  !to-white/20"}
-              borderGradeintTo="to-white/8"
-            >
-              <div
-                className="block h-full  bg-gradient-to-b from-black/30 via-black/25 via-60% "
-                style={{ gridArea: "1/1/-1/-1" }}
-              >
-                <div className="flex flex-col h-full justify-center items-center">
-                  <p className="fs-xl c-base11">Very soon...</p>
-                </div>
-              </div>
-            </CardContainer>
-          </li>
+          <WorkItem
+            {...WORKS_DATA.anpzme}
+            gridRow="xs:g-row-6/9"
+            gridColumn="xs:g-col-2/3"
+            categories={["Front End", "Back End"]}
+            gradient="from-[#2A5F8B] via-[#2A5F8B]/30"
+            borderGradeintFrom="from-[#2A5F8B]/90"
+            linkToProject="https://anpz.me/"
+          />
           <li className=" rd-3  sahdow-xl  bg-clip-padding xs:g-row-7/9 xs:g-col-1/2 grid">
             <a href="/#contact" className="block rd-3">
               <CardContainer
