@@ -16,9 +16,18 @@ export default function Works({ posts }: { posts: Post[] }) {
         <Space size="h-8" />
         <ul className="grid gap-4 !lt-xs:grid-cols-1 " style={{ gridTemplateColumns: "3fr 2fr" }}>
           <WorkItem
-            {...WORKS_DATA.washly}
-            gridRow="xs:g-row-1/3"
+            {...WORKS_DATA.shanyraq}
+            gridRow="xs:g-row-1/4"
             gridColumn="xs:g-col-1/2"
+            categories={["UI Design", "Front End", "Back End"]}
+            gradient="from-[#2563EB]/80 via-[#2563EB]/30 "
+            borderGradeintFrom="from-[#2563EB]/90"
+            linkToProject="https://shanyraq.tech/"
+          />
+          <WorkItem
+            {...WORKS_DATA.washly}
+            gridRow="xs:g-row-3/5"
+            gridColumn="xs:g-col-2/3"
             categories={["UI Design", "Front End", "Back End"]}
             relatedBlogPost={posts.find((p) => p.id === "darsoon")}
             gradient="from-[#806761]/80 via-[#806761]/30 "
@@ -27,15 +36,15 @@ export default function Works({ posts }: { posts: Post[] }) {
           />
           <WorkItem
             {...WORKS_DATA.stockify}
-            gridRow="xs:g-row-3/5"
-            gridColumn="xs:g-col-1/2"
+            gridRow="xs:g-row-1/3"
+            gridColumn="xs:g-col-2/3"
             gradient=" from-[#4C85FF] via-[#4C85FF]/30 "
             borderGradeintFrom="from-[#4C85FF]/90"
             linkToProject="https://stockify.rocks/"
           />
           <WorkItem
             {...WORKS_DATA.apecpetrotechnic}
-            gridRow="xs:g-row-5/7"
+            gridRow="xs:g-row-4/6"
             gridColumn="xs:g-col-1/2"
             categories={["UI Design", "Front End"]}
             relatedBlogPost={posts.find((p) => p.id === "dbilia")}
@@ -44,8 +53,8 @@ export default function Works({ posts }: { posts: Post[] }) {
           />
           <WorkItem
             {...WORKS_DATA.kbc}
-            gridRow="xs:g-row-1/4"
-            gridColumn="xs:g-col-2/3"
+            gridRow="xs:g-row-6/9"
+            gridColumn="xs:g-col-1/2"
             categories={["UI Design", "Front End"]}
             relatedBlogPost={posts.find((p) => p.id === "momenta")}
             gradient="from-[#462D45] via-[#372028]/30"
@@ -53,7 +62,7 @@ export default function Works({ posts }: { posts: Post[] }) {
           />
           <WorkItem
             {...WORKS_DATA.mecheyevs}
-            gridRow="xs:g-row-4/6"
+            gridRow="xs:g-row-5/8"
             gridColumn="xs:g-col-2/3"
             categories={["UI Design", "Front End", "Back End"]}
             gradient="from-[#695796] via-[#695796]/30"
@@ -69,14 +78,14 @@ export default function Works({ posts }: { posts: Post[] }) {
           /> */}
           <WorkItem
             {...WORKS_DATA.anpzme}
-            gridRow="xs:g-row-6/9"
+            gridRow="xs:g-row-8/11"
             gridColumn="xs:g-col-2/3"
             categories={["Front End", "Back End"]}
             gradient="from-[#2A5F8B] via-[#2A5F8B]/30"
             borderGradeintFrom="from-[#2A5F8B]/90"
             linkToProject="https://anpz.me/"
           />
-          <li className=" rd-3  sahdow-xl  bg-clip-padding xs:g-row-7/9 xs:g-col-1/2 grid">
+          <li className=" rd-3  sahdow-xl  bg-clip-padding xs:g-row-9/11 xs:g-col-1/2 grid">
             <a href="/#contact" className="block rd-3">
               <CardContainer
                 gradient={""}

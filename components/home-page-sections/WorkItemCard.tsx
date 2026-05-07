@@ -19,7 +19,7 @@ type Props = {
   borderColor?: string;
   borderGradeintFrom: string;
   borderGradeintTo?: string;
-}
+};
 
 export default function WorkItemCard({
   title,
@@ -153,47 +153,52 @@ function CardContent({
         <h3 className={`H3 sm:H3 `}>{title}</h3>
         <p className="c-base11 text-sm">{subtitle}</p>
       </div>
-      <div className="lt-xs:h-4"></div>
       {stackImgs.length > 0 && (
-        <div className="grid items-start pl-10  xs:pl-16 pt-3  ">
-          <div className=" relative isolate">
-            {/* blured image */}
-            <Image
-              src={backgroundImg}
-              alt=""
-              className="block w-full min-w-0 rd-lt-3 shadow-xl object-cover object-top absolute top-0 left-0 right-0 bottom-0 blur-15 opacity-15 -z-10"
-              priority
-            />
-            <GradientMask
-              direction="to right"
-              transparencyStops={[
-                [0, 100],
-                // [60, 50],
-                // [90, 20],
-                [95, 0],
-              ]}
-            >
+        <div className="min-h-0 overflow-hidden pt-3 lt-xs:pt-4">
+          <div className="grid h-full items-start pl-10 xs:pl-16">
+            <div className="relative isolate">
+              {/* blured image */}
+              <Image
+                src={backgroundImg}
+                alt=""
+                className="block w-full min-w-0 rd-lt-3 shadow-xl object-cover object-top absolute top-0 left-0 right-0 bottom-0 blur-15 opacity-15 -z-10"
+                priority
+              />
               <GradientMask
-                direction="to bottom"
+                direction="to right"
                 transparencyStops={[
                   [0, 100],
-                  [50, 40],
-                  [90, 0],
+                  // [60, 50],
+                  // [90, 20],
+                  [95, 0],
                 ]}
               >
-                <div className="relative">
-                  {stackImgs.map((img, index) => (
-                    <div
-                      key={`${title}-card-img-${index}`}
-                      className={index === 0 ? "relative" : "absolute inset-0"}
-                      style={STACK_STYLES[index] ?? STACK_STYLES[STACK_STYLES.length - 1]}
-                    >
-                      <Image src={img} alt="" className="block w-full min-w-0 rd-lt-3 shadow-xl object-cover object-top" />
-                    </div>
-                  ))}
-                </div>
+                <GradientMask
+                  direction="to bottom"
+                  transparencyStops={[
+                    [0, 100],
+                    [50, 40],
+                    [90, 0],
+                  ]}
+                >
+                  <div className="relative">
+                    {stackImgs.map((img, index) => (
+                      <div
+                        key={`${title}-card-img-${index}`}
+                        className={index === 0 ? "relative" : "absolute inset-0"}
+                        style={STACK_STYLES[index] ?? STACK_STYLES[STACK_STYLES.length - 1]}
+                      >
+                        <Image
+                          src={img}
+                          alt=""
+                          className="block w-full min-w-0 rd-lt-3 shadow-xl object-cover object-top"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </GradientMask>
               </GradientMask>
-            </GradientMask>
+            </div>
           </div>
         </div>
       )}
