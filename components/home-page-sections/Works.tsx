@@ -53,7 +53,7 @@ export default function Works({ posts }: { posts: Post[] }) {
           />
           <WorkItem
             {...WORKS_DATA.kbc}
-            gridRow="xs:g-row-6/9"
+            gridRow="xs:g-row-6/10"
             gridColumn="xs:g-col-1/2"
             categories={["UI Design", "Front End"]}
             relatedBlogPost={posts.find((p) => p.id === "momenta")}
@@ -76,16 +76,7 @@ export default function Works({ posts }: { posts: Post[] }) {
             gradient="from-[#8F4F3B] via-[#8F4F3B]/30"
             borderGradeintFrom="from-[#8F4F3B]/90"
           /> */}
-          <WorkItem
-            {...WORKS_DATA.anpzme}
-            gridRow="xs:g-row-8/11"
-            gridColumn="xs:g-col-2/3"
-            categories={["Front End", "Back End"]}
-            gradient="from-[#2A5F8B] via-[#2A5F8B]/30"
-            borderGradeintFrom="from-[#2A5F8B]/90"
-            linkToProject="https://anpz.me/"
-          />
-          <li className=" rd-3  sahdow-xl  bg-clip-padding xs:g-row-9/11 xs:g-col-1/2 grid">
+          <li className=" rd-3  sahdow-xl  bg-clip-padding xs:g-row-8/10 xs:g-col-2/3 grid">
             <a href="/#contact" className="block rd-3">
               <CardContainer
                 gradient={""}

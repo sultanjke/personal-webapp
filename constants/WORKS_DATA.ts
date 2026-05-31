@@ -7,10 +7,6 @@ import DbiliaImage3 from "@/public/works/dbilia-3.png";
 import NumbersForThingsImage from "@/public/works/numbers-for-things.png";
 import MomentaImage from "@/public/works/momenta.png";
 import DbiliaPremierImage from "@/public/works/dbilia-premier.png";
-import AnpzMeImage3 from "@/public/works/anpzme-3.png";
-import AnpzMeImage6 from "@/public/works/anpzme-6.png";
-import AnpzMeImage9 from "@/public/works/anpzme-9.png";
-import AnpzMeImage10 from "@/public/works/anpzme-10.png";
 import ShanyraqImage1 from "@/public/works/shanyraq-1.png";
 import ShanyraqImage3 from "@/public/works/shanyraq-3.png";
 import ShanyraqImage4 from "@/public/works/shanyraq-4.png";
@@ -114,22 +110,6 @@ const WORKS_DATA: WorkData = {
     whatIDid: [
       "The application is built using Next.js for a high-performance frontend, styled with Tailwind CSS, and utilizes Material UI Data Grid for handling complex datasets. State management is robustly handled by Redux Toolkit and RTK Query. The backend is powered by Node.js and Express, using Prisma ORM for seamless database interactions with PostgreSQL.",
       "The project also includes a comprehensive deployment strategy using AWS services including RDS, EC2, API Gateway, Amplify, and S3.",
-    ],
-  },
-  anpzme: {
-    title: "anpz.me",
-    subtitle: "Voting Management System for the local housing estate",
-    tools: ["NextJS", "Prisma", "PostgreSQL", "TypeScript", "React"],
-    cardImg: AnpzMeImage6,
-    cardImgs: [AnpzMeImage6, AnpzMeImage3, AnpzMeImage9],
-    imgs: [AnpzMeImage3, AnpzMeImage9, AnpzMeImage10],
-    githubLink: "https://github.com/sultanjke/voting-management-system",
-    description:
-      "A full-stack voting management platform for a housing estate where residents can securely vote, track active and past ballots, and review transparent results in real time.",
-    whatIDid: [
-      "Designed and developed the complete web app with a Next.js frontend and an Express API, including ballot creation, resident participation flows, and result dashboards.",
-      "Implemented passkey authentication and role-based access to keep the voting process secure and restricted to verified residents and admins.",
-      "Built the data layer with Prisma and PostgreSQL, then deployed the stack across Vercel and Railway for reliable production hosting.",
     ],
   },
 };
