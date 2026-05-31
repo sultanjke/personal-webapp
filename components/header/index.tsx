@@ -30,10 +30,10 @@ function MobileHeader() {
       </Link>
       <div className="flex-1"></div>
       <LocationTag
-        city="Almaty"
+        city="Atyrau"
         country="Kazakhstan"
-        cityCode="ALA"
-        timeZone="Asia/Almaty"
+        cityCode="GUW"
+        timeZone="Asia/Atyrau"
         size="sm"
         variant="compact"
         compactContent="city-time"
@@ -58,7 +58,7 @@ function PublicWebsiteNav() {
               mecheyev.dev
             </HybridLink>
             <div className="hidden sm:flex">
-              <LocationTag city="Almaty" country="Kazakhstan" timeZone="Asia/Almaty" size="sm" />
+              <LocationTag city="Atyrau" country="Kazakhstan" timeZone="Asia/Atyrau" size="sm" />
             </div>
           </div>
         </li>
