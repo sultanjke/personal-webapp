@@ -131,7 +131,7 @@ function Tools({ tools }) {
           return (
             <li
               key={`technologies-used-${index}`}
-              className="rd-full b-1 b-base6  px-2.5 fs-xs whitespace-nowrap c-base11"
+              className="rd-full b-1 b-base6 px-2.5 fs-xs whitespace-nowrap c-base11 flex items-center justify-center"
             >
               {t}
             </li>

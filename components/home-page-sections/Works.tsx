@@ -32,7 +32,7 @@ export default function Works({ posts }: { posts: Post[] }) {
             relatedBlogPost={posts.find((p) => p.id === "darsoon")}
             gradient="from-[#806761]/80 via-[#806761]/30 "
             borderGradeintFrom="from-[#806761]/90"
-            linkToProject="https://washly.kz/"
+            linkToProject="https://washly-landing.vercel.app/"
           />
           <WorkItem
             {...WORKS_DATA.stockify}
@@ -40,7 +40,7 @@ export default function Works({ posts }: { posts: Post[] }) {
             gridColumn="xs:g-col-2/3"
             gradient=" from-[#4C85FF] via-[#4C85FF]/30 "
             borderGradeintFrom="from-[#4C85FF]/90"
-            linkToProject="https://stockify.rocks/"
+            linkToProject="https://stockify-client.onrender.com/"
           />
           <WorkItem
             {...WORKS_DATA.apecpetrotechnic}

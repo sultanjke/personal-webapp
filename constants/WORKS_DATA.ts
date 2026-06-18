@@ -43,7 +43,7 @@ const WORKS_DATA: WorkData = {
   washly: {
     title: "Washly",
     subtitle: "A landing-page for an on-demand car wash platform",
-    tools: ["NextJS", "React", "TypeScript", "Server Components", "Tailwind CSS"],
+    tools: ["NextJS", "React", "TypeScript", "Tailwind CSS", "Radix UI"],
     imgs: [DarsoonImage],
     githubLink: "https://github.com/sultanjke/washly-landing-page",
     description:
@@ -89,11 +89,10 @@ const WORKS_DATA: WorkData = {
   mecheyevs: {
     title: "📍 You're here!",
     subtitle: "A portfolio website to showcase my works",
-    tools: ["NextJS", "TypeScript", "React", "Tailwind CSS"],
+    tools: ["NextJS", "TypeScript", "React", "Tailwind CSS", "Framer Motion", "Radix UI" ],
     description:
       "A portfolio website to showcase my works, built with Next.js, React, and integrated with MetaMask for web3 functionalities.",
     imgs: [NumbersForThingsImage],
-    githubLink: "https://github.com/sultanjke/mecheyev.dev",
     whatIDid: [
       "Designed and developed the entire portfolio website from scratch, focusing on responsive design and user experience.",
     ],
@@ -102,9 +101,9 @@ const WORKS_DATA: WorkData = {
     title: "Stockify",
     subtitle:
       "Building and deploying a full-stack Inventory (Warehouse) Management Application using Nextjs, Redux, Node, and AWS.",
-    tools: ["NextJS", "React", "Redux", "Tailwind CSS", "NodeJS", "AWS Services"],
+    tools: ["NextJS", "React", "Redux", "Tailwind CSS", "NodeJS", "AWS Services", "Prisma ORM", "Material UI"],
     imgs: [JacksHouseImage],
-    githubLink: "https://github.com/sultanjke/inventory-management-system",
+    githubLink: "https://github.com/sultanjke/stockify-client",
     description:
       "This is a complete Full Stack Inventory Management Dashboard Application designed to streamline business operations. It allows users to track inventory, manage products, monitor sales and purchases, and view expense summaries through an interactive dashboard.",
     whatIDid: [
