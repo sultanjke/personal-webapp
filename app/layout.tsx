@@ -25,6 +25,14 @@ export const metadata: Metadata = {
   },
   description: description,
   metadataBase: new URL("https://mecheyev.dev"),
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
   twitter: {
     card: "summary_large_image",
     title: title,
