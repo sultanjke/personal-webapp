@@ -1,10 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import darsoonLogo from "@/public/static/logo/darsoon-logo.png";
-import darsoonLogoIcon from "@/public/static/logo/darsoon-logo-icon.png";
-import Image from "next/image";
-import * as Toggle from "@radix-ui/react-toggle";
 import { createContext, useContext, useState } from "react";
 import MobileOnly from "./ui/MobileOnly";
 import Button from "./ui/button";
@@ -77,38 +72,6 @@ function SideNav({ className }) {
   );
 }
 
-function Logo({ isCollapsed }) {
-  return (
-    <Link href="/" className="fw-300 leading-0 ">
-      {isCollapsed ? (
-        <Image src={darsoonLogoIcon} alt="Darsoon" className="max-w-6" />
-      ) : (
-        <Image src={darsoonLogo} alt="Darsoon" className="max-w-20" />
-      )}
-      {!isCollapsed && <span className="text-sm tracking-widest ">Dashboard</span>}
-    </Link>
-  );
-}
-
-function CollapseToggle({ isCollapsed, setIsCollapsed }) {
-  return (
-    <div className="hidden sm:block  -mis-1.5">
-      <Toggle.Root
-        pressed={isCollapsed}
-        onPressedChange={(v) => setIsCollapsed(v)}
-        aria-label="Toggle italic"
-        className={`bg-base3
-          hover:bg-base4
-      data-[state=on]:bg-base3
-       flex h-6 w-6  items-center justify-center rounded b-1 b-base3  leading-4 `}
-      >
-        <span className={"sr-only"}>Callpase Side Nav</span>
-        {isCollapsed ? <Icon name="bf-i-ph-caret-right" /> : <Icon name="bf-i-ph-caret-left" />}
-      </Toggle.Root>
-    </div>
-  );
-}
-
 function NavLink({ href, className, children, onClick }) {
   const { isCollapsed } = useContext(NavContext);
   return (
@@ -150,15 +113,6 @@ function PublicWebsiteNav({ setIsSideMenuOpen }) {
       >
         Tools
       </NavLink>
-      {/* <NavLink
-        href="#blog"
-        className="hover:c-base11"
-        onClick={() => {
-          setIsSideMenuOpen(false);
-        }}
-      >
-        Blog
-      </NavLink> */}
       <NavLink
         href="#contact"
         className="hover:c-base11"

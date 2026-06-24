@@ -1,4 +1,5 @@
 import ACHIEVEMENTS_DATA from "@/constants/ACHIEVEMENTS_DATA";
+import Icon from "../ui/Icon";
 import DesktopOnly from "../ui/DesktopOnly";
 import GradientMask from "../ui/GradientMask";
 import MobileOnly from "../ui/MobileOnly";
@@ -38,7 +39,7 @@ export default function Achievements() {
   );
 }
 
-function AchievementItem({ competition, award, date, logo, description }: any) {
+function AchievementItem({ competition, award, date, logo, website, description }: any) {
   return (
     <li className="-ml-1.75 flex gap-2">
       <div className="w-3 h-3 bg-[#5a6169] rd-1 shrink-0 grow-0"></div>
@@ -47,6 +48,17 @@ function AchievementItem({ competition, award, date, logo, description }: any) {
           <div className="flex items-center gap-2">
             {logo && <img src={logo} alt={competition} className="w-8 h-8 object-cover rounded-md" />}
             <div className="H5 line-height-0.8 tracking-wide">{competition}</div>
+            {website && (
+              <a
+                href={website}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Visit ${competition} website`}
+                className="c-base11 hover:c-base12 shrink-0 leading-0 mb-1"
+              >
+                <Icon name="i-ph-arrow-square-out" className="fs-lg inline-block" />
+              </a>
+            )}
           </div>
           <Space size="h-1" />
           <div className="flex flex-wrap items-baseline tracking-wide">

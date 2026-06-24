@@ -1,18 +1,21 @@
-import DarsoonImage from "@/public/works/darsoon.png";
-import DarsoonImage2 from "@/public/works/darsoon-dashboard.png";
-import JacksHouseImage from "@/public/works/jackshouse.png";
-import DbiliaImage from "@/public/works/dbilia.png";
-import DbiliaImage2 from "@/public/works/dbilia-2.png";
-import DbiliaImage3 from "@/public/works/dbilia-3.png";
-import NumbersForThingsImage from "@/public/works/numbers-for-things.png";
-import MomentaImage from "@/public/works/momenta.png";
-import DbiliaPremierImage from "@/public/works/dbilia-premier.png";
+import WashlyImage from "@/public/works/washly.png";
+import StockifyImage from "@/public/works/stockify-dashboard.png";
+import ApecImage from "@/public/works/apec.png";
+import ApecImage2 from "@/public/works/apec-2.png";
+import ApecImage3 from "@/public/works/apec-3.png";
+import Portfolio from "@/public/works/portfolio.png";
+import KBCImage from "@/public/works/kbc.png";
 import ShanyraqImage1 from "@/public/works/shanyraq-1.png";
 import ShanyraqImage3 from "@/public/works/shanyraq-3.png";
 import ShanyraqImage4 from "@/public/works/shanyraq-4.png";
 import ShanyraqImage5 from "@/public/works/shanyraq-5.png";
 import ShanyraqImage6 from "@/public/works/shanyraq-6.png";
 import ShanyraqImage7 from "@/public/works/shanyraq-7.png";
+import StockifyShowcase from "@/public/works/stockify-dashboard.png";
+import StockifyShowcase2 from "@/public/works/stockify-inventory.png";
+import StockifyShowcase3 from "@/public/works/stockify-products.png";
+import StockifyShowcase4 from "@/public/works/stockify-settings.png";
+import StockifyShowcase5 from "@/public/works/stockify-expenses.png";
 import { StaticImageData } from "next/image";
 
 type WorkDataItem = {
@@ -33,7 +36,7 @@ const WORKS_DATA: WorkData = {
     title: "APEC PetroTechnic",
     subtitle: "UI & UX Design for the college website",
     tools: ["Figma", "Wordpress"],
-    imgs: [DbiliaImage, DbiliaImage2, DbiliaImage3],
+    imgs: [ApecImage, ApecImage2, ApecImage3],
     githubLink:
       "https://www.figma.com/proto/Pf2gXttoaufRbSOVSt4pg0/apec.edu.kz?page-id=0%3A1&node-id=6-2&viewport=518%2C190%2C0.11&t=CWSHFrRQDkyrbtHT-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=6%3A2",
     description:
@@ -44,7 +47,7 @@ const WORKS_DATA: WorkData = {
     title: "Washly",
     subtitle: "A landing-page for an on-demand car wash platform",
     tools: ["NextJS", "React", "TypeScript", "Tailwind CSS", "Radix UI"],
-    imgs: [DarsoonImage],
+    imgs: [WashlyImage],
     githubLink: "https://github.com/sultanjke/washly-landing-page",
     description:
       "Next.js 16 + React 19 app-router landing page with TypeScript, Tailwind CSS v4, and Next Themes for light/dark theming.",
@@ -79,7 +82,7 @@ const WORKS_DATA: WorkData = {
     title: "Kausar Business Consulting",
     subtitle: "UI & UX Design for the Kausar Business Consulting Agency",
     tools: ["Figma"],
-    imgs: [MomentaImage],
+    imgs: [KBCImage],
     githubLink:
       "https://www.figma.com/proto/ImFytyA2QUKEcnx8kCAVav/BI---TECH--Kausar-Business-Consulting--Project?page-id=0%3A1&node-id=47-2&viewport=1591%2C451%2C0.36&t=D5PrW2z1m2Fxf8NU-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=47%3A2",
     description:
@@ -92,7 +95,7 @@ const WORKS_DATA: WorkData = {
     tools: ["NextJS", "TypeScript", "React", "Tailwind CSS", "Framer Motion", "Radix UI" ],
     description:
       "A portfolio website to showcase my works, built with Next.js, React, and integrated with MetaMask for web3 functionalities.",
-    imgs: [NumbersForThingsImage],
+    imgs: [Portfolio],
     whatIDid: [
       "Designed and developed the entire portfolio website from scratch, focusing on responsive design and user experience.",
     ],
@@ -102,7 +105,7 @@ const WORKS_DATA: WorkData = {
     subtitle:
       "Building and deploying a full-stack Inventory (Warehouse) Management Application using Nextjs, Redux, Node, and AWS.",
     tools: ["NextJS", "React", "Redux", "Tailwind CSS", "NodeJS", "AWS Services", "Prisma ORM", "Material UI"],
-    imgs: [JacksHouseImage],
+    imgs: [StockifyImage, StockifyShowcase, StockifyShowcase2, StockifyShowcase3, StockifyShowcase4, StockifyShowcase5],
     githubLink: "https://github.com/sultanjke/stockify-client",
     description:
       "This is a complete Full Stack Inventory Management Dashboard Application designed to streamline business operations. It allows users to track inventory, manage products, monitor sales and purchases, and view expense summaries through an interactive dashboard.",

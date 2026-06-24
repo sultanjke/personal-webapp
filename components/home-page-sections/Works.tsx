@@ -4,9 +4,8 @@ import WorkItem from "./WorkItem";
 import WORKS_DATA from "@/constants/WORKS_DATA";
 import { CardContainer } from "./WorkItemCard";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
-import { Post } from "@/lib/api";
 
-export default function Works({ posts }: { posts: Post[] }) {
+export default function Works() {
   return (
     <section className="relative">
       <div className="mx-auto max-w-page">
@@ -29,7 +28,6 @@ export default function Works({ posts }: { posts: Post[] }) {
             gridRow="xs:g-row-3/5"
             gridColumn="xs:g-col-2/3"
             categories={["UI Design", "Front End", "Back End"]}
-            relatedBlogPost={posts.find((p) => p.id === "darsoon")}
             gradient="from-[#806761]/80 via-[#806761]/30 "
             borderGradeintFrom="from-[#806761]/90"
             linkToProject="https://washly-landing.vercel.app/"
@@ -47,7 +45,6 @@ export default function Works({ posts }: { posts: Post[] }) {
             gridRow="xs:g-row-4/6"
             gridColumn="xs:g-col-1/2"
             categories={["UI Design", "Front End"]}
-            relatedBlogPost={posts.find((p) => p.id === "dbilia")}
             gradient="from-[#0F6E52]  via-[#0F6E52]/30"
             borderGradeintFrom="from-[#0F6E52]/90"
           />
@@ -56,7 +53,6 @@ export default function Works({ posts }: { posts: Post[] }) {
             gridRow="xs:g-row-6/10"
             gridColumn="xs:g-col-1/2"
             categories={["UI Design", "Front End"]}
-            relatedBlogPost={posts.find((p) => p.id === "momenta")}
             gradient="from-[#462D45] via-[#372028]/30"
             borderGradeintFrom="from-[#462D45]/90"
           />

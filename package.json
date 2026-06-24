@@ -29,6 +29,7 @@
     "@radix-ui/react-tooltip": "^1.1.2",
     "clsx": "^2.1.1",
     "colorjs.io": "^0.5.2",
+    "developer-icons": "^7.0.1",
     "framer-motion": "^11.3.24",
     "gray-matter": "^4.0.3",
     "js-yaml": "^4.1.1",

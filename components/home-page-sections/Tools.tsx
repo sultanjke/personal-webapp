@@ -8,6 +8,7 @@ import ToolTip from "../ui/Tooltip";
 import { useState, useRef, useEffect } from "react";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
+import { PostgreSQL } from "developer-icons";
 
 function generateGlowGradient(color: string) {
   return `radial-gradient(circle, ${color} 10%, transparent 20%),
@@ -127,12 +128,25 @@ export default function Tools() {
             glowColor="bg-sky3A"
             glowBlur="blur-70"
             glowOpacity="opacity-40"
-            gridPosition="g-col-3/5 g-row-3/5  xxs:g-col-4/6 xxs:g-row-1/3"
+            gridPosition="g-col-3/5 g-row-3/4  xxs:g-col-4/6 xxs:g-row-1/2"
             spotlightColor="#61DAFB"
             src="/tool-logos/react.svg"
             alt="React"
             size="w-7/10"
             isGlowing={glowingCategory === "most-used"}
+            glowingCategory={glowingCategory}
+            isMobile={isMobile}
+          />
+          <Li
+            bgGradient="bg-gradient-to-b from-transparent via-transparent to-slate2"
+            borderGradeintFrom="from-sand4A"
+            glowColor="bg-bronze4A"
+            gridPosition="g-col-3/5 g-row-4/5  xxs:g-col-4/6 xxs:g-row-2/3"
+            spotlightColor="#ffffff"
+            src="/tool-logos/shadcnui.svg"
+            size="w-8/10"
+            alt="shadcn/ui"
+            isGlowing={glowingCategory === "favorite"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
@@ -154,12 +168,13 @@ export default function Tools() {
           <Li
             bgGradient=" bg-gradient-to-b from-mauve1A via-mauve1 to-mauve2A "
             borderGradeintFrom="from-gold4A"
-            glowColor="bg-gold3A"
+            glowColor="bg-blue3A"
             gridPosition="g-col-1/3 g-row-4/5    xxs:g-col-4/6 xxs:g-row-3/4"
-            spotlightColor="#E6007A"
-            src="/tool-logos/radix-ui.svg"
-            size="w-6/10 filter-invert"
-            alt="Radix-UI"
+            spotlightColor="#FFFFFF"
+            src="/tool-logos/docker-logo-white.svg"
+            size="w-6/10"
+            alt="docker"
+            isGlowing={glowingCategory === "favorite"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
@@ -168,10 +183,10 @@ export default function Tools() {
             borderGradeintFrom="from-amber3A"
             glowColor="bg-amber3A"
             gridPosition="g-col-4/5 g-row-1/3  xxs:g-col-6/7 xxs:g-row-2/4"
-            spotlightColor="#FF5D01"
-            src="/tool-logos/astrojs.svg"
-            alt="Astro"
-            size=""
+            spotlightColor=" #F05032"
+            src="tool-logos/aws.svg"
+            alt="AWS"
+            size="w-7/10"
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
@@ -202,7 +217,6 @@ export default function Tools() {
             spotlightColor="#F24E1E"
             src="/tool-logos/figma.svg"
             alt="Figma"
-            size=""
             isGlowing={glowingCategory === "most-used"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
@@ -213,48 +227,52 @@ export default function Tools() {
             borderGradeintFrom="from-sand4A"
             glowColor="bg-sand3A"
             gridPosition="  xxs:g-col-7/9 xxs:g-row-4/5"
-            spotlightColor="#969696"
-            src="/tool-logos/unocss.svg"
-            alt="UnoCSS"
+            spotlightColor="#FFFFFF"
+            src="/tool-logos/prisma.svg"
+            size="w-6/10 brightness-0 invert"
+            alt="prisma"
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
           <Li
             className="col-span-2"
-            bgGradient=" bg-gradient-to-b from-cyan2A to-cyan3A"
+            bgGradient=" bg-gradient-to-b from-cyan1A via-cyan2A to-cyan3A"
             borderGradeintFrom="from-cyan4A"
             glowColor="bg-cyan3A"
             gridPosition="g-col-3/5 g-row-8/9  xxs:g-col-2/4 xxs:g-row-5/6"
             spotlightColor="#38BDF8"
             src="/tool-logos/tailwindcss.svg"
+            size="w-9/10"
             alt="TailwindCSS"
             isGlowing={glowingCategory === "most-used"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
           <Li
-            bgGradient="bg-gradient-to-b from-transparent via-transparent to-blue1A  "
-            borderGradeintFrom="from-sky4A"
-            glowColor="bg-sky3A"
+            bgGradient="bg-gradient-to-b from-transparent via-transparent to-green1A"
+            borderGradeintFrom="from-mint4A"
+            glowColor="bg-mint3A"
             glowBlur="blur-50"
             glowOpacity="opacity-80"
             gridPosition="g-col-1/3 g-row-8/9  xxs:g-col-1/3 xxs:g-row-4/5"
-            spotlightColor="#2C4F7C"
-            src="/tool-logos/solidjs.svg"
-            size="w-8/10"
-            alt="Solidjs"
-            isGlowing={glowingCategory === "favorite"}
+            spotlightColor="#009688"
+            src="/tool-logos/fastapi.svg"
+            size="w-6/10"
+            alt="FastAPI"
+            isGlowing={glowingCategory === "favorite" || glowingCategory === "painful"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
           <Li
-            bgGradient="bg-gradient-to-b from-purple1 to-purple4  "
-            borderGradeintFrom="from-purple5A"
-            glowColor="bg-purple3A"
-            gridPosition="g-col-1/2 g-row-7/8  xxs:g-col-1/2 xxs:g-row-5/6"
-            spotlightColor="#646CFF"
-            src="/tool-logos/vite.svg"
-            alt="Vite"
+            bgGradient="bg-gradient-to-b from-sky1A via-sky2A via-55% to-sky3A "
+            borderGradeintFrom="from-sky4A"
+            glowColor="bg-sky3A"
+            gridPosition="g-col-1/2 g-row-3/4  xxs:g-col-3/4 xxs:g-row-4/5"
+            spotlightColor="#FFFFFF"
+            IconComponent={PostgreSQL}
+            alt="PostgreSQL"
+            size="w-10"
+            isGlowing={glowingCategory === "most-used"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
@@ -263,34 +281,38 @@ export default function Tools() {
             borderGradeintFrom="from-indigo4A"
             glowColor="bg-indigo3A"
             gridPosition="g-col-4/5 g-row-6/7  xxs:g-col-8/9 xxs:g-row-5/6"
-            spotlightColor="#264DE4"
-            src="/tool-logos/css.svg"
-            alt="CSS"
-            isGlowing={glowingCategory === "favorite"}
-            glowingCategory={glowingCategory}
-            isMobile={isMobile}
-          />
-          <Li
-            bgGradient=" bg-gradient-to-b from-base2A via-orange3A to-orange4A"
-            borderGradeintFrom="from-orange4A"
-            glowColor="bg-orange3A"
-            gridPosition="g-col-4/5 g-row-5/6  xxs:g-col-7/8 xxs:g-row-5/6"
-            spotlightColor="#E34F26"
-            src="/tool-logos/html.svg"
-            alt="HTML"
-            glowingCategory={glowingCategory}
-            isMobile={isMobile}
-          />
-          <Li
-            bgGradient=" bg-gradient-to-b from-sky1 via-sky2 to-sky3  "
-            borderGradeintFrom="from-sky4"
-            glowColor="bg-sky3A"
-            gridPosition="g-col-1/2 g-row-3/4  xxs:g-col-3/4 xxs:g-row-4/5"
-            spotlightColor="#3178C6"
+            spotlightColor="#FFFFFF"
             src="/tool-logos/typescript.svg"
+            size="w-6/10"
             alt="TypeScript"
+            isGlowing={glowingCategory === "favorite" || glowingCategory === "painful"}
+            glowingCategory={glowingCategory}
+            isMobile={isMobile}
+          />
+          <Li
+            bgGradient=" bg-gradient-to-b from-base2A via-yellow3A to-yellow4A"
+            borderGradeintFrom="from-yellow4A"
+            glowColor="bg-yellow3A"
+            gridPosition="g-col-4/5 g-row-5/6  xxs:g-col-7/8 xxs:g-row-5/6"
+            spotlightColor="#F7DF44"
+            src="/tool-logos/javascript.svg"
+            size="w-6/10"
+            alt="JavaScript"
+            isGlowing={glowingCategory === "favorite" || glowingCategory === "painful"}
+            glowingCategory={glowingCategory}
+            isMobile={isMobile}
+          />
+          <Li
+            bgGradient="bg-gradient-to-b from-green1A via-green2A to-green3A"
+            borderGradeintFrom="from-green4A"
+            glowColor="bg-sky3A"
+            glowBlur="blur-50"
+            glowOpacity="opacity-80"
+            gridPosition="g-col-1/2 g-row-7/8  xxs:g-col-1/2 xxs:g-row-5/6"
+            spotlightColor="#3ECF8E"
+            src="/tool-logos/neon.svg"
+            alt="Neon"
             size="w-9/10"
-            isGlowing={glowingCategory === "painful"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
@@ -349,6 +371,7 @@ function Li(props) {
       <GradientBorderOverlay from={props?.borderGradeintFrom} to="to-transparent" direction="135deg" />
       <div className="flex justify-center items-center p-4  xxs:!p-3 xs:p-4 sm:p-4 h-full relative z-10 rounded-[inherit]">
         {props.icon && <Icon name={props.icon} className={`${props.size}`} />}
+        {props.IconComponent && <props.IconComponent className={`h-auto ${props?.size}`} aria-label={props.alt} />}
         {props.src && <img src={props.src} alt={props.alt} className={`object-cover  ${props?.size}`} />}
       </div>
     </li>

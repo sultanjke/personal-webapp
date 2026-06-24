@@ -1,4 +1,5 @@
 import EDUCATION_DATA from "@/constants/EDUCATION_DATA";
+import Icon from "../ui/Icon";
 import DesktopOnly from "../ui/DesktopOnly";
 import GradientMask from "../ui/GradientMask";
 import MobileOnly from "../ui/MobileOnly";
@@ -44,6 +45,7 @@ function EducationItem({
   endMobile,
   university,
   logo,
+  website,
   details,
 }: {
   degree: string;
@@ -53,6 +55,7 @@ function EducationItem({
   endMobile: string;
   university: string;
   logo?: string;
+  website?: string;
   details: string[];
 }) {
   return (
@@ -63,6 +66,17 @@ function EducationItem({
           <div className="flex items-center gap-2">
             {logo && <img src={logo} alt={university} className="w-8 h-8 object-contain bg-white rounded-md" />}
             <div className="H5 line-height-0.8 tracking-wide">{university}</div>
+            {website && (
+              <a
+                href={website}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Visit ${university} website`}
+                className="c-base11 hover:c-base12 shrink-0 leading-0 mb-1"
+              >
+                <Icon name="i-ph-arrow-square-out" className="fs-lg inline-block" />
+              </a>
+            )}
           </div>
           <Space size="h-1" />
           <div className="flex flex-wrap items-baseline tracking-wide">

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import HamburgerButton from "./HamburgerButton";
-import BlogLink from "./HybridLink";
 import DesktopHeaderTempalte from "./DesktopHeaderContainer";
 import HybridLink from "./HybridLink";
 import MobileHeaderTempalte from "./MobileHeaderContainer";
@@ -72,12 +71,6 @@ function PublicWebsiteNav() {
             Tools
           </a>
         </li>
-        {/* <li>
-          <HybridLink pageUrl="/" inSamePageHref={"#blog"} href={"/blog"} className="hover:c-base11 rd-1">
-            Blog
-          </HybridLink>
-        </li> */}
-
         <li>
           <a href="#contact" className="hover:c-base11 rd-1">
             Contact

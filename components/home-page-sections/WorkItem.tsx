@@ -2,7 +2,6 @@ import { StaticImageData } from "next/image";
 import Modal from "../ui/modal";
 import WorkItemCard from "./WorkItemCard";
 import WorkItemModalContent from "./WorkItemModalContent";
-import { Post } from "@/lib/api";
 
 type Category = "UI Design" | "Front End" | "Back End";
 
@@ -21,7 +20,6 @@ type Props = {
   borderColor?: string;
   borderGradeintFrom: string;
   borderGradeintTo?: string;
-  relatedBlogPost?: Post;
   whatIDid: string[];
   categories?: Category[];
   linkToProject?: string;
@@ -39,7 +37,6 @@ export default function WorkItem({
   subtitle,
   description,
   tools,
-  relatedBlogPost,
   gradient,
   borderColor,
   borderGradeintFrom,
@@ -76,7 +73,6 @@ export default function WorkItem({
             title,
             description,
             subtitle,
-            relatedBlogPost,
             tools,
             imgs,
             whatIDid,

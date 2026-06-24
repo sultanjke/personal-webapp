@@ -1,6 +1,7 @@
 type EducationDataItem = {
   university: string;
   logo?: string;
+  website?: string;
   degree: string;
   start: string;
   end: string;
@@ -13,8 +14,8 @@ type EducationData = Record<string, EducationDataItem>;
 const EDUCATION_DATA: EducationData = {
   kbtu: {
     university: 'Kazakh-British Technical University',
-    logo: '/education/kbtu.png',
-    degree: "Bachelor of Science in Information Systems",
+    website: "https://kbtu.edu.kz",
+    degree: "Bachelor's Degree in Information Systems",
     start: "• September 2025",
     end: "June 2028",
     startMobile: "• Sep 2025",
@@ -25,8 +26,8 @@ const EDUCATION_DATA: EducationData = {
   },
   apec: {
     university: "APEC PetroTechnic",
-    logo: '/education/apec.jpg',
-    degree: "Associate's Degree in Computer Science",
+    website: "https://apec.edu.kz",
+    degree: "Associate's Degree in Computer Systems and Software Engineering",
     start: "• September 2021",
     end: "May 2025",
     startMobile: "• Sep 2021",

@@ -1,6 +1,3 @@
-import { Post } from "@/lib/api";
-import Space from "../ui/Space";
-import LinkButton from "../ui/button/LinkButton";
 import Icon from "../ui/Icon";
 import Gallery from "../ui/Gallery";
 import { StaticImageData } from "next/image";
@@ -13,7 +10,6 @@ type Props = {
   description: string;
   tools: string[];
   imgs: StaticImageData[];
-  relatedBlogPost?: Post;
   whatIDid: string[];
   categories?: Category[];
   linkToProject?: string;
@@ -43,7 +39,6 @@ export default function WorkItemModalContent({
   imgs,
   description,
   subtitle,
-  relatedBlogPost,
   tools,
   whatIDid,
   categories,
@@ -92,14 +87,6 @@ export default function WorkItemModalContent({
             return <li key={`${title}-what-I-did-${index}`}>{i}</li>;
           })}
       </ul>
-      {/* {relatedBlogPost && (
-        <>
-          <div className="h-6"></div>
-          <p className="">Learn more about this project in the blog post below.</p>
-          <div className="h-6"></div>
-          <RelatedBlogPost post={relatedBlogPost} />
-        </>
-      )} */}
     </div>
   );
 }
@@ -142,27 +129,3 @@ function Tools({ tools }) {
   );
 }
 
-function RelatedBlogPost({ post }: { post: Post }) {
-  return (
-    <div>
-      <article className="b-1 b-base5 p-6 rd-3  relative isolate">
-        <Space size="h-8" />
-        <h5 className="H1">{post.title}</h5>
-        <Space size="h-4" />
-        <p className="">{post.subtitle}</p>
-        <p className="c-base11 fs-sm">{post.date}</p>
-        <Space size="h-8" />
-        <div
-          className="space-y-1.5em max-h-50rem overflow-hidden isolate"
-          dangerouslySetInnerHTML={{ __html: post.html }}
-        />
-        <div className="absolute bottom-0 left-0 right-0 z-10 h-40rem bg-gradient-to-t from-base1 from-20%  to-transparent flex justify-center items-end p-6 rd-b-3 z-10">
-          <LinkButton href={`/blog/${post.id}`} className="fs-xl flex gap-2" variation="outline-accent">
-            Read More
-            <Icon name="bf-i-ph-arrow-right" />
-          </LinkButton>
-        </div>
-      </article>
-    </div>
-  );
-}
