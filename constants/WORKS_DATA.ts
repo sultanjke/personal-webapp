@@ -105,7 +105,7 @@ const WORKS_DATA: WorkData = {
     subtitle:
       "Building and deploying a full-stack Inventory (Warehouse) Management Application using Nextjs, Redux, Node, and AWS.",
     tools: ["NextJS", "React", "Redux", "Tailwind CSS", "NodeJS", "AWS Services", "Prisma ORM", "Material UI"],
-    imgs: [StockifyImage, StockifyShowcase, StockifyShowcase2, StockifyShowcase3, StockifyShowcase4, StockifyShowcase5],
+    imgs: [StockifyImage, StockifyShowcase2, StockifyShowcase3, StockifyShowcase4, StockifyShowcase5],
     githubLink: "https://github.com/sultanjke/stockify-client",
     description:
       "This is a complete Full Stack Inventory Management Dashboard Application designed to streamline business operations. It allows users to track inventory, manage products, monitor sales and purchases, and view expense summaries through an interactive dashboard.",
