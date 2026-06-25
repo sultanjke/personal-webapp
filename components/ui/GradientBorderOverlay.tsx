@@ -1,13 +1,9 @@
 import { CSSProperties } from "react";
 
-// Usage:
-// Add relative class to the parrent.
-// the paretnt shouldn't any border.
-
 export default function GradientBorderOverlay({
-  from = "from-slate4A",
-  to = "to-slate3A",
-  via = "via-slate2A",
+  from = "from-slate6A",
+  to = "to-transparent",
+  via = "via-slate5A",
   direction = "to bottom",
   borderWidth = "b-1",
   mixBlendMode = "mix-blend-screen",

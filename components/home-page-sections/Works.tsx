@@ -50,7 +50,7 @@ export default function Works() {
           />
           <WorkItem
             {...WORKS_DATA.kbc}
-            gridRow="xs:g-row-6/10"
+            gridRow="xs:g-row-6/9"
             gridColumn="xs:g-col-1/2"
             categories={["UI Design", "Front End"]}
             gradient="from-[#462D45] via-[#372028]/30"
@@ -58,7 +58,7 @@ export default function Works() {
           />
           <WorkItem
             {...WORKS_DATA.mecheyevs}
-            gridRow="xs:g-row-5/8"
+            gridRow="xs:g-row-5/7"
             gridColumn="xs:g-col-2/3"
             categories={["UI Design", "Front End", "Back End"]}
             gradient="from-[#695796] via-[#695796]/30"
@@ -72,7 +72,7 @@ export default function Works() {
             gradient="from-[#8F4F3B] via-[#8F4F3B]/30"
             borderGradeintFrom="from-[#8F4F3B]/90"
           /> */}
-          <li className=" rd-3  sahdow-xl  bg-clip-padding xs:g-row-8/10 xs:g-col-2/3 grid">
+          <li className=" rd-3  sahdow-xl  bg-clip-padding xs:g-row-7/9 xs:g-col-2/3 grid">
             <a href="/#contact" className="block rd-3">
               <CardContainer
                 gradient={""}

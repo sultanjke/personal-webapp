@@ -1,3 +1,4 @@
+import Image from "next/image";
 import EXPERIENCES_DATA from "@/constants/EXPERIENCES_DATA";
 import ShowMore from "../ShowMore";
 import DesktopOnly from "../ui/DesktopOnly";
@@ -49,7 +50,6 @@ function WorkExperience({
   startMobile,
   endMobile,
   company,
-  logo,
   whatIDid,
   githubLink,
   projectLink,
@@ -60,23 +60,67 @@ function WorkExperience({
   startMobile: string;
   endMobile: string;
   company: string;
-  logo: string;
   whatIDid: string[];
   githubLink?: string;
   projectLink?: string;
 }) {
+  const shouldUseShowMore = company !== "BI - TECH, Freelance";
+  const experienceDetails = (
+    <>
+      <ul
+        className={`list-disc-outside  fs-sm space-y-1.2em `}
+        style={{
+          listStyleImage: 'url("circle-list-item-marker.svg")',
+        }}
+      >
+        {whatIDid &&
+          whatIDid.length > 0 &&
+          whatIDid.map((item, index: number) => {
+            return <Li key={`what-i-did-${title}-${index}`}>{item}</Li>;
+          })}
+      </ul>
+      {(githubLink || projectLink) && (
+        <div className="flex gap-2 mt-4 ml-3">
+          {githubLink &&
+            (githubLink.startsWith("http") ? (
+              <LinkPreview
+                url={githubLink}
+                className="flex items-center gap-1 hover:underline text-white h-auto! py-1! px-3! text-xs b-1 b-base5A rd-1"
+              >
+                <Icon name="bf-i-ph-github-logo" />
+                Source
+              </LinkPreview>
+            ) : (
+              <div className="flex items-center gap-1 text-gray-400 text-xs">
+                <Icon name="bf-i-ph-lock-key mr-1" />
+                {githubLink}
+              </div>
+            ))}
+          {projectLink && (
+            <LinkPreview
+              url={projectLink}
+              className="flex items-center gap-1 hover:underline text-white h-auto! py-1! px-3! text-xs b-1 b-base5A rd-1"
+            >
+              <Icon name="bf-i-ph-arrow-up-right" />
+              Project
+            </LinkPreview>
+          )}
+        </div>
+      )}
+    </>
+  );
+
   return (
     <li className="-ml-1.75  flex gap-2">
       <div className="w-3 h-3 bg-[#5a6169] rd-1 shrink-0 grow-0"></div>
       <div className="pis-2">
         <h3 className="">
-          <div className="flex items-center gap-2">
-            {logo && <img src={logo} alt={company} className="w-8 h-8 object-contain rounded-md" />}
-            <div className="H5 line-height-0.8 tracking-wide">{company}</div>
+          <div className="flex items-center gap-3">
+            <div className="H5 line-height-0.8 tracking-wide">{title}</div>
           </div>
           <Space size="h-1" />
           <div className="flex flex-wrap items-baseline  tracking-wide">
-            <div className="font-content  c-base11 whitespace-nowrap mie-2">{title}</div>
+            <div className="font-content  c-base11 whitespace-nowrap mie-2">{company}</div>
             <DesktopOnly>
               <div className="c-base11 fs-sm ">
                 {start} - {end}
@@ -91,46 +135,7 @@ function WorkExperience({
         </h3>
 
         <Space size="h-6" />
-        <ShowMore minHeight="3em">
-          <ul
-            className={`list-disc-outside  fs-sm space-y-1.2em `}
-            style={{
-              listStyleImage: 'url("circle-list-item-marker.svg")',
-            }}
-          >
-            {whatIDid &&
-              whatIDid.length > 0 &&
-              whatIDid.map((item, index: number) => {
-                return <Li key={`what-i-did-${title}-${index}`}>{item}</Li>;
-              })}
-          </ul>
-          <div className="flex gap-2 mt-4 ml-3">
-            {githubLink &&
-              (githubLink.startsWith("http") ? (
-                <LinkPreview
-                  url={githubLink}
-                  className="flex items-center gap-1 hover:underline text-white h-auto! py-1! px-3! text-xs b-1 b-base5A rd-1"
-                >
-                  <Icon name="bf-i-ph-github-logo" />
-                  Source
-                </LinkPreview>
-              ) : (
-                <div className="flex items-center gap-1 text-gray-400 text-xs">
-                  <Icon name="bf-i-ph-lock-key mr-1" />
-                  {githubLink}
-                </div>
-              ))}
-            {projectLink && (
-              <LinkPreview
-                url={projectLink}
-                className="flex items-center gap-1 hover:underline text-white h-auto! py-1! px-3! text-xs b-1 b-base5A rd-1"
-              >
-                <Icon name="bf-i-ph-arrow-up-right" />
-                Project
-              </LinkPreview>
-            )}
-          </div>
-        </ShowMore>
+        {shouldUseShowMore ? <ShowMore minHeight="3em">{experienceDetails}</ShowMore> : experienceDetails}
 
         <Space size="xs:h-2 h-8" />
       </div>

@@ -21,7 +21,7 @@ const EDUCATION_DATA: EducationData = {
     startMobile: "• Sep 2025",
     endMobile: "Jun 2028",
     details: [
-      "School of Information Technology and Engineering",
+      "Pursuing Bachelor's in Information Systems with focus on software engineering.",
     ],
   },
   apec: {

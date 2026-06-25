@@ -107,7 +107,7 @@ export default function Tools() {
 
         <ul className="toolkit__grid">
           <Li
-            className="  c-white"
+            className="c-white"
             bgGradient="!bg-gradient-to-br from-purple1A via-25%  to-purple1 via-transparent"
             borderGradeintFrom="from-violet4"
             glowColor="bg-violet3A"
@@ -128,12 +128,12 @@ export default function Tools() {
             glowColor="bg-sky3A"
             glowBlur="blur-70"
             glowOpacity="opacity-40"
-            gridPosition="g-col-3/5 g-row-3/4  xxs:g-col-4/6 xxs:g-row-1/2"
+            gridPosition="g-col-3/5 g-row-3/5  xxs:g-col-4/6 xxs:g-row-1/3"
             spotlightColor="#61DAFB"
             src="/tool-logos/react.svg"
             alt="React"
             size="w-7/10"
-            isGlowing={glowingCategory === "most-used"}
+            isGlowing={glowingCategory === "most-used" || glowingCategory === "favorite"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
@@ -141,7 +141,7 @@ export default function Tools() {
             bgGradient="bg-gradient-to-b from-transparent via-transparent to-slate2"
             borderGradeintFrom="from-sand4A"
             glowColor="bg-bronze4A"
-            gridPosition="g-col-3/5 g-row-4/5  xxs:g-col-4/6 xxs:g-row-2/3"
+            gridPosition="g-col-1/3 g-row-7/8  xxs:g-col-7/9 xxs:g-row-5/6"
             spotlightColor="#ffffff"
             src="/tool-logos/shadcnui.svg"
             size="w-8/10"
@@ -156,7 +156,7 @@ export default function Tools() {
             glowColor="bg-mint3A"
             glowBlur="blur-80"
             glowOpacity="opacity-60"
-            gridPosition="g-col-2/5 g-row-7/8  xxs:g-col-6/9 xxs:g-row-1/2"
+            gridPosition="g-col-3/5 g-row-7/8  xxs:g-col-6/9 xxs:g-row-1/2"
             spotlightColor="#3ECF8E"
             src="/tool-logos/supabase.svg"
             size="w-7/10"
@@ -170,11 +170,11 @@ export default function Tools() {
             borderGradeintFrom="from-gold4A"
             glowColor="bg-blue3A"
             gridPosition="g-col-1/3 g-row-4/5    xxs:g-col-4/6 xxs:g-row-3/4"
-            spotlightColor="#FFFFFF"
+            spotlightColor="#1E63ED"
             src="/tool-logos/docker-logo-white.svg"
             size="w-6/10"
             alt="docker"
-            isGlowing={glowingCategory === "favorite"}
+            isGlowing={glowingCategory === "painful"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
@@ -187,6 +187,7 @@ export default function Tools() {
             src="tool-logos/aws.svg"
             alt="AWS"
             size="w-7/10"
+            isGlowing={glowingCategory === "painful"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
@@ -225,12 +226,13 @@ export default function Tools() {
             className="!hidden xxs:!flex col-span-2 justify-center"
             bgGradient=" bg-gradient-to-b from-transparent via-transparent to-bronze2 "
             borderGradeintFrom="from-sand4A"
-            glowColor="bg-sand3A"
-            gridPosition="  xxs:g-col-7/9 xxs:g-row-4/5"
-            spotlightColor="#FFFFFF"
+            glowColor="bg-indigo3A"
+            gridPosition="g-col-7/8 g-row-5/6  xxs:g-col-7/9 xxs:g-row-4/5"
+            spotlightColor="#4B0082"
             src="/tool-logos/prisma.svg"
-            size="w-6/10 brightness-0 invert"
+            size="w-6/10"
             alt="prisma"
+            isGlowing={glowingCategory === "painful"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
@@ -244,7 +246,7 @@ export default function Tools() {
             src="/tool-logos/tailwindcss.svg"
             size="w-9/10"
             alt="TailwindCSS"
-            isGlowing={glowingCategory === "most-used"}
+            isGlowing={glowingCategory === "most-used" || glowingCategory === "favorite"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
@@ -272,11 +274,11 @@ export default function Tools() {
             IconComponent={PostgreSQL}
             alt="PostgreSQL"
             size="w-10"
-            isGlowing={glowingCategory === "most-used"}
+            isGlowing={glowingCategory === "most-used" || glowingCategory === "painful"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
-          <Li
+          {/*<Li
             bgGradient="bg-gradient-to-b from-slate2A via-indigo3A to-indigo4A "
             borderGradeintFrom="from-indigo4A"
             glowColor="bg-indigo3A"
@@ -301,18 +303,18 @@ export default function Tools() {
             isGlowing={glowingCategory === "favorite" || glowingCategory === "painful"}
             glowingCategory={glowingCategory}
             isMobile={isMobile}
-          />
+          />*/}
           <Li
             bgGradient="bg-gradient-to-b from-green1A via-green2A to-green3A"
             borderGradeintFrom="from-green4A"
-            glowColor="bg-sky3A"
+            glowColor="bg-mauve3A"
             glowBlur="blur-50"
             glowOpacity="opacity-80"
-            gridPosition="g-col-1/2 g-row-7/8  xxs:g-col-1/2 xxs:g-row-5/6"
+            gridPosition="g-col-4/5 g-row-5/7  xxs:g-col-1/2 xxs:g-row-5/6"
             spotlightColor="#3ECF8E"
-            src="/tool-logos/neon.svg"
+            src="/tool-logos/neon-2.svg"
             alt="Neon"
-            size="w-9/10"
+            size="w-6/10"
             glowingCategory={glowingCategory}
             isMobile={isMobile}
           />
