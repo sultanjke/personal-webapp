@@ -32,7 +32,7 @@ function getTimeParts(date: Date, timeZone: string) {
 }
 
 export function LocationTag({
-  city = "Atyrau",
+  city = "Almaty",
   country = "Kazakhstan",
   cityCode,
   timeZone,
