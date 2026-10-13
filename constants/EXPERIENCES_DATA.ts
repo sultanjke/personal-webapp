@@ -6,12 +6,26 @@ type WorkDataItem = {
   startMobile: string;
   endMobile: string;
   whatIDid: string[];
+  skills?: string[];
   githubLink?: string;
   projectLink?: string;
 };
 type WorkData = Record<string, WorkDataItem>;
 
 const EXPERIENCES_DATA: WorkData = {
+  kazakhtelecom: {
+    company: 'JSC "Kazakhtelecom"',
+    title: "Software Engineering Intern",
+    start: "• October 2026",
+    end: "Present",
+    startMobile: "• Oct 2026",
+    endMobile: "Present",
+    whatIDid: [
+      "Developing and maintaining internal tools and data pipelines for the Data Analytics division.",
+      "Collaborating with data analysts to automate data collection, processing, and reporting workflows.",
+    ],
+    skills: ["Python", "SQL", "Apache Impala", "DBeaver", "React", "Typescript", "Node.js"],
+  },
   kmg: {
     company: 'JSC "National Company "KazMunayGas"',
     title: "Software Engineering Intern",
@@ -23,6 +37,7 @@ const EXPERIENCES_DATA: WorkData = {
       "Developed a Python script to automate the extraction of legal entity data for 200+ companies using BINs via Open Data Portal API, reducing manual lookup time by 70%.",
       "Built a proof-of-concept Data Lakehouse using MinIO, Apache Iceberg, PySpark, Project Nessie, and Dremio to enable structured data loading, analysis, and support for BI reporting and visualization.",
     ],
+    skills: ["Python", "REST APIs", "PySpark", "Apache Iceberg", "MinIO", "Dremio"],
     githubLink: "https://github.com/sultanjke/bin-parsing",
     projectLink: "https://github.com/sultanjke/datalakehouse-concept",
   },
@@ -38,6 +53,7 @@ const EXPERIENCES_DATA: WorkData = {
       "Flagged 200+ inactive employee accounts (within 3 months) by analyzing OSIsoft PI login logs, reducing security risk and manual audit effort by 80%.",
       "Streamlined user identity management by integrating the solution with Active Directory via LDAP, enabling the retrieval of detailed employee information, including full name, corporate email, and supervisor using their account identifier (CAI).",
     ],
+    skills: ["C#", ".NET", "OSIsoft PI", "LDAP", "Active Directory"],
     githubLink: "https://github.com/sultanjke/log-analyzer",
   },
   ncoc: {
@@ -51,6 +67,7 @@ const EXPERIENCES_DATA: WorkData = {
       "Developed and implemented a project addressing complex business challenges related to data management and privacy into concrete & tangible recommendations within the Improvement Portfolio Tool (IPT) and Power BI Dashboard contents, classified as restricted data by the company's policy.",
       "Organized user access roles and streamlined data handling processes, improving data security compliance and reducing unauthorized access incidents by 20%.",
     ],
+    skills: ["Power BI", "Data Privacy", "Access Management", "Risk Assessment"],
   },
   bitech: {
     company: "BI - TECH, Freelance",
@@ -62,6 +79,7 @@ const EXPERIENCES_DATA: WorkData = {
     whatIDid: [
       "Designed intuitive UI/UX for 5+ client web applications using Figma, collaborating with developers to deliver responsive, high-performance solutions that met client requirements.",
     ],
+    skills: ["Onlook", "Figma", "Prototyping", "System Design"],
   },
 };
 export default EXPERIENCES_DATA;

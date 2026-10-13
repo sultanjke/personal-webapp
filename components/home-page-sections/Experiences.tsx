@@ -33,6 +33,7 @@ export default function Experiences() {
           >
             <div className="w-2px b-base5A b-dashed b-l-2 h-full"></div>
           </GradientMask>
+          <WorkExperience {...EXPERIENCES_DATA.kazakhtelecom}></WorkExperience>
           <WorkExperience {...EXPERIENCES_DATA.kmg}></WorkExperience>
           <WorkExperience {...EXPERIENCES_DATA.tco}></WorkExperience>
           <WorkExperience {...EXPERIENCES_DATA.ncoc}></WorkExperience>
@@ -51,6 +52,7 @@ function WorkExperience({
   endMobile,
   company,
   whatIDid,
+  skills,
   githubLink,
   projectLink,
 }: {
@@ -61,6 +63,7 @@ function WorkExperience({
   endMobile: string;
   company: string;
   whatIDid: string[];
+  skills?: string[];
   githubLink?: string;
   projectLink?: string;
 }) {
@@ -106,6 +109,18 @@ function WorkExperience({
             </LinkPreview>
           )}
         </div>
+      )}
+      {skills && skills.length > 0 && (
+        <ul role="list" aria-label="Skills" className="flex flex-wrap gap-1.5 mt-4 ml-3">
+          {skills.map((skill) => (
+            <li
+              key={`skill-${title}-${skill}`}
+              className="py-1 px-3 text-xs c-base11 bg-base2A b-1 b-base5A rd-1 transition-colors duration-200 hover:c-base12 hover:b-base7A"
+            >
+              {skill}
+            </li>
+          ))}
+        </ul>
       )}
     </>
   );

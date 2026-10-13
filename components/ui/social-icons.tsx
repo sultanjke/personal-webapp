@@ -6,6 +6,8 @@ export type SocialIconItem = {
   name: string;
   href: string;
   icon: React.ReactNode;
+  /** path to a full-color logo (e.g. "/icons/linkedin.svg"); its silhouette should match `icon` */
+  brandIcon?: string;
 };
 
 const defaultSocials: SocialIconItem[] = [
@@ -58,68 +60,73 @@ export function SocialIcons({
 }) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-  const containerClassName =
-    size === "sm"
-      ? "relative flex items-center gap-0.5 px-2 py-1 rounded-2xl bg-black/70 border border-white/[0.08] overflow-visible"
-      : "relative flex items-center gap-0.5 px-1.5 py-1.5 rounded-xl bg-neutral-950 border border-white/[0.08] overflow-visible";
+  const containerClassName = size === "sm" ? "flex items-center gap-1" : "flex items-center gap-1.5";
 
   const itemClassName =
     size === "sm"
-      ? "group relative z-10 flex items-center justify-center size-9 rounded-lg transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
-      : "group relative z-10 flex items-center justify-center size-10 rounded-xl transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2";
+      ? "relative flex items-center justify-center size-9 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+      : "relative flex items-center justify-center size-10 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2";
 
-  const hoverInsetClassName = size === "sm" ? "absolute inset-1 rounded-md" : "absolute inset-1 rounded-lg";
-  const tooltipOffsetClassName = size === "sm" ? "-top-9" : "-top-15";
-  const underlineOffsetClassName = size === "sm" ? "bottom-0.8" : "bottom-1";
+  const tooltipOffsetClassName = size === "sm" ? "-top-9" : "-top-10";
 
   return (
     <div className={`${containerClassName} ${className}`}>
-      <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none" />
+      {socials.map((social, index) => {
+        const isHovered = hoveredIndex === index;
 
-      {socials.map((social, index) => (
-        <a
-          key={social.name}
-          href={social.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={itemClassName}
-          onPointerEnter={() => setHoveredIndex(index)}
-          onPointerLeave={() => setHoveredIndex(null)}
-          onFocus={() => setHoveredIndex(index)}
-          onBlur={() => setHoveredIndex(null)}
-          aria-label={social.name}
-          title={social.name}
-        >
-          <span
-            className={`${hoverInsetClassName} bg-white/[0.08] transition-all duration-300 ease-out ${
-              hoveredIndex === index ? "opacity-100 scale-100" : "opacity-0 scale-90"
-            }`}
-          />
-
-          <span
-            className={`relative z-10 transition-all duration-300 ease-out ${
-              hoveredIndex === index ? "text-white scale-110" : "text-neutral-500"
-            }`}
+        return (
+          <a
+            key={social.name}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={itemClassName}
+            onPointerEnter={() => setHoveredIndex(index)}
+            onPointerLeave={() => setHoveredIndex(null)}
+            onFocus={() => setHoveredIndex(index)}
+            onBlur={() => setHoveredIndex(null)}
+            aria-label={social.name}
           >
-            {social.icon}
-          </span>
+            <span className="relative flex">
+              {/* monochrome icon; without a brand icon it brightens to white on hover */}
+              <span
+                className={`flex transition-all duration-300 ease-out ${
+                  social.brandIcon
+                    ? `c-base11 ${isHovered ? "opacity-0" : "opacity-100"}`
+                    : isHovered
+                    ? "text-white"
+                    : "c-base11"
+                }`}
+              >
+                {social.icon}
+              </span>
 
-          <span
-            className={`absolute ${underlineOffsetClassName} left-1/2 -translate-x-1/2 h-[2px] rounded-full bg-white transition-all duration-300 ease-out ${
-              hoveredIndex === index ? "w-3 opacity-100" : "w-0 opacity-0"
-            }`}
-          />
+              {/* brand-colored icon from public/icons, cross-faded in over the monochrome one */}
+              {social.brandIcon && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={social.brandIcon}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                  className={`absolute inset-0 size-full transition-opacity duration-300 ease-out ${
+                    isHovered ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              )}
+            </span>
 
-          <span
-            className={`absolute ${tooltipOffsetClassName} left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg bg-white text-black text-[11px] font-medium whitespace-nowrap transition-all duration-300 ease-out z-50 ${
-              hoveredIndex === index ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1 pointer-events-none"
-            }`}
-          >
-            {social.name}
-            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 size-2 rotate-45 bg-white" />
-          </span>
-        </a>
-      ))}
+            <span
+              className={`absolute ${tooltipOffsetClassName} left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg bg-white text-black text-[11px] font-medium whitespace-nowrap transition-all duration-300 ease-out z-50 pointer-events-none ${
+                isHovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1"
+              }`}
+            >
+              {social.name}
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 size-2 rotate-45 bg-white" />
+            </span>
+          </a>
+        );
+      })}
     </div>
   );
 }
