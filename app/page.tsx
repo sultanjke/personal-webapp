@@ -1,5 +1,6 @@
 import AboutMe from '@/components/home-page-sections/AboutMe';
-import Achievements from '@/components/home-page-sections/Achievements';
+import Certifications from '@/components/home-page-sections/Certifications';
+// import Achievements from '@/components/home-page-sections/Achievements'; // hidden for now
 import ContactMe from '@/components/home-page-sections/ContactMe';
 import Experiences from '@/components/home-page-sections/Experiences';
 import Hero from "@/components/home-page-sections/Hero";
@@ -20,8 +21,11 @@ export default function Page() {
         <Experiences />
         <Space size="h-40 md:h-50" />
         <Education />
+        {/* Competitions & Hackathons, hidden for now:
         <Space size="h-40 md:h-50" />
-        <Achievements />
+        <Achievements /> */}
+        <Space size="h-40 md:h-50" />
+        <Certifications />
         <Space size="h-40 md:h-50" />
         <Tools />
         <Space size="h-40 md:h-50" />

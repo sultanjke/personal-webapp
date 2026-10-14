@@ -7,6 +7,7 @@ import MobileOnly from "../ui/MobileOnly";
 import Space from "../ui/Space";
 import BluredCircle from "./BluredCircle";
 import Icon from "../ui/Icon";
+import SkillChips from "../ui/SkillChips";
 import { LinkPreview } from "@/components/ui/link-preview";
 
 export default function Experiences() {
@@ -110,18 +111,7 @@ function WorkExperience({
           )}
         </div>
       )}
-      {skills && skills.length > 0 && (
-        <ul role="list" aria-label="Skills" className="flex flex-wrap gap-1.5 mt-4 ml-3">
-          {skills.map((skill) => (
-            <li
-              key={`skill-${title}-${skill}`}
-              className="py-1 px-3 text-xs c-base11 bg-base2A b-1 b-base5A rd-1 transition-colors duration-200 hover:c-base12 hover:b-base7A"
-            >
-              {skill}
-            </li>
-          ))}
-        </ul>
-      )}
+      <SkillChips skills={skills} className="mt-4 ml-3" />
     </>
   );
 
