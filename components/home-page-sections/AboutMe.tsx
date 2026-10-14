@@ -4,7 +4,7 @@ import BluredCircle from "./BluredCircle";
 export default function AboutMe() {
   return (
     <section className="relative">
-      <BluredCircle radius={150} top="85%" left="60%" bg="bg-gold2A" blur="200px" />
+      <BluredCircle radius={150} top="85%" left="60%" color="c-gold2A" blur="200px" />
       <div className="mx-auto max-w-page  ">
         <h2 className="H1" id="about">
           About Me

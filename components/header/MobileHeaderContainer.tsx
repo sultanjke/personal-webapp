@@ -1,17 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 export default function MobileHeaderTempalte({ children }) {
-  const [isOnTop, setIsOnTop] = useState(true);
-  useEffect(() => {
-    window.onscroll = () => {
-      return window.pageYOffset === 0 ? setIsOnTop(true) : setIsOnTop(false);
-    };
-    return () => {
-      window.onscroll = null;
-    };
-  });
   return (
     <header className={` isolate   sm:hidden    z-10 h-16 grid z-200  `}>
       {/* <BackdropBlurOverlay isOnTop={isOnTop} /> */}

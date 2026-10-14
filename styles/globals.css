@@ -568,6 +568,26 @@ p a,
   }
 }
 
+/* hero pointer: same path and timing as the former framer-motion keyframes */
+.cursor-float {
+  animation: cursorFloat 5s ease-in-out 0.3s infinite alternate both;
+}
+
+@keyframes cursorFloat {
+  0% {
+    transform: translate(0, 3px);
+  }
+  33.333% {
+    transform: translate(15px, 15px);
+  }
+  66.667% {
+    transform: translate(1px, 12px);
+  }
+  100% {
+    transform: translate(12px, 3px);
+  }
+}
+
 .cursor-pulse {
   --cursor-color: currentColor;
   animation: cursorPulse 1.3s infinite linear;

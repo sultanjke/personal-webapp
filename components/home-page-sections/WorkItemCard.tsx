@@ -1,13 +1,44 @@
 import Image, { StaticImageData } from "next/image";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
-import GradientMask from "../ui/GradientMask";
+import { gradientMask } from "../ui/GradientMask";
 import type { CSSProperties } from "react";
 
+// 2D transforms only: translate3d would promote every stacked image to its own GPU layer
 const STACK_STYLES: CSSProperties[] = [
-  { transform: "translate3d(0, 0, 0) scale(1)", zIndex: 30, opacity: 1 },
-  { transform: "translate3d(12px, 10px, 0) scale(0.97)", zIndex: 20, opacity: 0.96 },
-  { transform: "translate3d(24px, 20px, 0) scale(0.94)", zIndex: 10, opacity: 0.92 },
+  { zIndex: 30, opacity: 1 },
+  { transform: "translate(12px, 10px) scale(0.97)", zIndex: 20, opacity: 0.96 },
+  { transform: "translate(24px, 20px) scale(0.94)", zIndex: 10, opacity: 0.92 },
 ];
+
+// Rendered width of the card images: one column below `xs` (480px), otherwise the
+// 3fr/2fr grid inside max-w-page (50rem). Without `sizes`, next/image serves the full
+// original (up to 3840px wide) to every device.
+const CARD_IMAGE_SIZES = "(max-width: 480px) calc(100vw - 72px), (max-width: 832px) 55vw, 420px";
+
+// Fade the image stack out to the right and to the bottom with a single mask
+// (two nested masked elements would each need their own offscreen surface).
+const rightFade = gradientMask({
+  direction: "to right",
+  transparencyStops: [
+    [0, 100],
+    [95, 0],
+  ],
+});
+const bottomFade = gradientMask({
+  direction: "to bottom",
+  transparencyStops: [
+    [0, 100],
+    [50, 40],
+    [90, 0],
+  ],
+});
+// prefixed properties first, so browsers that support the standard ones use `intersect`
+const STACK_MASK = {
+  WebkitMaskImage: `${rightFade.WebkitMaskImage}, ${bottomFade.WebkitMaskImage}`,
+  maskImage: `${rightFade.maskImage}, ${bottomFade.maskImage}`,
+  WebkitMaskComposite: "source-in",
+  maskComposite: "intersect",
+} as CSSProperties;
 
 type Props = {
   title: string;
@@ -41,7 +72,7 @@ export default function WorkItemCard({
 export function CardContainer({ children, gradient, borderGradeintFrom, borderGradeintTo }) {
   return (
     <div className={`grid h-full `}>
-      <div style={{ gridArea: "1/1/-1/-1" }} className={`p-8 -z-100`}>
+      <div style={{ gridArea: "1/1/-1/-1" }} className={`relative -z-100 pointer-events-none`}>
         <CardGlow gradient={gradient} />
       </div>
       <div
@@ -78,10 +109,19 @@ export function CardContainer({ children, gradient, borderGradeintFrom, borderGr
   );
 }
 
+// Colored glow behind the card, drawn as a radial gradient in the card's color.
+// It replaces a `blur-60` + `mix-blend-screen` layer, which cost ~20 MB of GPU memory
+// per card on a 3x iPhone screen.
 function CardGlow({ gradient }) {
+  const hex = gradient?.match(/#([0-9a-f]{6})/i)?.[1];
+  if (!hex) return null;
+  const rgb = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(" ");
   return (
     <div
-      className={`h-full w-full bg-gradient-to-b rd-3 ${gradient}  mix-blend-screen blur-60 opacity-100 -z-100`}
+      className="absolute -inset-12"
+      style={{
+        background: `radial-gradient(closest-side at 50% 45%, rgb(${rgb} / 0.45), rgb(${rgb} / 0.28) 45%, rgb(${rgb} / 0.1) 75%, rgb(${rgb} / 0))`,
+      }}
     ></div>
   );
 }
@@ -157,47 +197,33 @@ function CardContent({
         <div className="min-h-0 overflow-hidden pt-3 lt-xs:pt-4">
           <div className="grid h-full items-start pl-10 xs:pl-16">
             <div className="relative isolate">
-              {/* blured image */}
+              {/* blured image: on phones a 32px-wide copy stretched to the card looks blurred
+                  on its own, so the costly blur filter only applies from `sm` up */}
               <Image
                 src={backgroundImg}
                 alt=""
-                className="block w-full min-w-0 rd-lt-3 shadow-xl object-cover object-top absolute top-0 left-0 right-0 bottom-0 blur-15 opacity-15 -z-10"
-                priority
+                sizes="(min-width: 640px) 128px, 10px"
+                quality={50}
+                className="block w-full min-w-0 rd-lt-3 shadow-xl object-cover object-top absolute top-0 left-0 right-0 bottom-0 sm:blur-15 opacity-15 -z-10"
               />
-              <GradientMask
-                direction="to right"
-                transparencyStops={[
-                  [0, 100],
-                  // [60, 50],
-                  // [90, 20],
-                  [95, 0],
-                ]}
-              >
-                <GradientMask
-                  direction="to bottom"
-                  transparencyStops={[
-                    [0, 100],
-                    [50, 40],
-                    [90, 0],
-                  ]}
-                >
-                  <div className="relative">
-                    {stackImgs.map((img, index) => (
-                      <div
-                        key={`${title}-card-img-${index}`}
-                        className={index === 0 ? "relative" : "absolute inset-0"}
-                        style={STACK_STYLES[index] ?? STACK_STYLES[STACK_STYLES.length - 1]}
-                      >
-                        <Image
-                          src={img}
-                          alt=""
-                          className="block w-full min-w-0 rd-lt-3 shadow-xl object-cover object-top"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </GradientMask>
-              </GradientMask>
+              <div style={STACK_MASK}>
+                <div className="relative">
+                  {stackImgs.map((img, index) => (
+                    <div
+                      key={`${title}-card-img-${index}`}
+                      className={index === 0 ? "relative" : "absolute inset-0"}
+                      style={STACK_STYLES[index] ?? STACK_STYLES[STACK_STYLES.length - 1]}
+                    >
+                      <Image
+                        src={img}
+                        alt=""
+                        sizes={CARD_IMAGE_SIZES}
+                        className="block w-full min-w-0 rd-lt-3 shadow-xl object-cover object-top"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

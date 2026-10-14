@@ -30,7 +30,9 @@ export default function Tools() {
   const [isToolitip1Open, setIsTooltip1Open] = useState<boolean>(false);
   const [isToolitip2Open, setIsTooltip2Open] = useState<boolean>(false);
   const [isToolitip3Open, setIsTooltip3Open] = useState<boolean>(false);
-  const [isMobile, setIsMobile] = useState(false);
+  // starts as mobile so the pointer-driven GlowingEffect is never mounted on phones;
+  // desktops enable it right after hydration
+  const [isMobile, setIsMobile] = useState(true);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -43,13 +45,13 @@ export default function Tools() {
 
   return (
     <section className="relative isolate">
-      <BluredCircle radius={200} top="100%" left="60%" bg="bg-bronze2A" blur="200px" className="hidden md:block" />
-      <BluredCircle radius={200} top="50%" left="70%" bg="bg-sage2A " blur="200px" className="hidden md:block" />
+      <BluredCircle radius={200} top="100%" left="60%" color="c-bronze2A" blur="200px" className="hidden md:block" />
+      <BluredCircle radius={200} top="50%" left="70%" color="c-sage2A " blur="200px" className="hidden md:block" />
       <BluredCircle
         radius={200}
         top="50%"
         left="20%"
-        bg="bg-violet2A opacity-70"
+        color="c-violet2A opacity-70"
         blur="200px"
         className="hidden md:block"
       />

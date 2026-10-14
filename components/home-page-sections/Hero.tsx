@@ -19,8 +19,8 @@ function DesktopHero() {
         <DotGrid rows={24} cols={24} />
       </div>
 
-      <BluredCircle radius={200} top="20%" left="85%" bg="bg-cyan2" blur="200px" />
-      <BluredCircle radius={200} top="60%" left="5%" bg="bg-indigo2" blur="200px" />
+      <BluredCircle radius={200} top="20%" left="85%" color="c-cyan2" blur="200px" />
+      <BluredCircle radius={200} top="60%" left="5%" color="c-indigo2" blur="200px" />
       <div className="max-w-page mx-auto">
         <div>
           <div id="hero" />
@@ -188,21 +188,19 @@ function ApplicationWord() {
   );
 }
 
+// One repeating background instead of rows * cols dot elements:
+// a 4px dot at the top-center of every cell.
 function DotGrid({ rows, cols }) {
   return (
     <div
-      className="grid aspect-ratio-1/1  justify-items-center fade-y w-full min-w-50rem"
+      className="aspect-ratio-1/1 fade-y w-full min-w-50rem"
       style={{
-        gridTemplateColumns: `repeat(${cols} , 1fr)`,
-        gridTemplateRows: `repeat(${rows} , 1fr)`,
+        backgroundImage: "radial-gradient(circle at 50% 2px, rgb(255 255 255 / 0.1) 1.5px, transparent 2px)",
+        backgroundSize: `calc(100% / ${cols}) calc(100% / ${rows})`,
         maskImage: "linear-gradient(to bottom, transparent 0%, black 20%, black 40%, transparent 60%)",
         WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 20%, black 40%, transparent 60%)",
       }}
-    >
-      {Array.from(Array(rows * cols).keys()).map((i) => {
-        return <div key={`dot-${i}`} className={`rd-full bg-white/10 w-1 h-1 `}></div>;
-      })}
-    </div>
+    ></div>
   );
 }
 
@@ -223,57 +221,88 @@ function Circles() {
         </div>
       </div>
       <div className="" style={{ gridArea: "1/1/-1/-1" }}>
-        <div
-          className="b-1 b-white/15 rd-full w-120 h-120   md:w-120 md:h-120 md:-rotate-30 "
-          style={{
-            ...gradientMask({
-              direction: "to bottom",
-              transparencyStops: [
-                [0, 100],
-                [20, 50],
-                [70, 0],
-                [90, 30],
-                [100, 0],
-              ],
-            }),
-          }}
-        ></div>
+        <Ring
+          id="hero-ring-lg"
+          className="w-120 h-120 md:-rotate-30"
+          opacity={0.15}
+          transparencyStops={[
+            [0, 100],
+            [20, 50],
+            [70, 0],
+            [90, 30],
+            [100, 0],
+          ]}
+        />
       </div>
       <div className="" style={{ gridArea: "1/1/-1/-1" }}>
-        <div
-          className="b-1 b-white/15 rd-full    w-90 h-90 md:-rotate-30"
-          style={{
-            ...gradientMask({
-              direction: "to bottom",
-              transparencyStops: [
-                [0, 100],
-                [30, 50],
-                [70, 0],
-                [90, 30],
-                [100, 0],
-              ],
-            }),
-          }}
-        ></div>
+        <Ring
+          id="hero-ring-md"
+          className="w-90 h-90 md:-rotate-30"
+          opacity={0.15}
+          transparencyStops={[
+            [0, 100],
+            [30, 50],
+            [70, 0],
+            [90, 30],
+            [100, 0],
+          ]}
+        />
       </div>
       <div className="" style={{ gridArea: "1/1/-1/-1" }}>
-        <div
-          className="b-1 b-white/10 rd-full w-60 h-60 md:w-60 md:h-60 md:-rotate-30"
-          style={{
-            ...gradientMask({
-              direction: "to bottom",
-              transparencyStops: [
-                [0, 100],
-                [30, 50],
-                [50, 0],
-                [80, 30],
-                [100, 10],
-              ],
-            }),
-          }}
-        ></div>
+        <Ring
+          id="hero-ring-sm"
+          className="w-60 h-60 md:-rotate-30"
+          opacity={0.1}
+          transparencyStops={[
+            [0, 100],
+            [30, 50],
+            [50, 0],
+            [80, 30],
+            [100, 10],
+          ]}
+        />
       </div>
     </div>
+  );
+}
+
+// A 1px white ring that fades top to bottom. The fade is a gradient on the SVG stroke
+// rather than a CSS mask, which would need an offscreen surface the size of the ring.
+function Ring({
+  id,
+  className,
+  opacity,
+  transparencyStops,
+}: {
+  id: string;
+  className: string;
+  opacity: number;
+  transparencyStops: [number, number][];
+}) {
+  return (
+    <svg viewBox="0 0 100 100" overflow="visible" aria-hidden="true" className={`block ${className}`}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          {transparencyStops.map(([position, transparency]) => (
+            <stop
+              key={position}
+              offset={`${position}%`}
+              stopColor="white"
+              stopOpacity={(opacity * transparency) / 100}
+            />
+          ))}
+        </linearGradient>
+      </defs>
+      <circle
+        cx="50"
+        cy="50"
+        r="49.9"
+        fill="none"
+        stroke={`url(#${id})`}
+        strokeWidth="1"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
   );
 }
 

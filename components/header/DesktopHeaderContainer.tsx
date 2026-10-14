@@ -5,13 +5,11 @@ import { useEffect, useState } from "react";
 export default function DesktopHeaderTempalte({ children }) {
   const [isOnTop, setIsOnTop] = useState(true);
   useEffect(() => {
-    window.onscroll = () => {
-      return window.pageYOffset === 0 ? setIsOnTop(true) : setIsOnTop(false);
-    };
-    return () => {
-      window.onscroll = null;
-    };
-  });
+    const onScroll = () => setIsOnTop(window.scrollY === 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
     <header
       className={`

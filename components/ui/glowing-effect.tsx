@@ -2,7 +2,7 @@
 
 import { memo, useCallback, useEffect, useRef } from "react";
 import { cn } from "@/utils/utils";
-import { animate } from "framer-motion";
+import { animate } from "motion/react";
 
 interface GlowingEffectProps {
   blur?: number;

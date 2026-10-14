@@ -27,8 +27,8 @@ const MobileSideMenuOverlay = () => {
   return (
     <div
       className={` drawer-overlay sm:hidden fixed z-20 inset-0 bg-black2A
-             transition-opacity duration-600 ease-in-out backdrop-blur-4
-             ${isSideMenuOpen ? "opacity-100 select-none" : "pointer-events-none opacity-0 "}`}
+             transition-opacity duration-600 ease-in-out
+             ${isSideMenuOpen ? "opacity-100 select-none backdrop-blur-4" : "pointer-events-none opacity-0 "}`}
       title="Close Menu"
       aria-label="Close Menu"
       onClick={() => setIsSideMenuOpen(false)}

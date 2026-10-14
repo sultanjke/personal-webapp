@@ -9,8 +9,8 @@ import BluredCircle from "./BluredCircle";
 export default function Achievements() {
   return (
     <section className="relative">
-      <BluredCircle radius={200} top="20%" left="5%" bg="bg-purple2" blur="200px" />
-      <BluredCircle radius={250} top="10rem" left="80%" bg="bg-pink1 opacity-50" blur="200px" />
+      <BluredCircle radius={200} top="20%" left="5%" color="c-purple2" blur="200px" />
+      <BluredCircle radius={250} top="10rem" left="80%" color="c-pink1 opacity-50" blur="200px" />
 
       <div className="mx-auto max-w-page">
         <h2 className="H1" id="achievements">

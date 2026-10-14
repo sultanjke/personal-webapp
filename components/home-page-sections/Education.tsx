@@ -9,7 +9,7 @@ import BluredCircle from "./BluredCircle";
 export default function Education() {
   return (
     <section className="relative">
-      <BluredCircle radius={200} top="20%" left="5%" bg="bg-purple2" blur="200px" />
+      <BluredCircle radius={200} top="20%" left="5%" color="c-purple2" blur="200px" />
 
       <div className="mx-auto max-w-page">
         <h2 className="H1" id="education">

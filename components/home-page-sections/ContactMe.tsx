@@ -2,7 +2,6 @@
 
 import LinkButton from "@/components/ui/button/LinkButton";
 import Button from "@/components/ui/button";
-import BluredCircle from "./BluredCircle";
 import Icon from "@/components/ui/Icon";
 import Space from "../ui/Space";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
@@ -20,9 +19,6 @@ export default function ContactMe() {
 
   return (
     <section className="relative isolate">
-      <BluredCircle radius={250} top="60%" left="70%" bg="bg-emerald-500" blur="200px" />
-      <BluredCircle radius={200} top="60%" left="25%" bg="bg-emerald-500" blur="200px" />
-
       <div className="mx-auto max-w-page  ">
         <div className="max-w-page mx-auto b-base5">
           <h2 className="H1" id="contact">

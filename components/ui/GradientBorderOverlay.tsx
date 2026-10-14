@@ -30,7 +30,8 @@ export default function GradientBorderOverlay({
           mask: "linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)",
           WebkitMaskComposite: "xor" /*5'*/,
           maskComposite: "exclude" /*5*/,
-          backdropFilter: "blur(5px)",
+          // no backdrop-filter here: the mask leaves only the 1px border visible, and a
+          // backdrop blur per instance (dozens on the page) is very costly on iOS Safari
           "--un-gradient-shape": direction,
           pointerEvents: "none",
           // zIndex: 9,

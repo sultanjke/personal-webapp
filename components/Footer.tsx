@@ -78,25 +78,21 @@ const Footer = () => {
 
 export default Footer;
 
+// A small "+" near the top-center of every cell, drawn as one repeating SVG background
+// instead of rows * cols text elements.
+const PLUS_PATTERN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23edeef0'%3E%3Crect x='50%25' y='11.4' width='8' height='1.2' transform='translate(-1.5)'/%3E%3Crect x='50%25' y='8' width='1.2' height='8' transform='translate(1.9)'/%3E%3C/svg%3E\")";
+
 function DotGrid({ rows, cols }) {
   return (
     <div
-      className="grid aspect-ratio-1/1  justify-items-center fade-y w-full min-w-50rem opacity-10"
+      className="aspect-ratio-1/1 fade-y w-full min-w-50rem opacity-10"
       style={{
-        gridTemplateColumns: `repeat(${cols} , 1fr)`,
-        gridTemplateRows: `repeat(${rows} , 1fr)`,
-        // gap: `calc((100% - ${rows} * 0.25rem) / ${rows - 1})`,
+        backgroundImage: PLUS_PATTERN,
+        backgroundSize: `calc(100% / ${cols}) calc(100% / ${rows})`,
         maskImage: "linear-gradient(to top, black 0%, black 20%,  transparent 60%)",
         WebkitMaskImage: "linear-gradient(to top, black  0%, black 20%, transparent 60%)",
       }}
-    >
-      {Array.from(Array(rows * cols).keys()).map((i) => {
-        return (
-          <div key={`dot-${i}`} className={`rd-full  w-1 h-1 `}>
-            +
-          </div>
-        );
-      })}
-    </div>
+    ></div>
   );
 }

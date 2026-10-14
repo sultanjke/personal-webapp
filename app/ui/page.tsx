@@ -14,8 +14,8 @@ export default function Page() {
     <div className="max-w-page mx-auto ">
       <Section title="The Div">
         <div className="relative isolate">
-          <BluredCircle radius={50} top="20%" left="85%" bg="bg-violet4" blur="0" />
-          <BluredCircle radius={90} top="90%" left="5%" bg="bg-cyan4" blur="0" />
+          <BluredCircle radius={50} top="20%" left="85%" color="c-violet4" blur="0" />
+          <BluredCircle radius={90} top="90%" left="5%" color="c-cyan4" blur="0" />
           {/* <div className="w-40 h-40 bg-blue4 absolute -top-5 -left-8"></div> */}
           <div className="z-100">
             <GlassCard
@@ -33,8 +33,8 @@ export default function Page() {
       </Section>
       <Section title="Services">
         <div className=" b-1 bg-gradient-radial to-mauve2 via-mauve2 from-black  b-base3 rd-9 p-12 relative isolate  overflow-clip">
-          <BluredCircle radius={200} top="20%" left="85%" bg="bg-violet2" blur="100px" />
-          <BluredCircle radius={200} top="90%" left="5%" bg="bg-cyan2" blur="100px" />
+          <BluredCircle radius={200} top="20%" left="85%" color="c-violet2" blur="100px" />
+          <BluredCircle radius={200} top="90%" left="5%" color="c-cyan2" blur="100px" />
 
           <p className="c-base11">mecheyev.dev</p>
           <div className="h-6"></div>

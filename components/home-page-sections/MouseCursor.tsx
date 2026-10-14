@@ -1,38 +1,18 @@
-"use client";
-import * as React from "react";
-import { motion } from "framer-motion";
-
+// Floating pointer next to the hero headline. The movement is a CSS keyframe animation
+// (`.cursor-float` in globals.css) so it runs on the compositor instead of a JS loop.
 export default function MouseCursor() {
   return (
-    <span className="relative ">
-      <motion.span
-        role="none"
-        className="absolute right-0 bottom-0  leading-1  w-0.6em h-0.6em c-cyan12 drop-shadow-2xl drop-shadow-color-black"
-        animate={["initial"]}
-        variants={{
-          initial: {
-            y: [3, 15, 12, 3],
-            x: [0, 15, 1, 12],
-            // rotate: [0 , 10 , 15],
-            transition: {
-              delay: 0.3,
-              duration: 5,
-              repeat: Infinity,
-              // repeatDelay: 0.2,
-              repeatType: "mirror",
-            },
-          },
-        }}
-      >
+    <span className="relative " aria-hidden="true">
+      <span className="cursor-float absolute right-0 bottom-0  leading-1  w-0.6em h-0.6em c-cyan12 drop-shadow-2xl drop-shadow-color-black">
         <span className="grid">
-          <span className='blur-20 opacity-40' style={{ gridArea: "1/1/-1/-1" }}>
+          <span className="blur-20 opacity-40" style={{ gridArea: "1/1/-1/-1" }}>
             <PointerSVG />
           </span>
           <span style={{ gridArea: "1/1/-1/-1" }}>
             <PointerSVG />
           </span>
         </span>
-      </motion.span>
+      </span>
     </span>
   );
 }
@@ -45,63 +25,5 @@ function PointerSVG() {
         fill="currentColor"
       />
     </svg>
-  );
-}
-
-const sleep = async (ms) => await new Promise((resolve) => setTimeout(resolve, ms));
-
-function FloatingDiv({ delay }) {
-  return (
-    <motion.div
-      style={{
-        width: 150,
-        height: 150,
-        borderRadius: 8,
-        margin: 10,
-        backgroundColor: "#fff",
-        // cursor: "pointer"
-      }}
-      animate={["initial"]}
-      whileHover={["grow"]}
-      variants={{
-        grow: {
-          scale: 1.1,
-        },
-        rotate: {
-          rotate: [null, -5, 5, 0],
-          transition: {
-            // delay,
-            duration: 10,
-            // repeat: Infinity,
-            // repeatDelay: 0.2,
-            // repeatType: "reverse"
-          },
-        },
-        initial: {
-          y: [-20, 20],
-          rotate: 0,
-          transition: {
-            delay,
-            duration: 2,
-            repeat: Infinity,
-            // repeatDelay: 0.2,
-            repeatType: "reverse",
-          },
-        },
-      }}
-    >
-      <PointerSVG />
-    </motion.div>
-  );
-}
-
-function Example() {
-  return (
-    <div>
-      <div style={{ display: "flex", alignItems: "center" }}>
-        <FloatingDiv delay={0.3} />
-        <FloatingDiv delay={0.6} />
-      </div>
-    </div>
   );
 }
