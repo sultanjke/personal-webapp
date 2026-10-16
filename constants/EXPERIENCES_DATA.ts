@@ -75,8 +75,8 @@ const EXPERIENCES_DATA: WorkData = {
     title: "UI/UX Designer",
     start: "• December 2023",
     end: "April 2024",
-    startMobile: "• Sep 2021",
-    endMobile: "Apr 2023",
+    startMobile: "• Dec 2023",
+    endMobile: "Apr 2024",
     whatIDid: [
       "Designed intuitive UI/UX for 5+ client web applications using Figma, collaborating with developers to deliver responsive, high-performance solutions that met client requirements.",
     ],
