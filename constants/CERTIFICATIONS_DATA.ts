@@ -27,8 +27,6 @@ const CERTIFICATIONS_DATA: CertificationData = {
       "DHCPv4 / DHCPv6",
       "FHRP / HSRP",
       "WLAN / WLC",
-      "Switch Security",
-      "IPv4 / IPv6 Static Routing",
     ],
   },
   ccnaEnsa: {
@@ -45,7 +43,6 @@ const CERTIFICATIONS_DATA: CertificationData = {
       "Network Management",
       "SDN",
       "Virtualization",
-      "Network Automation",
     ],
   },
   hciaOpenEuler: {
@@ -54,14 +51,12 @@ const CERTIFICATIONS_DATA: CertificationData = {
     issued: "Issued May 2026",
     image: HciaOpenEulerImage,
     skills: [
-      "openEuler",
       "Linux Administration",
       "Bash / Shell",
       "Users & Permissions",
       "DNF / RPM",
       "systemd",
       "LVM & File Systems",
-      "Linux Networking",
     ],
   },
 };
