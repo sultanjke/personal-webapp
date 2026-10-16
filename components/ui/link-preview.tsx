@@ -7,9 +7,11 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react
 
 import { cn } from "@/utils/utils";
 
-type LinkPreviewProps = {
+// Without `url` (static previews only) the trigger is a <button>, so it can open
+// something in-page; the ref and any extra props are forwarded to the trigger,
+// which lets it be wrapped by another asChild trigger (e.g. a dialog).
+type LinkPreviewProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
   children: React.ReactNode;
-  url: string;
   className?: string;
   width?: number;
   height?: number;
@@ -17,21 +19,25 @@ type LinkPreviewProps = {
   layout?: string;
   target?: React.HTMLAttributeAnchorTarget;
   rel?: string;
-} & ({ isStatic: true; imageSrc: string } | { isStatic?: false; imageSrc?: never });
+} & ({ isStatic: true; imageSrc: string; url?: string } | { isStatic?: false; imageSrc?: never; url: string });
 
-export const LinkPreview = ({
-  children,
-  url,
-  className,
-  width = 200,
-  height = 125,
-  quality = 50,
-  layout = "fixed",
-  isStatic = false,
-  imageSrc = "",
-  target = "_blank",
-  rel = "noreferrer",
-}: LinkPreviewProps) => {
+export const LinkPreview = React.forwardRef<HTMLElement, LinkPreviewProps>(function LinkPreview(
+  {
+    children,
+    url,
+    className,
+    width = 200,
+    height = 125,
+    quality = 50,
+    layout = "fixed",
+    isStatic = false,
+    imageSrc = "",
+    target = "_blank",
+    rel = "noreferrer",
+    ...triggerProps
+  },
+  ref
+) {
   let src;
   if (!isStatic) {
     const params = encode({
@@ -86,9 +92,27 @@ export const LinkPreview = ({
         }}
       >
         <HoverCardPrimitive.Trigger onMouseMove={handleMouseMove} asChild>
-          <a href={url} target={target} rel={rel} className={cn("text-black dark:text-white", className)}>
-            {children}
-          </a>
+          {url ? (
+            <a
+              {...triggerProps}
+              ref={ref as React.Ref<HTMLAnchorElement>}
+              href={url}
+              target={target}
+              rel={rel}
+              className={cn("text-black dark:text-white", className)}
+            >
+              {children}
+            </a>
+          ) : (
+            <button
+              {...triggerProps}
+              ref={ref as React.Ref<HTMLButtonElement>}
+              type="button"
+              className={cn("text-black dark:text-white", className)}
+            >
+              {children}
+            </button>
+          )}
         </HoverCardPrimitive.Trigger>
 
         <HoverCardPrimitive.Portal>
@@ -118,19 +142,25 @@ export const LinkPreview = ({
                     x: translateX,
                   }}
                 >
-                  <a
-                    href={url}
-                    className="block p-1 bg-base1 b-1 b-base5A shadow rounded-xl hover:b-base6A"
-                    style={{ fontSize: 0 }}
-                  >
-                    <img
-                      src={isStatic ? imageSrc : src}
-                      width={width}
-                      height={height}
-                      className="rounded-lg"
-                      alt="preview image"
-                    />
-                  </a>
+                  {url ? (
+                    <a
+                      href={url}
+                      className="block p-1 bg-base1 b-1 b-base5A shadow rounded-xl hover:b-base6A"
+                      style={{ fontSize: 0 }}
+                    >
+                      <img
+                        src={isStatic ? imageSrc : src}
+                        width={width}
+                        height={height}
+                        className="rounded-lg"
+                        alt="preview image"
+                      />
+                    </a>
+                  ) : (
+                    <div className="block p-1 bg-base1 b-1 b-base5A shadow rounded-xl" style={{ fontSize: 0 }}>
+                      <img src={imageSrc} width={width} height={height} className="rounded-lg" alt="preview image" />
+                    </div>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -139,4 +169,4 @@ export const LinkPreview = ({
       </HoverCardPrimitive.Root>
     </>
   );
-};
+});

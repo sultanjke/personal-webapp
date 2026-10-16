@@ -1,11 +1,14 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import CERTIFICATIONS_DATA from "@/constants/CERTIFICATIONS_DATA";
 import Icon from "../ui/Icon";
 import GradientMask from "../ui/GradientMask";
+import { LinkPreview } from "../ui/link-preview";
 import Modal from "../ui/modal";
 import SkillChips from "../ui/SkillChips";
 import Space from "../ui/Space";
 import BluredCircle from "./BluredCircle";
+
+const PREVIEW_BOX = 240;
 
 export default function Certifications() {
   return (
@@ -47,6 +50,12 @@ function CertificationItem({
   image,
   skills,
 }: (typeof CERTIFICATIONS_DATA)[string]) {
+  // hover preview: the certificate scaled to fit a 240px box, served small by the image optimizer
+  const previewScale = PREVIEW_BOX / Math.max(image.width, image.height);
+  const previewWidth = Math.round(image.width * previewScale);
+  const previewHeight = Math.round(image.height * previewScale);
+  const previewSrc = getImageProps({ src: image, alt: "", width: previewWidth, height: previewHeight }).props.src;
+
   return (
     <li className="-ml-1.75 flex gap-2">
       <div className="w-3 h-3 bg-[#5a6169] rd-1 shrink-0 grow-0"></div>
@@ -63,13 +72,16 @@ function CertificationItem({
         <Modal
           title={title}
           trigger={
-            <button
-              type="button"
+            <LinkPreview
+              isStatic
+              imageSrc={previewSrc}
+              width={previewWidth}
+              height={previewHeight}
               className="mt-5 w-fit flex items-center gap-1 hover:underline text-white py-1 px-3 text-xs b-1 b-base5A rd-1"
             >
               View certificate
-              <Icon name="i-ph-arrow-square-out" className="fs-sm inline-block" />
-            </button>
+              <Icon name="bf-i-ph-arrow-up-right" />
+            </LinkPreview>
           }
         >
           <p className="c-base11 fs-sm mt-1">

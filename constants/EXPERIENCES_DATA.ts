@@ -21,8 +21,9 @@ const EXPERIENCES_DATA: WorkData = {
     startMobile: "• Oct 2026",
     endMobile: "Present",
     whatIDid: [
-      "Developing and maintaining internal tools and data pipelines for the Data Analytics division.",
-      "Collaborating with data analysts to automate data collection, processing, and reporting workflows.",
+      "Write and optimize SQL queries in Apache Impala (via DBeaver) to extract, transform, and validate large datasets for the data analytics department.",
+      "Develop Python scripts to automate data processing, quality checks, and recurring reporting for analysts.",
+      "Build internal web tools and dashboards with React.js, Next.js, and Node.js to give analysts easy access to data."
     ],
     skills: ["Python", "SQL", "Apache Impala", "DBeaver", "React", "Typescript", "Node.js"],
   },
@@ -72,8 +73,8 @@ const EXPERIENCES_DATA: WorkData = {
   bitech: {
     company: "BI - TECH, Freelance",
     title: "UI/UX Designer",
-    start: "• September 2021",
-    end: "April 2023",
+    start: "• December 2023",
+    end: "April 2024",
     startMobile: "• Sep 2021",
     endMobile: "Apr 2023",
     whatIDid: [
