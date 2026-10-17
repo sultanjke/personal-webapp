@@ -3,7 +3,6 @@ import HamburgerButton from "./HamburgerButton";
 import DesktopHeaderTempalte from "./DesktopHeaderContainer";
 import HybridLink from "./HybridLink";
 import MobileHeaderTempalte from "./MobileHeaderContainer";
-import { LocationTag } from "@/components/ui/location-tag";
 
 const Header = () => {
   return (
@@ -27,17 +26,6 @@ function MobileHeader() {
       <Link href="/" className="fs-sm fw-300 c-base11 tracking-wider font-display flex items-center">
         mecheyev.dev
       </Link>
-      <div className="flex-1"></div>
-      <LocationTag
-        city="Almaty"
-        country="Kazakhstan"
-        cityCode="ALA"
-        timeZone="Asia/Almaty"
-        size="sm"
-        variant="compact"
-        compactContent="city-time"
-        showArrow={false}
-      />
     </div>
   );
 }
@@ -47,19 +35,14 @@ function PublicWebsiteNav() {
     <nav className="w-full font-display">
       <ul className="flex items-center gap-4  text-xs sm:text-base w-full ">
         <li className="flex items-center">
-          <div className="flex items-center gap-3">
-            <HybridLink
-              pageUrl="/"
-              inSamePageHref={"#hero"}
-              href={"/"}
-              className="rd-1 text-xs sm:text-base flex justify-center  items-center  tracking-wider fw-300"
-            >
-              mecheyev.dev
-            </HybridLink>
-            <div className="hidden sm:flex">
-              <LocationTag city="Almaty" country="Kazakhstan" timeZone="Asia/Almaty" size="sm" />
-            </div>
-          </div>
+          <HybridLink
+            pageUrl="/"
+            inSamePageHref={"#hero"}
+            href={"/"}
+            className="rd-1 text-xs sm:text-base flex justify-center  items-center  tracking-wider fw-300"
+          >
+            mecheyev.dev
+          </HybridLink>
         </li>
         <li className="mis-auto">
           <a href="#works" className="hover:c-base11 rd-1">
