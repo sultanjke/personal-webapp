@@ -2,6 +2,9 @@ import { StaticImageData } from "next/image";
 import CcnaSrweImage from "@/public/certificates/ccna-srwe.jpg";
 import CcnaEnsaImage from "@/public/certificates/ccna-ensa.jpg";
 import HciaOpenEulerImage from "@/public/certificates/hcia-openeuler.jpg";
+import anthropicCC101Image from "@/public/certificates/claude-academy-badge-claude-code-101.jpg";
+import anthropicMCPImage from "@/public/certificates/claude-academy-badge-introduction-to-model-context-protocol.jpg";
+import anthropicMCPAdvancedImage from "@/public/certificates/claude-academy-badge-model-context-protocol-advanced-topics.jpg";
 
 type CertificationDataItem = {
   title: string;
@@ -14,6 +17,51 @@ type CertificationDataItem = {
 type CertificationData = Record<string, CertificationDataItem>;
 
 const CERTIFICATIONS_DATA: CertificationData = {
+  anthropicCC101: {
+    title: "Claude Code 101",
+    issuer: "Anthropic",
+    issued: "Issued Oct 2026",
+    image: anthropicCC101Image,
+    skills: [
+      "Claude Code",
+      "Agentic Coding",
+      "Context Management",
+      "Custom Commands",
+      "Hooks",
+      "MCP Integration",
+      "GitHub Workflows",
+    ],
+  },
+  anthropicMcp: {
+    title: "Introduction to Model Context Protocol",
+    issuer: "Anthropic",
+    issued: "Issued Oct 2026",
+    image: anthropicMCPImage,
+    skills: [
+      "Model Context Protocol",
+      "MCP Servers & Clients",
+      "Tools",
+      "Resources",
+      "Prompts",
+      "Python SDK",
+      "MCP Inspector",
+    ],
+  },
+  anthropicMcpAdvanced: {
+    title: "Model Context Protocol: Advanced Topics",
+    issuer: "Anthropic",
+    issued: "Issued Oct 2026",
+    image: anthropicMCPAdvancedImage,
+    skills: [
+      "Sampling",
+      "Roots",
+      "Notifications & Progress",
+      "JSON-RPC",
+      "stdio / Streamable HTTP",
+      "Stateless Servers",
+      "Production Deployment",
+    ],
+  },
   ccnaSrwe: {
     title: "CCNA - Switching, Routing, and Wireless Essentials",
     issuer: "Cisco Networking Academy",
