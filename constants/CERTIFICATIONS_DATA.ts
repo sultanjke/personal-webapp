@@ -8,10 +8,11 @@ import anthropicMCPAdvancedImage from "@/public/certificates/claude-academy-badg
 
 type CertificationDataItem = {
   title: string;
-  issuer: string;
   issued: string;
   // rendered from the certificate PDF, shown in the in-page viewer
   image: StaticImageData;
+  // issuer logo in public/icons, shown on the certificate card
+  logo: string;
   skills: string[];
 };
 type CertificationData = Record<string, CertificationDataItem>;
@@ -19,7 +20,7 @@ type CertificationData = Record<string, CertificationDataItem>;
 const CERTIFICATIONS_DATA: CertificationData = {
   anthropicCC101: {
     title: "Claude Code 101",
-    issuer: "Anthropic",
+    logo: "/icons/anthropic.svg",
     issued: "Issued Oct 2026",
     image: anthropicCC101Image,
     skills: [
@@ -34,7 +35,7 @@ const CERTIFICATIONS_DATA: CertificationData = {
   },
   anthropicMcp: {
     title: "Introduction to Model Context Protocol",
-    issuer: "Anthropic",
+    logo: "/icons/anthropic.svg",
     issued: "Issued Oct 2026",
     image: anthropicMCPImage,
     skills: [
@@ -49,7 +50,7 @@ const CERTIFICATIONS_DATA: CertificationData = {
   },
   anthropicMcpAdvanced: {
     title: "Model Context Protocol: Advanced Topics",
-    issuer: "Anthropic",
+    logo: "/icons/anthropic.svg",
     issued: "Issued Oct 2026",
     image: anthropicMCPAdvancedImage,
     skills: [
@@ -64,7 +65,7 @@ const CERTIFICATIONS_DATA: CertificationData = {
   },
   ccnaSrwe: {
     title: "CCNA - Switching, Routing, and Wireless Essentials",
-    issuer: "Cisco Networking Academy",
+    logo: "/icons/cisco.svg",
     issued: "Issued Aug 2026",
     image: CcnaSrweImage,
     skills: [
@@ -79,7 +80,7 @@ const CERTIFICATIONS_DATA: CertificationData = {
   },
   ccnaEnsa: {
     title: "CCNA - Enterprise Networking, Security, and Automation",
-    issuer: "Cisco Networking Academy",
+    logo: "/icons/cisco.svg",
     issued: "Issued Aug 2026",
     image: CcnaEnsaImage,
     skills: [
@@ -95,7 +96,7 @@ const CERTIFICATIONS_DATA: CertificationData = {
   },
   hciaOpenEuler: {
     title: "HCIA - openEuler v1.0",
-    issuer: "Huawei ICT Academy",
+    logo: "/icons/huawei.svg",
     issued: "Issued May 2026",
     image: HciaOpenEulerImage,
     skills: [
