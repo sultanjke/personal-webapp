@@ -553,6 +553,17 @@ p a,
   }
 }
 
+/* Certificates card watermark: phones (below the `sm` breakpoint) use their own shift past the
+   bottom-right corner; the values come from LOGOS in Certifications.tsx */
+.cert-watermark {
+  transform: translate(var(--shift-x-mobile), var(--shift-y-mobile));
+}
+@media (min-width: 640px) {
+  .cert-watermark {
+    transform: translate(var(--shift-x), var(--shift-y));
+  }
+}
+
 /* hero pointer: same path and timing as the former framer-motion keyframes */
 .cursor-float {
   animation: cursorFloat 5s ease-in-out 0.3s infinite alternate both;

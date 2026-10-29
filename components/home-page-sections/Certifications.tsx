@@ -34,17 +34,30 @@ export default function Certifications() {
 //   the wide Anthropic wordmark (~9:1) is short, Cisco (~2:1) medium, the square Huawei mark tallest.
 // - aspect: artwork width / height, for sizing the watermark box.
 // - mark: the big watermark anchored to the bottom-right corner. `width` is a share of the card with a
-//   floor so it stays legible on narrow phone cards; `shift` moves it past the corner by a share of
-//   its own size (so the crop is the same at any card height), and the card clips the overflow.
+//   floor so it stays legible on narrow phone cards; `shift` [right, down] moves it past the corner by
+//   a share of its own size (so the crop is the same at any card height), and the card clips the
+//   overflow. `mobileShift` is the same for phones (below 640px); it falls back to `shift`.
 type LogoConfig = {
   height: number;
   aspect: number;
-  mark: { width: string; shift: [string, string] };
+  mark: { width: string; shift: [string, string]; mobileShift?: [string, string] };
 };
 const LOGOS: Record<string, LogoConfig> = {
-  "/icons/anthropic.svg": { height: 11, aspect: 536.25 / 60, mark: { width: "max(88%, 250px)", shift: ["22%", "8%"] } },
-  "/icons/cisco.svg": { height: 22, aspect: 30 / 15.81, mark: { width: "max(62%, 150px)", shift: ["20%", "50%"] } },
-  "/icons/huawei.svg": { height: 28, aspect: 981.5 / 1000, mark: { width: "max(46%, 115px)", shift: ["20%", "34%"] } },
+  "/icons/anthropic.svg": {
+    height: 11,
+    aspect: 536.25 / 60,
+    mark: { width: "max(88%, 250px)", shift: ["20%", "8%"], mobileShift: ["35%", "8%"] },
+  },
+  "/icons/cisco.svg": {
+    height: 22,
+    aspect: 30 / 15.81,
+    mark: { width: "max(62%, 150px)", shift: ["20%", "50%"], mobileShift: ["20%", "50%"] },
+  },
+  "/icons/huawei.svg": {
+    height: 28,
+    aspect: 981.5 / 1000,
+    mark: { width: "max(46%, 115px)", shift: ["20%", "34%"], mobileShift: ["20%", "34%"] },
+  },
 };
 
 // Grayscale grain, desaturated inside the SVG (feColorMatrix) rather than with a CSS `filter`,
@@ -78,14 +91,19 @@ const bottomFade = gradientMask({
 function LogoWatermark({ logo }: { logo: string }) {
   const config = LOGOS[logo];
   if (!config) return null;
-  const box: CSSProperties = {
+  const { shift, mobileShift = shift } = config.mark;
+  // the `.cert-watermark` rule in globals.css picks the mobile or desktop shift by breakpoint
+  const box = {
     right: 0,
     bottom: 0,
     width: config.mark.width,
     aspectRatio: String(config.aspect),
-    transform: `translate(${config.mark.shift[0]}, ${config.mark.shift[1]})`,
+    "--shift-x": shift[0],
+    "--shift-y": shift[1],
+    "--shift-x-mobile": mobileShift[0],
+    "--shift-y-mobile": mobileShift[1],
     zIndex: -5,
-  };
+  } as CSSProperties; // cast: the custom properties aren't in React's CSSProperties type
   const url = `url("${logo}")`;
   return (
     <>
@@ -95,12 +113,12 @@ function LogoWatermark({ logo }: { logo: string }) {
         alt=""
         aria-hidden="true"
         draggable={false}
-        className="hidden sm:block absolute pointer-events-none blur-14 opacity-12"
+        className="cert-watermark hidden sm:block absolute pointer-events-none blur-14 opacity-12"
         style={box}
       />
       <span
         aria-hidden="true"
-        className="absolute pointer-events-none opacity-80 transition-opacity duration-200 group-hover:opacity-100"
+        className="cert-watermark absolute pointer-events-none opacity-80 transition-opacity duration-200 group-hover:opacity-100"
         style={{
           ...box,
           backgroundColor: "rgb(28 32 36 / 0.1)",
