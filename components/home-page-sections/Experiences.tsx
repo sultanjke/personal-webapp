@@ -83,7 +83,7 @@ function ExperienceCard({
           : besideCurrent
           ? {
               text: "Reveal details",
-              openText: "Press to hide details",
+              openText: "Hide details",
               muted: true,
             }
           : undefined
