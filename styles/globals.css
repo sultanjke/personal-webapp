@@ -663,7 +663,7 @@ p a,
   }
 }
 
-/* A LogoCard frame header with an `openText` (e.g. "Press to reveal details" / "Press to hide
+/* A LogoCard frame header with an `openText` (e.g. "Reveal details" / "Press to hide
    details") shows the one matching its card's open state; the arrow after it points up while open. */
 .frame-text-open,
 .frame-box:has(> * > [data-open]) > * > .frame-text-closed {

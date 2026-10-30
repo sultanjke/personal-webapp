@@ -82,7 +82,7 @@ function ExperienceCard({
           ? { icon: "bf-i-ph-lightning", text: "Current position", beam: true }
           : besideCurrent
           ? {
-              text: "Press to reveal details",
+              text: "Reveal details",
               openText: "Press to hide details",
               muted: true,
             }
