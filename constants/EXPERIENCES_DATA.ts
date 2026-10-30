@@ -1,6 +1,11 @@
 type WorkDataItem = {
   company: string;
+  // company logo in public/icons (with an entry in LOGOS in components/ui/LogoCard.tsx); without one the card shows `company` as text
+  logo?: string;
   title: string;
+  // shown in the card details: "Almaty · Hybrid" (fields left out are skipped)
+  location?: string;
+  format?: "On-site" | "Hybrid" | "Remote";
   start: string;
   end: string;
   startMobile: string;
@@ -15,7 +20,10 @@ type WorkData = Record<string, WorkDataItem>;
 const EXPERIENCES_DATA: WorkData = {
   kazakhtelecom: {
     company: 'JSC "Kazakhtelecom"',
+    logo: "/icons/kt.svg",
     title: "Software Engineering Intern",
+    location: "Almaty, Kazakhstan",
+    format: "Hybrid",
     start: "• October 2026",
     end: "Present",
     startMobile: "• Oct 2026",
@@ -29,7 +37,10 @@ const EXPERIENCES_DATA: WorkData = {
   },
   kmg: {
     company: 'JSC "National Company "KazMunayGas"',
+    logo: "/icons/kmg.svg",
     title: "Software Engineering Intern",
+    location: "Astana, Kazakhstan",
+    format: "On-site",
     start: "• April 2025",
     end: "May 2025",
     startMobile: "• Apr 2025",
@@ -44,7 +55,10 @@ const EXPERIENCES_DATA: WorkData = {
   },
   tco: {
     company: "Tengizchevroil",
+    logo: "/icons/tco.svg",
     title: "Software Engineering Intern",
+    location: "Atyrau, Kazakhstan",
+    format: "On-site",
     start: "• August 2024",
     end: "September 2024",
     startMobile: "• Aug 2024",
@@ -59,7 +73,10 @@ const EXPERIENCES_DATA: WorkData = {
   },
   ncoc: {
     company: "North Caspian Operating Company N. V. (NCOC)",
+    logo: "/icons/ncoc.svg",
     title: "Cybersecurity Analyst Intern",
+    location: "Atyrau, Kazakhstan",
+    format: "On-site",
     start: "• July 2023",
     end: "August 2023",
     startMobile: "• Jul 2023",
@@ -69,18 +86,18 @@ const EXPERIENCES_DATA: WorkData = {
       "Organized user access roles and streamlined data handling processes, improving data security compliance and reducing unauthorized access incidents by 20%.",
     ],
     skills: ["Power BI", "Data Privacy", "Access Management", "Risk Assessment"],
-  },
-  bitech: {
-    company: "BI - TECH, Freelance",
-    title: "UI/UX Designer",
-    start: "• December 2023",
-    end: "April 2024",
-    startMobile: "• Dec 2023",
-    endMobile: "Apr 2024",
-    whatIDid: [
-      "Designed intuitive UI/UX for 5+ client web applications using Figma, collaborating with developers to deliver responsive, high-performance solutions that met client requirements.",
-    ],
-    skills: ["Onlook", "Figma", "Prototyping", "System Design"],
-  },
+  }
+  // bitech: {
+  //   company: "BI - TECH, Freelance",
+  //   title: "UI/UX Designer",
+  //   start: "• December 2023",
+  //   end: "April 2024",
+  //   startMobile: "• Dec 2023",
+  //   endMobile: "Apr 2024",
+  //   whatIDid: [
+  //     "Designed intuitive UI/UX for 5+ client web applications using Figma, collaborating with developers to deliver responsive, high-performance solutions that met client requirements.",
+  //   ],
+  //   skills: ["Onlook", "Figma", "Prototyping", "System Design"],
+  // },
 };
 export default EXPERIENCES_DATA;

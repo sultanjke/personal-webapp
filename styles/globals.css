@@ -553,15 +553,141 @@ p a,
   }
 }
 
-/* Certificates card watermark: phones (below the `sm` breakpoint) use their own shift past the
-   bottom-right corner; the values come from LOGOS in Certifications.tsx */
-.cert-watermark {
+/* LogoCard watermark (Certificates, Experience): phones (below the `sm` breakpoint) use their own shift past the
+   bottom-right corner; the values come from LOGOS in components/ui/LogoCard.tsx */
+.logo-watermark {
   transform: translate(var(--shift-x-mobile), var(--shift-y-mobile));
 }
 @media (min-width: 640px) {
-  .cert-watermark {
+  .logo-watermark {
     transform: translate(var(--shift-x), var(--shift-y));
   }
+}
+
+/* Beam (LogoCard `highlight` box): an animated light beam travelling around the box's own edge,
+   "ocean" palette, after border-beam by Jakub Antalik (MIT). Drawn with the box's pseudo-elements,
+   not extra elements, and kept inside it: ::after is the 1px beam on the box's inset edge, ::before
+   a glow fading inward from the edges. Both sit behind the box's content (z-index -1 inside its
+   isolated stacking context). The beam angle and a slow 30-degree hue drift are registered
+   properties, so it's all gradients: no blur filters (costly on iOS). Browsers without @property
+   show it standing still; so does prefers-reduced-motion. */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --beam-hue {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 220;
+}
+.beam-box,
+.frame-box {
+  box-shadow: inset 0 0 0 1px var(--rx-base4);
+}
+.beam-box::before,
+.beam-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  animation:
+    beam-spin 5.5s linear infinite,
+    beam-hue 6s ease-in-out infinite alternate;
+}
+/* the beam: a 1px ring on the box's edge */
+.beam-box::after {
+  padding: 1px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 250deg,
+    oklch(0.58 0.19 calc(var(--beam-hue) + 15) / 0.4) 300deg,
+    oklch(0.8 0.18 var(--beam-hue)) 350deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+/* the glow: the same beam, wider and softer, fading out 12px in from every edge */
+.beam-box::before {
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 230deg,
+    oklch(0.55 0.21 calc(var(--beam-hue) + 15) / 0.25) 300deg,
+    oklch(0.7 0.2 var(--beam-hue) / 0.65) 350deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(to bottom, #000, transparent 12px),
+    linear-gradient(to top, #000, transparent 12px),
+    linear-gradient(to right, #000, transparent 12px),
+    linear-gradient(to left, #000, transparent 12px);
+  mask:
+    linear-gradient(to bottom, #000, transparent 12px),
+    linear-gradient(to top, #000, transparent 12px),
+    linear-gradient(to right, #000, transparent 12px),
+    linear-gradient(to left, #000, transparent 12px);
+}
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+/* ocean: azure to deep blue (30-degree range), fairly saturated */
+@keyframes beam-hue {
+  from {
+    --beam-hue: 220;
+  }
+  to {
+    --beam-hue: 250;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam-box::before,
+  .beam-box::after {
+    animation: none;
+    --beam-angle: 40deg;
+  }
+}
+
+/* Expandable LogoCards (Experience). [data-expanded] is on a card while it's open or still closing.
+   On phones an opened card spans the whole two-column grid, so its details get a readable line
+   length instead of a half-width column. */
+@media (max-width: 639px) {
+  .expandable-item:has([data-expanded]) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A LogoCard frame header with an `openText` (e.g. "Press to reveal details" / "Press to hide
+   details") shows the one matching its card's open state; the arrow after it points up while open. */
+.frame-text-open,
+.frame-box:has(> * > [data-open]) > * > .frame-text-closed {
+  display: none;
+}
+.frame-box:has(> * > [data-open]) > * > .frame-text-open {
+  display: inline;
+}
+.frame-arrow {
+  transition: transform 300ms;
+}
+.frame-box:has(> * > [data-open]) > * > .frame-arrow {
+  transform: rotate(180deg);
+}
+
+/* Experience card details row (LogoCard.tsx): while collapsed it sits at the very bottom of the faded
+   peek (--peek-push), so only a faint sliver shows; when the card opens it slides up into place, in
+   step with the expand animation. */
+.peek-push {
+  margin-top: var(--peek-push, 0.75rem);
+  transition: margin-top 500ms ease-in-out;
+}
+[data-open] .peek-push {
+  margin-top: 0.75rem;
 }
 
 /* hero pointer: same path and timing as the former framer-motion keyframes */

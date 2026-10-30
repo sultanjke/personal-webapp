@@ -36,7 +36,7 @@ return (
         </RadixDialog.Close>
       </div>
       </div>
-      <RadixDialog.Title className="fw-700">{title}</RadixDialog.Title>
+      <RadixDialog.Title className="fw-700 pr-12">{title}</RadixDialog.Title>
       <RadixDialog.Description className="mt-2 text-sm font-normal text-gray-700 dark:text-gray-400">
         {description}
       </RadixDialog.Description>
