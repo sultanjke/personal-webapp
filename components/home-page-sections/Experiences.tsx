@@ -100,7 +100,7 @@ function ExperienceCard({
             <Li key={`what-i-did-${title}-${index}`}>{item}</Li>
           ))}
         </ul>
-        {(githubLink || projectLink) && (
+        {/* {(githubLink || projectLink) && (
           <div className="flex flex-wrap gap-2 mt-4">
             {githubLink &&
               (githubLink.startsWith("http") ? (
@@ -121,7 +121,7 @@ function ExperienceCard({
               </LinkPreview>
             )}
           </div>
-        )}
+        )} */}
         <SkillChips skills={skills} variant="light" className="mt-4" />
       </div>
     </LogoCard>
