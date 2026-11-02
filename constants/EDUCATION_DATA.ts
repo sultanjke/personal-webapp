@@ -33,8 +33,7 @@ const EDUCATION_DATA: EducationData = {
     startMobile: "• Sep 2021",
     endMobile: "May 2025",
     details: [
-      "GPA: 3.57/4",
-      "Academic Excellence Scholarship holder."
+      "GPA: 3.57/4; Academic Excellence Scholarship holder."
     ],
   }
 };

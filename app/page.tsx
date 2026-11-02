@@ -24,8 +24,8 @@ export default function Page() {
         {/* Competitions & Hackathons, hidden for now:
         <Space size="h-40 md:h-50" />
         <Achievements /> */}
-        <Space size="h-40 md:h-50" />
-        <Certifications />
+        {/* <Space size="h-40 md:h-50" /> */}
+        {/* <Certifications /> */}
         <Space size="h-40 md:h-50" />
         <Tools />
         <Space size="h-40 md:h-50" />
