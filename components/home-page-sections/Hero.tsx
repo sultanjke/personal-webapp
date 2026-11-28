@@ -3,7 +3,6 @@ import Image from "next/image";
 import Space from "../ui/Space";
 import { gradientMask } from "../ui/GradientMask";
 import MouseCursor from "./MouseCursor";
-import ProfilePicture from "@/public/profile-picture.png";
 export default function Hero() {
   return (
     <div className="">

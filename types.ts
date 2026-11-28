@@ -1,5 +1,4 @@
 import React, { Children, ElementType } from "react";
-import { Database } from './supabase/db_types';
 
 export type RNode = React.ReactNode;
 

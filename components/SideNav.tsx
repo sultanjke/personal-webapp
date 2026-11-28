@@ -6,7 +6,10 @@ import Button from "./ui/button";
 import Icon from "@/components/ui/Icon";
 import { useGlobalContex } from "./Provider";
 
-const NavContext = createContext({ isCollapsed: false, setIsCollapsed: () => {} });
+const NavContext = createContext<{ isCollapsed: boolean; setIsCollapsed: (v: boolean) => void }>({
+  isCollapsed: false,
+  setIsCollapsed: () => {},
+});
 
 export default function SideMenu() {
   const { isSideMenuOpen } = useGlobalContex();

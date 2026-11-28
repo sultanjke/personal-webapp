@@ -35,3 +35,10 @@ next-env.d.ts
 
 /styles/uno.css
 .vscode
+
+# editors / OS
+.idea/
+Thumbs.db
+
+# claude code local settings
+.claude/settings.local.json

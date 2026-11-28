@@ -6,7 +6,7 @@ import { createContext, useContext, useState } from "react";
 
 type ContextType = {
   isSideMenuOpen: boolean
-  setIsSideMenuOpen: (arg: boolean) => void,
+  setIsSideMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
 
 };
 const GloblaContext = createContext<ContextType>({

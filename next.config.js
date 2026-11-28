@@ -1,12 +1,5 @@
 /** @type {import('next').NextConfig} */
-// const withMDX = require('@next/mdx')()
-// const  {withContentlayer} = require('next-contentlayer');
-
 const nextConfig = {
-  // reactStrictMode: true,
-  // experimental: {
-  //   useLightningcss: true,
-  // },
   images: {
     remotePatterns: [
       {
@@ -18,10 +11,18 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  pageExtensions: ["js", "jsx", "mdx", "md", "ts", "tsx"],
-  // sassOptions: {
-  //   includePaths: [path.join(__dirname, 'styles')],
-  // },
+  // www.mecheyev.xyz is the only public address: send the bare domain there permanently (301/308),
+  // so search engines don't see two copies of the site.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "mecheyev.xyz" }],
+        destination: "https://www.mecheyev.xyz/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;
