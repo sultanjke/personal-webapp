@@ -1,4 +1,4 @@
-# mecheyev.dev
+# mecheyev.xyz
 
 Personal portfolio website built with Next.js (App Router), TypeScript, UnoCSS, Radix UI primitives, and a Markdown → HTML pipeline for the blog.
 

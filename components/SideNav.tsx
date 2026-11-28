@@ -93,7 +93,7 @@ function PublicWebsiteNav({ setIsSideMenuOpen }) {
           setIsSideMenuOpen(false);
         }}
       >
-        mecheyev.dev
+        mecheyev.xyz
       </NavLink>
       <NavLink
         href="#works"

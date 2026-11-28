@@ -24,7 +24,7 @@ function MobileHeader() {
     <div className="w-full max-w-page mx-auto flex items-center gap-3">
       <HamburgerButton />
       <Link href="/" className="fs-sm fw-300 c-base11 tracking-wider font-display flex items-center">
-        mecheyev.dev
+        mecheyev.xyz
       </Link>
     </div>
   );
@@ -41,7 +41,7 @@ function PublicWebsiteNav() {
             href={"/"}
             className="rd-1 text-xs sm:text-base flex justify-center  items-center  tracking-wider fw-300"
           >
-            mecheyev.dev
+            mecheyev.xyz
           </HybridLink>
         </li>
         <li className="mis-auto">

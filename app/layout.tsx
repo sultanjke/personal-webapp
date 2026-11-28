@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     // canonical: '/blog',
   },
   description: description,
-  metadataBase: new URL("https://mecheyev.dev"),
+  metadataBase: new URL("https://mecheyev.xyz"),
   robots: {
     index: false,
     follow: false,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title: title,
     description: description,
     creator: title,
-    images: ["https://mecheyev.dev/opengraph-image.jpg"], // Must be an absolute URL
+    images: ["https://mecheyev.xyz/opengraph-image.jpg"], // Must be an absolute URL
   },
   openGraph: {
     title: title,
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     siteName: "Mecheyev S.",
     images: [
       {
-        url: "https://mecheyev.dev/opengraph-image.jpg", // Must be an absolute URL
+        url: "https://mecheyev.xyz/opengraph-image.jpg", // Must be an absolute URL
         width: 1200,
         height: 630,
       },
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html className="dark-theme style-scroll-bar" lang="en">
       <head>
-        <script defer data-domain="mecheyev .dev" src="https://plausible.io/js/script.js"></script>
+        <script defer data-domain="mecheyev.xyz" src="https://plausible.io/js/script.js"></script>
       </head>
       <body className={`dark-theme bg-base1 c-base12 relative isolate`}>
         <GlobalProvider>
