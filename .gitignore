@@ -39,6 +39,3 @@ next-env.d.ts
 # editors / OS
 .idea/
 Thumbs.db
-
-# claude code local settings
-.claude/settings.local.json
