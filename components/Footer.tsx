@@ -70,7 +70,7 @@ const Footer = () => {
               <TextLoop className="text-xs text-zinc-500">
                 <span>© 2026 Sultan Mecheyev</span>
                 <ul>
-                  This app is{" "}
+                  Project is{" "}
                   <LinkPreview url={"https://github.com/sultanjke/personal-webapp"} className="linkClass">
                     <span style={{ 
                       color: "#FFFFFF",

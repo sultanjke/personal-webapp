@@ -11,7 +11,6 @@ import ShanyraqImage4 from "@/public/works/shanyraq-4.png";
 import ShanyraqImage5 from "@/public/works/shanyraq-5.png";
 import ShanyraqImage6 from "@/public/works/shanyraq-6.png";
 import ShanyraqImage7 from "@/public/works/shanyraq-7.png";
-import StockifyShowcase from "@/public/works/stockify-dashboard.png";
 import StockifyShowcase2 from "@/public/works/stockify-inventory.png";
 import StockifyShowcase3 from "@/public/works/stockify-products.png";
 import StockifyShowcase4 from "@/public/works/stockify-settings.png";
