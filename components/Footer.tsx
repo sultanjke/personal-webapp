@@ -1,5 +1,6 @@
 import { SocialIcons } from "./ui/social-icons";
 import { TextLoop } from "./ui/text-loop";
+import { LinkPreview } from "./ui/link-preview";
 
 const footerSocials = [
   {
@@ -29,7 +30,10 @@ const footerSocials = [
     icon: (
       // same circle and plane as /icons/telegram.svg (plane cut out), cropped to the circle
       <svg viewBox="2 2 28 28" fill="currentColor" className="size-[18px]">
-        <path fillRule="evenodd" d="M16 2a14 14 0 1 0 0 28a14 14 0 1 0 0-28zM22.9866 10.2088C23.1112 9.40332 22.3454 8.76755 21.6292 9.082L7.36482 15.3448C6.85123 15.5703 6.8888 16.3483 7.42147 16.5179L10.3631 17.4547C10.9246 17.6335 11.5325 17.541 12.0228 17.2023L18.655 12.6203C18.855 12.4821 19.073 12.7665 18.9021 12.9426L14.1281 17.8646C13.665 18.3421 13.7569 19.1512 14.314 19.5005L19.659 22.8523C20.2585 23.2282 21.0297 22.8506 21.1418 22.1261L22.9866 10.2088Z" />
+        <path
+          fillRule="evenodd"
+          d="M16 2a14 14 0 1 0 0 28a14 14 0 1 0 0-28zM22.9866 10.2088C23.1112 9.40332 22.3454 8.76755 21.6292 9.082L7.36482 15.3448C6.85123 15.5703 6.8888 16.3483 7.42147 16.5179L10.3631 17.4547C10.9246 17.6335 11.5325 17.541 12.0228 17.2023L18.655 12.6203C18.855 12.4821 19.073 12.7665 18.9021 12.9426L14.1281 17.8646C13.665 18.3421 13.7569 19.1512 14.314 19.5005L19.659 22.8523C20.2585 23.2282 21.0297 22.8506 21.1418 22.1261L22.9866 10.2088Z"
+        />
       </svg>
     ),
   },
@@ -65,7 +69,16 @@ const Footer = () => {
             <div className="flex items-center justify-between gap-4 text-left">
               <TextLoop className="text-xs text-zinc-500">
                 <span>© 2026 Sultan Mecheyev</span>
-                <span>Build. Ship. Earn.</span>
+                <ul>
+                  This app is{" "}
+                  <LinkPreview url={"https://github.com/sultanjke/personal-webapp"} className="linkClass">
+                    <span style={{ 
+                      color: "#FFFFFF",
+                      textDecorationLine: "underline",
+                      textDecorationStyle: "dashed",
+                     }}>open-sourced</span>
+                  </LinkPreview>
+                </ul>
               </TextLoop>
               <div className="flex justify-end">
                 <SocialIcons socials={footerSocials} size="sm" />
