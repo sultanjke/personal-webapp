@@ -3,6 +3,7 @@ import { gradientMask } from "./GradientMask";
 import ExpandableCard from "./ExpandableCard";
 import Icon from "./Icon";
 import Modal from "./modal";
+import { ScrollRevealItem } from "./scroll-reveal";
 
 // White card with an organisation's logo, used by the Certificates and Experience grids: logo +
 // arrow, title and a short meta line (dates); optionally the logo again as a big grainy watermark off
@@ -159,6 +160,8 @@ export default function LogoCard({
   highlight,
   expandable = false,
   expandGroup,
+  toggleLabels,
+  revealDelay,
   children,
 }: {
   /** path of an SVG in public/icons with an entry in LOGOS */
@@ -170,6 +173,8 @@ export default function LogoCard({
   meta: string;
   /** small facts under the title, each with an icon (e.g. location, work format, type) */
   details?: { icon: string; text: string }[];
+  /** seconds the list item waits before fading in on scroll; unset: no reveal */
+  revealDelay?: number;
   /** accessible name: the modal trigger's label, or what an expandable card's details are about */
   ariaLabel: string;
   /** show the logo as a big watermark off the bottom-right corner (needs `mark` in LOGOS) */
@@ -184,6 +189,8 @@ export default function LogoCard({
   expandable?: boolean;
   /** expandable cards with the same group (inside an ExpandableGroup) open and close together */
   expandGroup?: string;
+  /** expandable cards: the toggle's accessible name, in the page's language (see ExpandableCard) */
+  toggleLabels?: { show: string; hide: string };
   /** modal body, or the expandable card's details */
   children: ReactNode;
 }) {
@@ -235,7 +242,7 @@ export default function LogoCard({
   const peek = details?.length ? "2rem" : undefined;
 
   const card = expandable ? (
-    <ExpandableCard face={face} name={ariaLabel} group={expandGroup} peek={peek}>
+    <ExpandableCard face={face} name={ariaLabel} group={expandGroup} peek={peek} toggleLabels={toggleLabels}>
       {details && details.length > 0 && (
         // collapsed, pushed to the bottom of the faded peek so it barely shows; slides up when opened
         // (.peek-push in globals.css)
@@ -252,7 +259,7 @@ export default function LogoCard({
         <button
           type="button"
           aria-label={ariaLabel}
-          className="group relative isolate overflow-clip w-full flex flex-col text-left p-3 sm:p-4 bg-white rd-3"
+          className="group relative isolate overflow-clip w-full flex flex-col text-left p-3 sm:p-4 bg-white rd-3 light:shadow-[0_0_0_1px_#e0e1e6,0_1px_3px_rgb(0_0_0/0.05)]"
         >
           {face}
         </button>
@@ -264,11 +271,20 @@ export default function LogoCard({
 
   // .expandable-item (globals.css): on phones an opened card takes the full row
   const itemClass = expandable ? "expandable-item" : "";
-  if (!highlight) return <li className={`flex ${itemClass}`}>{card}</li>;
+  // with revealDelay, the list item fades in on scroll (ScrollRevealItem), that many seconds late
+  const Item = revealDelay === undefined ? "li" : ScrollRevealItem;
+  const itemProps = revealDelay === undefined ? {} : { delay: revealDelay };
+  if (!highlight)
+    return (
+      <Item className={`flex ${itemClass}`} {...itemProps}>
+        {card}
+      </Item>
+    );
   return (
     // a dark frame (.frame-box in globals.css; .beam-box adds the animated light beam around its edge).
     // Frames share one fixed header height, so cards framed side by side line up exactly.
-    <li
+    <Item
+      {...itemProps}
       className={`${
         highlight.beam ? "beam-box" : "frame-box"
       } relative isolate flex flex-col p-1 bg-base2 rd-4 ${itemClass}`}
@@ -292,6 +308,6 @@ export default function LogoCard({
         )}
       </span>
       <span className="grow flex">{card}</span>
-    </li>
+    </Item>
   );
 }

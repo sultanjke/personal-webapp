@@ -1,40 +1,75 @@
+import { formatMonth, type Locale, type Localized } from "@/i18n";
+
 type EducationDataItem = {
-  university: string;
+  university: Localized;
   logo?: string;
   website?: string;
-  degree: string;
+  degree: Localized;
+  // "YYYY-MM"
   start: string;
   end: string;
-  startMobile: string;
-  endMobile: string;
-  details: string[];
+  details: Localized<string[]>;
 };
-type EducationData = Record<string, EducationDataItem>;
 
-const EDUCATION_DATA: EducationData = {
+const EDUCATION_DATA: Record<string, EducationDataItem> = {
   kbtu: {
-    university: 'Kazakh-British Technical University',
+    university: {
+      en: "Kazakh-British Technical University",
+      ru: "Казахстанско-Британский технический университет",
+      kk: "Қазақстан-Британ техникалық университеті",
+    },
     website: "https://kbtu.edu.kz",
-    degree: "Bachelor's Degree in Information Systems",
-    start: "• September 2025",
-    end: "June 2028",
-    startMobile: "• Sep 2025",
-    endMobile: "Jun 2028",
-    details: [
-      "Pursuing Bachelor's in Information Systems with focus on software engineering.",
-    ],
+    degree: {
+      en: "Bachelor's Degree in Information Systems",
+      ru: "Бакалавриат, информационные системы",
+      kk: "Бакалавриат, ақпараттық жүйелер",
+    },
+    start: "2025-09",
+    end: "2028-06",
+    details: {
+      en: ["Pursuing Bachelor's in Information Systems with focus on software engineering."],
+      ru: ["Получаю степень бакалавра по информационным системам с упором на программную инженерию."],
+      kk: [
+        "Бағдарламалық инженерияға басымдық бере отырып, ақпараттық жүйелер бойынша бакалавр дәрежесін алып жатырмын.",
+      ],
+    },
   },
   apec: {
-    university: "APEC PetroTechnic",
+    university: {
+      en: "APEC PetroTechnic",
+      ru: "Высший колледж APEC PetroTechnic",
+      kk: "APEC PetroTechnic жоғары колледжі",
+    },
     website: "https://apec.edu.kz",
-    degree: "Associate's Degree in Computer Systems and Software Engineering",
-    start: "• September 2021",
-    end: "May 2025",
-    startMobile: "• Sep 2021",
-    endMobile: "May 2025",
-    details: [
-      "GPA: 3.57/4; Academic Excellence Scholarship holder."
-    ],
-  }
+    degree: {
+      en: "Associate's Degree in Computer Systems and Software Engineering",
+      ru: "Диплом колледжа: вычислительная техника и программное обеспечение",
+      kk: "Колледж дипломы: есептеу техникасы және бағдарламалық қамтамасыз ету",
+    },
+    start: "2021-09",
+    end: "2025-05",
+    details: {
+      en: ["GPA: 3.57/4; Academic Excellence Scholarship holder."],
+      ru: ["Средний балл (GPA): 3,57/4; обладатель повышенной стипендии за отличную успеваемость."],
+      kk: ["Орташа балл (GPA): 3,57/4; үздік үлгерім үшін берілетін жоғарғы шәкіртақы иегері."],
+    },
+  },
 };
+
+/** one entry in one language, with formatted dates: long ("September 2025") and short ("Sep 2025") */
+export function getEducation(locale: Locale, key: keyof typeof EDUCATION_DATA) {
+  const item = EDUCATION_DATA[key];
+  return {
+    university: item.university[locale],
+    logo: item.logo,
+    website: item.website,
+    degree: item.degree[locale],
+    start: formatMonth(locale, item.start),
+    end: formatMonth(locale, item.end),
+    startMobile: formatMonth(locale, item.start, true),
+    endMobile: formatMonth(locale, item.end, true),
+    details: item.details[locale],
+  };
+}
+
 export default EDUCATION_DATA;

@@ -2,16 +2,16 @@
 
 import { useGlobalContex } from '../Provider';
 
-export default function HamburgerButton() {
+export default function HamburgerButton({ label }: { label: string }) {
 
   const {setIsSideMenuOpen} = useGlobalContex();
   return (
     <button
       className=" bf-i-ph-list before:mie-0"
-      aria-label="Open Menu"
+      aria-label={label}
       onClick={() => setIsSideMenuOpen((state) => !state)}
     >
-      <span className="sr-only">Open Menu</span>
+      <span className="sr-only">{label}</span>
     </button>
   );
 }

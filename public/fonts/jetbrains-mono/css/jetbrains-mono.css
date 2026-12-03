@@ -1,0 +1,9 @@
+/* JetBrains Mono (https://github.com/JetBrains/JetBrainsMono, SIL Open Font License 1.1: ../OFL.txt).
+   Only the regular weight: it's used for the About Me "Developer" word. Covers Latin and Cyrillic, Kazakh included. */
+@font-face {
+  font-display: swap;
+  font-family: JetBrainsMono;
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/woff2/JetBrainsMono-Regular.woff2") format("woff2");
+}

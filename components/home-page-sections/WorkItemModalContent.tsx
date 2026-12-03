@@ -4,6 +4,15 @@ import { StaticImageData } from "next/image";
 
 type Category = "UI Design" | "Front End" | "Back End";
 
+/** the modal's texts in the page's language (works.* in the dictionaries) */
+export type WorkLabels = {
+  openDetails: string;
+  liveWebsite: string;
+  source: string;
+  technologiesUsed: string;
+  whatIDid: string;
+};
+
 type Props = {
   title: string;
   subtitle: string;
@@ -14,6 +23,7 @@ type Props = {
   categories?: Category[];
   linkToProject?: string;
   githubLink?: string;
+  labels: WorkLabels;
 };
 
 const TOOL_ICONS: Record<string, string> = {
@@ -44,6 +54,7 @@ export default function WorkItemModalContent({
   categories,
   linkToProject,
   githubLink,
+  labels,
 }: Props) {
   return (
     <div className="">
@@ -53,13 +64,13 @@ export default function WorkItemModalContent({
       <div className="flex gap-4">
         {linkToProject && (
           <a href={linkToProject} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:underline">
-            Live Website
+            {labels.liveWebsite}
             <Icon name="bf-i-ph-arrow-up-right" className="c-base11 fs-lg" />
           </a>
         )}
         {githubLink && (
           <a href={githubLink} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:underline">
-            Source
+            {labels.source}
             <Icon name="bf-i-ph-arrow-up-right" className="c-base11 fs-lg" />
           </a>
         )}
@@ -69,7 +80,7 @@ export default function WorkItemModalContent({
       {tools && tools.length > 0 && (
         <>
           <div className="h-6"></div>
-          <Tools tools={tools} />
+          <Tools tools={tools} heading={labels.technologiesUsed} />
           <div className="h-6"></div>
           <div className="b-1 b-base4"></div>
         </>
@@ -79,7 +90,7 @@ export default function WorkItemModalContent({
       {/* <h3 className='H4 c-base11'>Description</h3> */}
       <p className="">{description}</p>
       <div className="h-6"></div>
-      <h3 className="H4">What I did</h3>
+      <h3 className="H4">{labels.whatIDid}</h3>
       <ul>
         {whatIDid &&
           whatIDid.length > 0 &&
@@ -91,10 +102,10 @@ export default function WorkItemModalContent({
   );
 }
 
-function Tools({ tools }) {
+function Tools({ tools, heading }: { tools: string[]; heading: string }) {
   return (
     <div className="flex gap-1.5 flex-wrap">
-      <h4 className="fw-500 c-base11 mr-auto">Technologies Used</h4>
+      <h4 className="fw-500 c-base11 mr-auto">{heading}</h4>
       <div className="h-3"></div>
       <ul className="flex gap-1.5 flex-wrap">
         {tools.map((t, index) => {

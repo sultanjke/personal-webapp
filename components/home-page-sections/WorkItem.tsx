@@ -1,7 +1,8 @@
 import { StaticImageData } from "next/image";
 import Modal from "../ui/modal";
 import WorkItemCard from "./WorkItemCard";
-import WorkItemModalContent from "./WorkItemModalContent";
+import WorkItemModalContent, { type WorkLabels } from "./WorkItemModalContent";
+import { ScrollRevealItem } from "../ui/scroll-reveal";
 
 type Category = "UI Design" | "Front End" | "Back End";
 
@@ -24,6 +25,9 @@ type Props = {
   categories?: Category[];
   linkToProject?: string;
   githubLink?: string;
+  labels: WorkLabels;
+  /** seconds the card waits before fading in, once scrolled into view */
+  revealDelay?: number;
 };
 
 export default function WorkItem({
@@ -45,12 +49,14 @@ export default function WorkItem({
   categories,
   linkToProject,
   githubLink,
+  labels,
+  revealDelay = 0,
 }: Props) {
   return (
-    <li className={`${gridRow} ${gridColumn} `}>
+    <ScrollRevealItem className={`${gridRow} ${gridColumn} `} delay={revealDelay}>
       <Modal
         trigger={
-          <button type="button" className="h-full w-full text-left rd-3" aria-label="Open Work Details">
+          <button type="button" className="h-full w-full text-left rd-3" aria-label={labels.openDetails}>
             <WorkItemCard
               {...{
                 title,
@@ -79,9 +85,10 @@ export default function WorkItem({
             categories,
             linkToProject,
             githubLink,
+            labels,
           }}
         />
       </Modal>
-    </li>
+    </ScrollRevealItem>
   );
 }

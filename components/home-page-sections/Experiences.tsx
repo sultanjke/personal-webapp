@@ -1,4 +1,5 @@
-import EXPERIENCES_DATA from "@/constants/EXPERIENCES_DATA";
+import { getExperiences, type Experience } from "@/constants/EXPERIENCES_DATA";
+import { getDictionary, type Dictionary, type Locale } from "@/i18n";
 import Space from "../ui/Space";
 import BluredCircle from "./BluredCircle";
 import Icon from "../ui/Icon";
@@ -6,13 +7,13 @@ import { ExpandableGroup } from "../ui/ExpandableCard";
 import LogoCard from "../ui/LogoCard";
 import SkillChips from "../ui/SkillChips";
 import { LinkPreview } from "@/components/ui/link-preview";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
-// the role still in progress gets a framed "Current position" box
-const isCurrent = (item: (typeof EXPERIENCES_DATA)[string]) => item.end === "Present";
-
-export default function Experiences() {
-  const experiences = Object.entries(EXPERIENCES_DATA);
-  const currentIndex = experiences.findIndex(([, item]) => isCurrent(item));
+export default function Experiences({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).experience;
+  const experiences = getExperiences(locale);
+  // the role still in progress (no end date) gets a framed "Current position" box
+  const currentIndex = experiences.findIndex((item) => item.current);
   const currentRow = currentIndex === -1 ? -1 : Math.floor(currentIndex / 2);
 
   return (
@@ -21,20 +22,23 @@ export default function Experiences() {
       <BluredCircle radius={250} top="10rem" left="20%" color="c-sky1 opacity-50" blur="200px" />
 
       <div className="mx-auto max-w-page">
-        <h2 className="H1" id="experience">
-          Experience
-        </h2>
+        <ScrollReveal as="h2" className="H1" id="experience">
+          {t.heading}
+        </ScrollReveal>
         <Space size="h-8" />
         {/* two cards per row, sharing its height; clicking either card opens or closes both (same row group) */}
         <ExpandableGroup>
           <ul role="list" className="list-none grid grid-cols-2 gap-2 sm:gap-3">
-            {experiences.map(([key, item], index) => (
+            {experiences.map((item, index) => (
               <ExperienceCard
-                key={key}
+                key={item.id}
                 {...item}
+                t={t}
                 row={String(Math.floor(index / 2))}
                 // the other card in the "Current position" box's row gets a matching frame with a reveal hint
-                besideCurrent={Math.floor(index / 2) === currentRow && !isCurrent(item)}
+                besideCurrent={Math.floor(index / 2) === currentRow && !item.current}
+                // fades in on scroll; the right-hand card a step after the left one
+                revealDelay={(index % 2) * 0.12}
               />
             ))}
           </ul>
@@ -47,9 +51,8 @@ export default function Experiences() {
 // Same white card as Certificates (without the corner watermark), expanding in place to show the details.
 function ExperienceCard({
   title,
-  end,
-  startMobile,
-  endMobile,
+  current,
+  dates,
   company,
   logo,
   location,
@@ -60,11 +63,12 @@ function ExperienceCard({
   projectLink,
   row,
   besideCurrent,
-}: (typeof EXPERIENCES_DATA)[string] & { row: string; besideCurrent: boolean }) {
-  const dates = (from: string, to: string) => `${from.replace(/^• /, "")} – ${to}`;
+  t,
+  revealDelay,
+}: Experience & { row: string; besideCurrent: boolean; t: Dictionary["experience"]; revealDelay: number }) {
   const details = [
     location && { icon: "bf-i-ph-map-pin", text: location },
-    format && { icon: "bf-i-ph-monitor", text: format },
+    format && { icon: "bf-i-ph-monitor", text: t.formats[format] },
   ].filter(Boolean) as { icon: string; text: string }[];
   // white card: light-theme slate values, not the dark-theme tokens
   const linkClass =
@@ -78,20 +82,22 @@ function ExperienceCard({
       title={title}
       details={details}
       highlight={
-        end === "Present"
-          ? { icon: "bf-i-ph-lightning", text: "Current position", beam: true }
+        current
+          ? { icon: "bf-i-ph-lightning", text: t.currentPosition, beam: true }
           : besideCurrent
           ? {
-              text: "Reveal details",
-              openText: "Hide details",
+              text: t.revealDetails,
+              openText: t.hideDetails,
               muted: true,
             }
           : undefined
       }
-      meta={dates(startMobile, endMobile)}
-      ariaLabel={`${title} at ${company}`}
+      meta={dates}
+      ariaLabel={t.roleAt(title, company)}
       expandable
       expandGroup={row}
+      revealDelay={revealDelay}
+      toggleLabels={{ show: t.showDetailsLabel, hide: t.hideDetailsLabel }}
     >
       <div className="mt-4 pt-4 b-t-1 b-[#e8e8ec]">
         <p className="text-xs c-[#60646c]">{company}</p>
@@ -122,7 +128,7 @@ function ExperienceCard({
             )}
           </div>
         )} */}
-        <SkillChips skills={skills} variant="light" className="mt-4" />
+        <SkillChips skills={skills} variant="light" label={t.skills} className="mt-4" />
       </div>
     </LogoCard>
   );

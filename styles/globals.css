@@ -25,7 +25,9 @@ button:focus-visible {
   --font-content: geist, "Roboto", "sans-serif", -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu,
     Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
 
-  --font-mono: SpaceMono, "JetBrainsMono", "Roboto", "sans-serif", -apple-system, BlinkMacSystemFont, Segoe UI,
+  /* Nohemi and Space Mono have no Cyrillic: Russian and Kazakh letters fall back to Geist, which covers
+     both (incl. Ә Ғ Қ Ң Ө Ұ Ү Һ І), so they look the same in every font role. */
+  --font-mono: SpaceMono, geist, "JetBrainsMono", "Roboto", "sans-serif", -apple-system, BlinkMacSystemFont, Segoe UI,
     Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
 }
 
@@ -471,3 +473,216 @@ p a,
   transition: --fade-to-opacity 1s ease;
 }
 
+
+/* Dropdown menu (components/ui/dropdown-menu.tsx) ========== */
+/* shadcn's open/close animation (fade + zoom from the trigger), which it gets from tw-animate-css.
+   Radix keeps the menu mounted until the closing animation ends. */
+[data-slot="dropdown-menu-content"],
+[data-slot="dropdown-menu-sub-content"] {
+  animation-duration: 150ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+[data-slot="dropdown-menu-content"][data-state="open"],
+[data-slot="dropdown-menu-sub-content"][data-state="open"] {
+  animation-name: dropdown-in;
+}
+[data-slot="dropdown-menu-content"][data-state="closed"],
+[data-slot="dropdown-menu-sub-content"][data-state="closed"] {
+  animation-name: dropdown-out;
+  animation-duration: 100ms;
+  animation-timing-function: ease-in;
+}
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-2px);
+  }
+}
+@keyframes dropdown-out {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+/* the language switcher's caret flips while its menu is open */
+.lang-caret {
+  transition: transform 200ms ease;
+}
+.lang-trigger[data-state="open"] .lang-caret {
+  transform: rotate(180deg);
+}
+
+/* Switching language (components/header/LanguageSwitcher.tsx) ========== */
+/* Each language is its own page: browsers that support cross-document View Transitions (Chrome/Edge 126+,
+   Safari 18.2+) cross-fade from the old page to the new one, with a light blur so the text change reads
+   as one soft dissolve. Only the viewport is captured, so it stays cheap on phones. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: lang-out 220ms ease-in both;
+}
+::view-transition-new(root) {
+  animation: lang-in 360ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+@keyframes lang-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes lang-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+/* other browsers: fade the page out before the new one loads */
+html[data-lang-leaving] body {
+  opacity: 0;
+  filter: blur(4px);
+  transition: opacity 200ms ease-in, filter 200ms ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"] {
+    animation: none;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* GradientText (components/ui/gradient-text.tsx, ported from shadcn.io): the gradient (mirrored colours, so
+   its ends match) is two text-widths wide and slides by exactly that, so the loop has no seam. It must tile:
+   sanitize.css sets no-repeat on everything. */
+.gradient-text-fill {
+  background-image: var(--gradient-text-gradient);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gradient-text-animate {
+  animation: gradient-text var(--gradient-text-duration, 3s) linear infinite;
+}
+.gradient-text-animate:dir(rtl) {
+  animation-direction: reverse;
+}
+@keyframes gradient-text {
+  to {
+    background-position: 200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gradient-text-animate {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .gradient-text-fill {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* TextShimmer (components/ui/shimmer-text.tsx): a band of light (--bg) slides over the text's base colour,
+   both clipped to the letters; the component moves background-position with motion */
+.text-shimmer {
+  --base-color: #71717a;
+  --base-gradient-color: #ffffff;
+  --bg: linear-gradient(
+    90deg,
+    #0000 calc(50% - var(--spread)),
+    var(--base-gradient-color),
+    #0000 calc(50% + var(--spread))
+  );
+  position: relative;
+  display: inline-block;
+  background-size: 250% 100%, auto;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (forced-colors: active) {
+  .text-shimmer {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* Footer's "open-source" link: a fine dashed underline. text-decoration-style: dashed can't size its dashes,
+   so it's drawn as a repeating gradient; tune it with the four variables. */
+.dashed-underline {
+  --dash: 3px;
+  --dash-gap: 3px;
+  --dash-thickness: 1px;
+  --dash-color: rgb(255 255 255 / 0.55);
+  padding-bottom: 2px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--dash-color) 0 var(--dash),
+    transparent var(--dash) calc(var(--dash) + var(--dash-gap))
+  );
+  background-size: 100% var(--dash-thickness);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+}
+
+/* About Me "Developer" (RoleWords.tsx) in JetBrains Mono, like code. Mono letters run larger than Geist's at the
+   same size, so it's set a touch smaller to sit level with the words around it. */
+.role-developer-mono {
+  font-family: JetBrainsMono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+/* Caret (components/remocn/caret.tsx): on for the first half of each cycle, off for the second */
+.remocn-caret-blink {
+  animation: remocn-caret-blink var(--caret-cycle, 1s) step-end infinite;
+}
+@keyframes remocn-caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .remocn-caret-blink {
+    animation: none;
+  }
+}
+
+/* Projects call-to-action easter egg (ClaudeThinking.tsx): Claude Code's thinking line and its words */
+/* Claude Code shows in the terminal's font: Consolas in a default VS Code terminal on Windows. Consolas can't be
+   hosted, so it's used where installed (Windows), else Inconsolata (an open look-alike, Latin only), else
+   JetBrains Mono (for Cyrillic). */
+.claude-thinking-font {
+  font-family: Consolas, Inconsolata, JetBrainsMono, ui-monospace, monospace;
+}
+.claude-thinking-glyph {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  color: oklch(0.72 0.13 255);
+}
+.text-shimmer.claude-thinking-shimmer {
+  --base-color: oklch(0.72 0.13 255);
+  --base-gradient-color: oklch(0.9 0.06 255);
+}
+.claude-thinking-words {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: rgb(255 255 255 / 0.5);
+  line-height: 1.7;
+  /* fades away down the card, together with each line's growing blur */
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.55) 35%, transparent 85%);
+}

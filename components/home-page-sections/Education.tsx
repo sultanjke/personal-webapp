@@ -1,20 +1,23 @@
-import EDUCATION_DATA from "@/constants/EDUCATION_DATA";
+import { getEducation } from "@/constants/EDUCATION_DATA";
+import { getDictionary, type Locale } from "@/i18n";
 import Icon from "../ui/Icon";
 import DesktopOnly from "../ui/DesktopOnly";
 import GradientMask from "../ui/GradientMask";
 import MobileOnly from "../ui/MobileOnly";
 import Space from "../ui/Space";
 import BluredCircle from "./BluredCircle";
+import { ScrollReveal, ScrollRevealItem } from "@/components/ui/scroll-reveal";
 
-export default function Education() {
+export default function Education({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).education;
   return (
     <section className="relative">
       <BluredCircle radius={200} top="20%" left="5%" color="c-purple2" blur="200px" />
 
       <div className="mx-auto max-w-page">
-        <h2 className="H1" id="education">
-          Education
-        </h2>
+        <ScrollReveal as="h2" className="H1" id="education">
+          {t.heading}
+        </ScrollReveal>
         <Space size="h-8" />
         <ul role="list" className="list-none list-disc-outside pt-4 b-l-2 b-transparent relative">
           <GradientMask
@@ -29,8 +32,16 @@ export default function Education() {
           >
             <div className="w-2px b-base5A b-dashed b-l-2 h-full"></div>
           </GradientMask>
-          <EducationItem {...EDUCATION_DATA.kbtu}></EducationItem>
-          <EducationItem {...EDUCATION_DATA.apec}></EducationItem>
+          <EducationItem
+            {...getEducation(locale, "kbtu")}
+            visitWebsite={t.visitWebsite}
+            revealDelay={0}
+          ></EducationItem>
+          <EducationItem
+            {...getEducation(locale, "apec")}
+            visitWebsite={t.visitWebsite}
+            revealDelay={0.12}
+          ></EducationItem>
         </ul>
       </div>
     </section>
@@ -47,6 +58,8 @@ function EducationItem({
   logo,
   website,
   details,
+  visitWebsite,
+  revealDelay,
 }: {
   degree: string;
   start: string;
@@ -57,9 +70,12 @@ function EducationItem({
   logo?: string;
   website?: string;
   details: string[];
+  visitWebsite: (university: string) => string;
+  /** seconds the item waits before fading in on scroll */
+  revealDelay: number;
 }) {
   return (
-    <li className="-ml-1.75 flex gap-2">
+    <ScrollRevealItem className="-ml-1.75 flex gap-2" delay={revealDelay}>
       <div className="w-3 h-3 bg-[#5a6169] rd-1 shrink-0 grow-0"></div>
       <div className="pis-2">
         <h3 className="">
@@ -71,7 +87,7 @@ function EducationItem({
                 href={website}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`Visit ${university} website`}
+                aria-label={visitWebsite(university)}
                 className="c-base11 hover:c-base12 shrink-0 leading-0 mb-1"
               >
                 <Icon name="i-ph-arrow-square-out" className="fs-lg inline-block" />
@@ -80,15 +96,15 @@ function EducationItem({
           </div>
           <Space size="h-1" />
           <div className="flex flex-wrap items-baseline tracking-wide">
-            <div className="font-content c-base11 whitespace-nowrap mie-2">{degree}</div>
+            <div className="font-content c-base11 sm:whitespace-nowrap mie-2">{degree}</div>
             <DesktopOnly>
               <div className="c-base11 fs-sm ">
-                {start} - {end}
+                • {start} - {end}
               </div>
             </DesktopOnly>
             <MobileOnly>
               <div className="c-base11 fs-sm ">
-                {startMobile} - {endMobile}
+                • {startMobile} - {endMobile}
               </div>
             </MobileOnly>
           </div>
@@ -110,7 +126,7 @@ function EducationItem({
 
         <Space size="xs:h-2 h-8" />
       </div>
-    </li>
+    </ScrollRevealItem>
   );
 }
 

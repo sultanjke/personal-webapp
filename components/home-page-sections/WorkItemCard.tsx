@@ -69,14 +69,16 @@ export default function WorkItemCard({
   );
 }
 
+// The card is always dark: `dark-theme` scopes the dark colour tokens to it, and in the light theme it gets the dark
+// page colour as its own background, so it looks the same on the light page as on the dark one.
 export function CardContainer({ children, gradient, borderGradeintFrom, borderGradeintTo }) {
   return (
-    <div className={`grid h-full `}>
+    <div className={`dark-theme c-base12 grid h-full `}>
       <div style={{ gridArea: "1/1/-1/-1" }} className={`relative -z-100 pointer-events-none`}>
         <CardGlow gradient={gradient} />
       </div>
       <div
-        className={`h-full rd-3  grid overflow-clip  sahdow-2xl
+        className={`h-full rd-3  grid overflow-clip  sahdow-2xl light:bg-base1
       bg-clip-padding grid  `}
         style={{
           gridArea: "1/1/-1/-1",

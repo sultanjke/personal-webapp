@@ -1,21 +1,37 @@
 import Icon from "@/components/ui/Icon";
 import Space from "../ui/Space";
 import WorkItem from "./WorkItem";
-import WORKS_DATA from "@/constants/WORKS_DATA";
+import { getWork } from "@/constants/WORKS_DATA";
+import { getDictionary, type Locale } from "@/i18n";
 import { CardContainer } from "./WorkItemCard";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
+import { ClaudeThinking } from "./ClaudeThinking";
+import { ScrollRevealItem } from "@/components/ui/scroll-reveal";
 
-export default function Works() {
+// the right-hand column's cards fade in a step after the left-hand ones next to them
+const SECOND_COLUMN_DELAY = 0.15;
+
+export default function Works({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).works;
+  // the work modal's texts
+  const labels = {
+    openDetails: t.openDetails,
+    liveWebsite: t.liveWebsite,
+    source: t.source,
+    technologiesUsed: t.technologiesUsed,
+    whatIDid: t.whatIDid,
+  };
   return (
     <section className="relative">
       <div className="mx-auto max-w-page">
         <h2 className="H1" id="works">
-          Works
+          {t.heading}
         </h2>
         <Space size="h-8" />
         <ul className="grid gap-4 !lt-xs:grid-cols-1 " style={{ gridTemplateColumns: "3fr 2fr" }}>
           <WorkItem
-            {...WORKS_DATA.shanyraq}
+            {...getWork(locale, "shanyraq")}
+            labels={labels}
             gridRow="xs:g-row-1/4"
             gridColumn="xs:g-col-1/2"
             categories={["UI Design", "Front End", "Back End"]}
@@ -24,24 +40,30 @@ export default function Works() {
             linkToProject="https://shanyraq.tech/"
           />
           <WorkItem
-            {...WORKS_DATA.washly}
+            {...getWork(locale, "washly")}
+            labels={labels}
             gridRow="xs:g-row-3/5"
             gridColumn="xs:g-col-2/3"
+            revealDelay={SECOND_COLUMN_DELAY}
             categories={["UI Design", "Front End", "Back End"]}
             gradient="from-[#806761]/80 via-[#806761]/30 "
             borderGradeintFrom="from-[#806761]/90"
             linkToProject="https://washly-landing.vercel.app/"
           />
           <WorkItem
-            {...WORKS_DATA.stockify}
+            {...getWork(locale, "stockify")}
+            labels={labels}
             gridRow="xs:g-row-1/3"
             gridColumn="xs:g-col-2/3"
-            gradient=" from-[#4C85FF] via-[#4C85FF]/30 "
-            borderGradeintFrom="from-[#4C85FF]/90"
+            revealDelay={SECOND_COLUMN_DELAY}
+            // Stockify's own violet (its logo), so it doesn't repeat Shanyraq's blue beside it
+            gradient=" from-[#6C47FF] via-[#6C47FF]/30 "
+            borderGradeintFrom="from-[#6C47FF]/90"
             linkToProject="https://stockify-client.onrender.com/"
           />
           <WorkItem
-            {...WORKS_DATA.apecpetrotechnic}
+            {...getWork(locale, "apecpetrotechnic")}
+            labels={labels}
             gridRow="xs:g-row-4/6"
             gridColumn="xs:g-col-1/2"
             categories={["UI Design", "Front End"]}
@@ -49,7 +71,8 @@ export default function Works() {
             borderGradeintFrom="from-[#0F6E52]/90"
           />
           <WorkItem
-            {...WORKS_DATA.kbc}
+            {...getWork(locale, "kbc")}
+            labels={labels}
             gridRow="xs:g-row-6/9"
             gridColumn="xs:g-col-1/2"
             categories={["UI Design", "Front End"]}
@@ -57,9 +80,11 @@ export default function Works() {
             borderGradeintFrom="from-[#462D45]/90"
           />
           <WorkItem
-            {...WORKS_DATA.mecheyevs}
+            {...getWork(locale, "mecheyevs")}
+            labels={labels}
             gridRow="xs:g-row-5/7"
             gridColumn="xs:g-col-2/3"
+            revealDelay={SECOND_COLUMN_DELAY}
             categories={["UI Design", "Front End", "Back End"]}
             gradient="from-[#695796] via-[#695796]/30"
             borderGradeintFrom="from-[#695796]/90"
@@ -72,8 +97,11 @@ export default function Works() {
             gradient="from-[#8F4F3B] via-[#8F4F3B]/30"
             borderGradeintFrom="from-[#8F4F3B]/90"
           /> */}
-          <li className=" rd-3  sahdow-xl  bg-clip-padding xs:g-row-7/9 xs:g-col-2/3 grid">
-            <a href="/#contact" className="block rd-3">
+          <ScrollRevealItem
+            className=" rd-3  sahdow-xl  bg-clip-padding xs:g-row-7/9 xs:g-col-2/3 grid"
+            delay={SECOND_COLUMN_DELAY}
+          >
+            <a href="#contact" className="block rd-3">
               <CardContainer
                 gradient={""}
                 borderGradeintFrom={"from-white/20 !via-slate3A  !to-white/20"}
@@ -83,10 +111,14 @@ export default function Works() {
                   className="block h-full  bg-gradient-to-b from-black/30 via-black/25 via-60% "
                   style={{ gridArea: "1/1/-1/-1" }}
                 >
-                  <div className="flex flex-col h-full">
-                    <div className="px-5 pt-5 xs:px-6  xs:pt-5 ">
-                      <p className="fs-xl c-base11">Let&apos;s make another successful story, together!</p>
-                    </div>
+                  <div className="relative flex flex-col h-full">
+                    {/* easter egg: the phrase as Claude Code's thinking line, cycling through its other thinking
+                        words, which run down the card behind the rest */}
+                    <ClaudeThinking
+                      phrase={t.cta}
+                      className="px-5 pt-5 xs:px-6  xs:pt-5 "
+                      listClassName="absolute left-5 xs:left-6 right-5 top-[3.9rem] bottom-0 text-sm"
+                    />
                     <div className="lt-xs:h-4"></div>
                     <div className="grid items-end pl-10  xs:pl-16 pt-3 ">
                       <div className=" relative isolate ">
@@ -105,7 +137,7 @@ export default function Works() {
                 </div>
               </CardContainer>
             </a>
-          </li>
+          </ScrollRevealItem>
         </ul>
       </div>
     </section>

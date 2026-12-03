@@ -1,19 +1,34 @@
 import Space from "../ui/Space";
 import BluredCircle from "./BluredCircle";
+import RoleWords from "./RoleWords";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { getDictionary, type Locale } from "@/i18n";
 
-export default function AboutMe() {
+export default function AboutMe({ locale }: { locale: Locale }) {
+  // the first paragraph is also the page's meta description (app/[locale]/layout.tsx)
+  const t = getDictionary(locale).about;
   return (
     <section className="relative">
       <BluredCircle radius={150} top="85%" left="60%" color="c-gold2A" blur="200px" />
       <div className="mx-auto max-w-page  ">
-        <h2 className="H1" id="about">
-          About Me
-        </h2>
+        <ScrollReveal as="h2" className="H1" id="about">
+          {t.heading}
+        </ScrollReveal>
         <Space size="h-4" />
         <div className="space-y-4 c-gray11">
-          <p>A 20-year-old, rapidly developing software engineer, focused on creating innovative solutions. My skills include a wide range of programming languages, experience developing client-server and web applications, and working effectively in a team.</p>
-          <p>I help businesses create user experiences that give them a competitive edge</p>
-          <p>and over the past few years, I&apos;ve worked with various teams as both a Developer and Designer.</p>
+          {t.paragraphs.map((paragraph, i) =>
+            // each paragraph fades in on scroll, a step after the one above; the one naming the roles
+            // animates them too (RoleWords)
+            paragraph.includes("{developer}") ? (
+              <ScrollReveal key={paragraph} delay={i * 0.1}>
+                <RoleWords text={paragraph} roles={t.roles} />
+              </ScrollReveal>
+            ) : (
+              <ScrollReveal as="p" key={paragraph} delay={i * 0.1}>
+                {paragraph}
+              </ScrollReveal>
+            )
+          )}
         </div>
       </div>
     </section>

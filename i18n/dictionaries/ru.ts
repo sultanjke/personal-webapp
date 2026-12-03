@@ -1,0 +1,97 @@
+import type { Dictionary } from "./en";
+
+const ru: Dictionary = {
+  name: "Султан Мечеев",
+  nav: {
+    works: "Проекты",
+    tools: "Инструменты",
+    contact: "Контакты",
+    contactMe: "Контакты",
+    openMenu: "Открыть меню",
+    closeMenu: "Закрыть меню",
+    language: "Язык",
+  },
+  hero: {
+    greeting: "Привет. Я Султан.",
+    i: "Я",
+    design: "проектирую",
+    and: "и",
+    develop: { stem: "разрабатыва", cursor: "ю", tail: "" },
+    webApps: "веб-приложения.",
+    webAppsShort: "веб-приложения.",
+    order: [["i", "design"], ["and"], ["develop"], ["webApps"]],
+  },
+  works: {
+    heading: "Проекты",
+    cta: "Seasoning...",
+    openDetails: "Открыть подробности проекта",
+    liveWebsite: "Открыть сайт",
+    source: "Исходный код",
+    technologiesUsed: "Технологии",
+    whatIDid: "Что я сделал",
+  },
+  experience: {
+    heading: "Опыт работы",
+    currentPosition: "Текущая работа",
+    revealDetails: "Подробнее",
+    hideDetails: "Скрыть",
+    roleAt: (title, company) => `${title}, ${company}`,
+    showDetailsLabel: "показать подробности",
+    hideDetailsLabel: "скрыть подробности",
+    skills: "Навыки",
+    formats: { "On-site": "В офисе", Hybrid: "Гибрид", Remote: "Удалённо" },
+  },
+  education: {
+    heading: "Образование",
+    visitWebsite: (university) => `Открыть сайт: ${university}`,
+  },
+  tools: {
+    heading: "Инструменты",
+    favorite: "Самые любимые",
+    favoriteLabel: "Показать любимые инструменты",
+    mostUsed: "Использую чаще всего",
+    mostUsedLabel: "Показать самые используемые инструменты",
+    painful: "Больно, но спасает жизнь!",
+    painfulLabel: "Показать инструменты «больно, но спасает жизнь»",
+  },
+  about: {
+    heading: "Обо мне",
+    paragraphs: [
+      "20-летний, быстро развивающийся инженер-программист, нацеленный на создание инновационных решений. Мои навыки включают широкий спектр языков программирования, опыт разработки клиент-серверных и веб-приложений, а также эффективную работу в команде.",
+      "Я помогаю компаниям создавать пользовательский опыт, который даёт им конкурентное преимущество,",
+      "а за последние несколько лет поработал с разными командами как {developer} и {designer}.",
+    ],
+    roles: { developer: "разработчик", designer: "дизайнер" },
+  },
+  contact: {
+    heading: "Контакты",
+    intro: "Давайте свяжемся.",
+    text: "Пишите в любое время — постараюсь ответить как можно скорее.",
+    scheduleCall: "Назначить звонок",
+    emailMe: "Написать на почту",
+  },
+  footer: {
+    openSourcePrefix: "Проект с ",
+    openSourceLink: "исходным кодом",
+  },
+  dates: {
+    present: "сейчас",
+    months: [
+      "Январь",
+      "Февраль",
+      "Март",
+      "Апрель",
+      "Май",
+      "Июнь",
+      "Июль",
+      "Август",
+      "Сентябрь",
+      "Октябрь",
+      "Ноябрь",
+      "Декабрь",
+    ],
+    monthsShort: ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"],
+  },
+};
+
+export default ru;

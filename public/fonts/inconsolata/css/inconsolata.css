@@ -1,0 +1,10 @@
+/* Inconsolata (https://github.com/googlefonts/Inconsolata, SIL Open Font License 1.1: ../OFL.txt), regular, Latin
+   only. An open stand-in for Consolas (Claude Code's look in a default VS Code terminal on Windows), used by the
+   Projects call-to-action easter egg where Consolas isn't installed. */
+@font-face {
+  font-display: swap;
+  font-family: Inconsolata;
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/woff2/Inconsolata-Regular-latin.woff2") format("woff2");
+}

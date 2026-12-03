@@ -5,43 +5,44 @@ import MobileOnly from "./ui/MobileOnly";
 import Button from "./ui/button";
 import Icon from "@/components/ui/Icon";
 import { useGlobalContex } from "./Provider";
+import { getDictionary, localeHome, type Locale } from "@/i18n";
 
 const NavContext = createContext<{ isCollapsed: boolean; setIsCollapsed: (v: boolean) => void }>({
   isCollapsed: false,
   setIsCollapsed: () => {},
 });
 
-export default function SideMenu() {
+export default function SideMenu({ locale }: { locale: Locale }) {
   const { isSideMenuOpen } = useGlobalContex();
   return (
     <>
-      <MobileSideMenuOverlay />
+      <MobileSideMenuOverlay label={getDictionary(locale).nav.closeMenu} />
       <MobileOnly>
         <div className={` aside w-sidebar bg-gray2 z-30 h-full  ${isSideMenuOpen && "drawer-open"}`}>
-          <SideNav className={`text-sm  shd-titned-3  h-full `} />
+          <SideNav locale={locale} className={`text-sm  shd-titned-3  h-full `} />
         </div>
       </MobileOnly>
     </>
   );
 }
 
-const MobileSideMenuOverlay = () => {
+const MobileSideMenuOverlay = ({ label }: { label: string }) => {
   const { isSideMenuOpen, setIsSideMenuOpen } = useGlobalContex();
   return (
     <div
       className={` drawer-overlay sm:hidden fixed z-20 inset-0 bg-black2A
              transition-opacity duration-600 ease-in-out
              ${isSideMenuOpen ? "opacity-100 select-none backdrop-blur-4" : "pointer-events-none opacity-0 "}`}
-      title="Close Menu"
-      aria-label="Close Menu"
+      title={label}
+      aria-label={label}
       onClick={() => setIsSideMenuOpen(false)}
     >
-      <span className="sr-only">Close Menu</span>
+      <span className="sr-only">{label}</span>
     </div>
   );
 };
 
-function SideNav({ className }) {
+function SideNav({ locale, className }: { locale: Locale; className: string }) {
   const { isSideMenuOpen, setIsSideMenuOpen } = useGlobalContex();
   const [isCollapsed, _setIsCollapsed] = useState(false);
 
@@ -59,6 +60,7 @@ function SideNav({ className }) {
               variation="text"
               className="!rd-full"
               iconButton
+              aria-label={getDictionary(locale).nav.closeMenu}
               onClick={() => {
                 setIsSideMenuOpen(false);
               }}
@@ -68,7 +70,7 @@ function SideNav({ className }) {
           </div>
         </MobileOnly>
         <div className="p-4 flex flex-col gap-6 sm:gap-3 text-lg  ">
-          <PublicWebsiteNav setIsSideMenuOpen={setIsSideMenuOpen} />
+          <PublicWebsiteNav locale={locale} setIsSideMenuOpen={setIsSideMenuOpen} />
         </div>
       </nav>
     </NavContext.Provider>
@@ -84,13 +86,14 @@ function NavLink({ href, className, children, onClick }) {
   );
 }
 
-function PublicWebsiteNav({ setIsSideMenuOpen }) {
+function PublicWebsiteNav({ locale, setIsSideMenuOpen }) {
+  const t = getDictionary(locale).nav;
   return (
     <>
       <div className="h-2"></div>
 
       <NavLink
-        href="/"
+        href={localeHome(locale)}
         className="hover:c-base11"
         onClick={() => {
           setIsSideMenuOpen(false);
@@ -105,7 +108,7 @@ function PublicWebsiteNav({ setIsSideMenuOpen }) {
           setIsSideMenuOpen(false);
         }}
       >
-        Works
+        {t.works}
       </NavLink>
       <NavLink
         href="#tools"
@@ -114,7 +117,7 @@ function PublicWebsiteNav({ setIsSideMenuOpen }) {
           setIsSideMenuOpen(false);
         }}
       >
-        Tools
+        {t.tools}
       </NavLink>
       <NavLink
         href="#contact"
@@ -123,7 +126,7 @@ function PublicWebsiteNav({ setIsSideMenuOpen }) {
           setIsSideMenuOpen(false);
         }}
       >
-        Contact Me
+        {t.contactMe}
       </NavLink>
     </>
   );

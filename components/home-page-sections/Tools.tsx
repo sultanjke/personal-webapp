@@ -6,9 +6,12 @@ import Space from "../ui/Space";
 import Button from "../ui/button";
 import ToolTip from "../ui/Tooltip";
 import { useState, useRef, useEffect } from "react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import { PostgreSQL } from "developer-icons";
+import { getDictionary, type Locale } from "@/i18n";
 
 function generateGlowGradient(color: string) {
   return `radial-gradient(circle, ${color} 10%, transparent 20%),
@@ -25,7 +28,8 @@ function generateGlowGradient(color: string) {
   )`;
 }
 
-export default function Tools() {
+export default function Tools({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).tools;
   const [glowingCategory, setGlowingCategory] = useState<"favorite" | "most-used" | "painful" | null>(null);
   const [isToolitip1Open, setIsTooltip1Open] = useState<boolean>(false);
   const [isToolitip2Open, setIsTooltip2Open] = useState<boolean>(false);
@@ -43,6 +47,8 @@ export default function Tools() {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
+  const reduceMotion = useReducedMotion();
+
   return (
     <section className="relative isolate">
       <BluredCircle radius={200} top="100%" left="60%" color="c-bronze2A" blur="200px" className="hidden md:block" />
@@ -56,20 +62,21 @@ export default function Tools() {
         className="hidden md:block"
       />
       <div className="mx-auto max-w-page  ">
-        <div className="flex justify-between gap-8">
+        {/* wraps when the heading is long (e.g. in Russian) instead of pushing the buttons off-screen */}
+        <ScrollReveal className="flex flex-wrap justify-between gap-x-8 gap-y-3">
           <h2 className="H1" id="tools">
-            Tools
+            {t.heading}
           </h2>
           <div className="flex items-center gap-3">
             <ButtonWithToolTip
               label={
                 <>
                   <Icon name="bf-i-ph-heart" />
-                  <span className="sr-only">Show Favorite Tools</span>
+                  <span className="sr-only">{t.favoriteLabel}</span>
                 </>
               }
               category="favorite"
-              tooltipContent={<p>Most loved</p>}
+              tooltipContent={<p>{t.favorite}</p>}
               glowingCategory={glowingCategory}
               isToolTipOpen={isToolitip1Open}
               setIsTooltipOpen={setIsTooltip1Open}
@@ -79,11 +86,11 @@ export default function Tools() {
               label={
                 <>
                   <Icon name="bf-i-ph-wrench" />
-                  <span className="sr-only">Show Most Used Tools</span>
+                  <span className="sr-only">{t.mostUsedLabel}</span>
                 </>
               }
               category="most-used"
-              tooltipContent={<p>Most Used</p>}
+              tooltipContent={<p>{t.mostUsed}</p>}
               glowingCategory={glowingCategory}
               isToolTipOpen={isToolitip2Open}
               setIsTooltipOpen={setIsTooltip2Open}
@@ -93,21 +100,28 @@ export default function Tools() {
               label={
                 <>
                   <Icon name="bf-i-ph-syringe" />
-                  <span className="sr-only">Show Painful-but-life-saving Tools</span>
+                  <span className="sr-only">{t.painfulLabel}</span>
                 </>
               }
               category="painful"
-              tooltipContent={<p>Painful, But Life Saving!</p>}
+              tooltipContent={<p>{t.painful}</p>}
               glowingCategory={glowingCategory}
               isToolTipOpen={isToolitip3Open}
               setIsTooltipOpen={setIsTooltip3Open}
               setGlowingCategory={setGlowingCategory}
             />
           </div>
-        </div>
+        </ScrollReveal>
         <Space size="h-4" />
 
-        <ul className="toolkit__grid">
+        {/* the tiles fade up one after another once the grid scrolls into view */}
+        <motion.ul
+          className="toolkit__grid"
+          initial={reduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={TILES_REVEAL}
+        >
           <Li
             className="c-white"
             bgGradient="!bg-gradient-to-br from-purple1A via-25%  to-purple1 via-transparent"
@@ -322,16 +336,39 @@ export default function Tools() {
           />
           {/* <Li className="  bg-amber4 dark"
           src="/tool-logos/javascript.svg" alt="JavaScript" size="w-9/10" /> */}
-        </ul>
+        </motion.ul>
       </div>
     </section>
   );
 }
 
+// the tools grid's reveal: the grid staggers its tiles; each fades up and settles from a touch smaller
+const TILES_REVEAL: Variants = { visible: { transition: { staggerChildren: 0.035 } } };
+const TILE_REVEAL: Variants = {
+  hidden: { opacity: 0, y: 16, scale: 0.96 },
+  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+};
+
+// logos drawn in white (or with white parts): in the light theme they're inverted, keeping their hues
+// (.tool-logo-mono in globals.css)
+const MONO_LOGOS = new Set([
+  "/tool-logos/nextjs.svg",
+  "/tool-logos/react.svg",
+  "/tool-logos/shadcnui.svg",
+  "/tool-logos/supabase.svg",
+  "/tool-logos/docker-logo-white.svg",
+  "tool-logos/aws.svg",
+  "/tool-logos/nodejs.svg",
+  "/tool-logos/prisma.svg",
+  "/tool-logos/tailwindcss.svg",
+  "/tool-logos/neon-2.svg",
+]);
+
 function Li(props) {
   const gradient = props.spotlightColor ? generateGlowGradient(props.spotlightColor) : undefined;
   return (
-    <li
+    <motion.li
+      variants={TILE_REVEAL}
       className={`toolkit__grid-item empty:b-transparent bg-origin-border relative isolate ${props.className} ${
         props.gridPosition
       }
@@ -376,9 +413,15 @@ function Li(props) {
       <div className="flex justify-center items-center p-4  xxs:!p-3 xs:p-4 sm:p-4 h-full relative z-10 rounded-[inherit]">
         {props.icon && <Icon name={props.icon} className={`${props.size}`} />}
         {props.IconComponent && <props.IconComponent className={`h-auto ${props?.size}`} aria-label={props.alt} />}
-        {props.src && <img src={props.src} alt={props.alt} className={`object-cover  ${props?.size}`} />}
+        {props.src && (
+          <img
+            src={props.src}
+            alt={props.alt}
+            className={`object-cover  ${props?.size} ${MONO_LOGOS.has(props.src) ? "tool-logo-mono" : ""}`}
+          />
+        )}
       </div>
-    </li>
+    </motion.li>
   );
 }
 

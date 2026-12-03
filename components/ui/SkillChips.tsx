@@ -7,15 +7,18 @@ const CHIP_STYLES = {
 export default function SkillChips({
   skills,
   variant = "dark",
+  label = "Skills",
   className = "",
 }: {
   skills?: string[];
   variant?: keyof typeof CHIP_STYLES;
+  /** the list's accessible name, in the page's language */
+  label?: string;
   className?: string;
 }) {
   if (!skills || skills.length === 0) return null;
   return (
-    <ul role="list" aria-label="Skills" className={`flex flex-wrap gap-1.5 ${className}`}>
+    <ul role="list" aria-label={label} className={`flex flex-wrap gap-1.5 ${className}`}>
       {skills.map((skill) => (
         <li key={skill} className={`py-1 px-3 text-xs b-1 rd-1 transition-colors duration-200 ${CHIP_STYLES[variant]}`}>
           {skill}

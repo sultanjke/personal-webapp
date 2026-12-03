@@ -1,6 +1,7 @@
 import { SocialIcons } from "./ui/social-icons";
 import { TextLoop } from "./ui/text-loop";
 import { LinkPreview } from "./ui/link-preview";
+import { getDictionary, type Locale } from "@/i18n";
 
 const footerSocials = [
   {
@@ -55,7 +56,8 @@ const footerSocials = [
   },
 ];
 
-const Footer = () => {
+const Footer = ({ locale }: { locale: Locale }) => {
+  const t = getDictionary(locale);
   return (
     <>
       <div className="h-20"></div>
@@ -68,15 +70,12 @@ const Footer = () => {
           <div className="b-t-1 b-base4 mt-4 pt-8 pb-8 text-sm">
             <div className="flex items-center justify-between gap-4 text-left">
               <TextLoop className="text-xs text-zinc-500">
-                <span>© 2026 Sultan Mecheyev</span>
+                <span>© 2026 {t.name}</span>
                 <ul>
-                  Project is{" "}
+                  {t.footer.openSourcePrefix}
                   <LinkPreview url={"https://github.com/sultanjke/personal-webapp"} className="linkClass">
-                    <span style={{ 
-                      color: "#FFFFFF",
-                      textDecorationLine: "underline",
-                      textDecorationStyle: "dashed",
-                     }}>open-sourced</span>
+                    {/* fine dashed underline: .dashed-underline in globals.css */}
+                    <span className="dashed-underline c-base12">{t.footer.openSourceLink}</span>
                   </LinkPreview>
                 </ul>
               </TextLoop>

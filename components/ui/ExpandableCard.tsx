@@ -45,6 +45,7 @@ export default function ExpandableCard({
   name,
   group,
   peek,
+  toggleLabels = { show: "show details", hide: "hide details" },
   className = "",
   children,
 }: {
@@ -56,6 +57,8 @@ export default function ExpandableCard({
   group?: string;
   /** height of the details left showing (faded out) while collapsed, e.g. "2rem"; none by default */
   peek?: string;
+  /** the toggle's accessible name follows "<name>: " with these, in the page's language */
+  toggleLabels?: { show: string; hide: string };
   className?: string;
   children: ReactNode;
 }) {
@@ -104,14 +107,14 @@ export default function ExpandableCard({
       data-expanded={open || closing ? "" : undefined}
       // `data-open` follows the state immediately (e.g. for .peek-push in globals.css)
       data-open={open ? "" : undefined}
-      className={`group relative isolate w-full flex flex-col text-left p-3 sm:p-4 bg-white rd-3 cursor-pointer ${className}`}
+      className={`group relative isolate w-full flex flex-col text-left p-3 sm:p-4 bg-white rd-3 light:shadow-[0_0_0_1px_#e0e1e6,0_1px_3px_rgb(0_0_0/0.05)] cursor-pointer ${className}`}
     >
       <button
         type="button"
         data-card-toggle
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={`${name}: ${open ? "hide" : "show"} details`}
+        aria-label={`${name}: ${open ? toggleLabels.hide : toggleLabels.show}`}
         className="flex flex-col w-full text-left bg-transparent b-0 p-0 rd-2 cursor-pointer"
       >
         {face}
