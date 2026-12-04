@@ -1,6 +1,6 @@
 # Personal Website on Next.js
 
-Personal portfolio website of Sultan Mecheyev, live at **https://www.mecheyev.xyz**, in English (`/`), Russian (`/ru`) and Kazakh (`/kk`).
+Personal portfolio website, live at **https://www.mecheyev.xyz**.
 
 Built for the Software Engineering course, Teacher-Supervised Independent Study #01 (TSIS 01): a multilingual personal website made with AI-assisted ("vibe") coding, then tested, reviewed and deployed.
 
