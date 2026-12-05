@@ -5,7 +5,6 @@ import { getWork } from "@/constants/WORKS_DATA";
 import { getDictionary, type Locale } from "@/i18n";
 import { CardContainer } from "./WorkItemCard";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
-import { ClaudeThinking } from "./ClaudeThinking";
 import { ScrollRevealItem } from "@/components/ui/scroll-reveal";
 
 // the right-hand column's cards fade in a step after the left-hand ones next to them
@@ -73,6 +72,9 @@ export default function Works({ locale }: { locale: Locale }) {
           <WorkItem
             {...getWork(locale, "kbc")}
             labels={labels}
+            // its screenshot is tall (2:3) and would stretch the card; capped so the card is exactly as tall as
+            // Shanyraq, the other three-row card (595px: about 95px of title and padding + 500px of screenshot)
+            imgMaxHeight="500px"
             gridRow="xs:g-row-6/9"
             gridColumn="xs:g-col-1/2"
             categories={["UI Design", "Front End"]}
@@ -111,14 +113,10 @@ export default function Works({ locale }: { locale: Locale }) {
                   className="block h-full  bg-gradient-to-b from-black/30 via-black/25 via-60% "
                   style={{ gridArea: "1/1/-1/-1" }}
                 >
-                  <div className="relative flex flex-col h-full">
-                    {/* easter egg: the phrase as Claude Code's thinking line, cycling through its other thinking
-                        words, which run down the card behind the rest */}
-                    <ClaudeThinking
-                      phrase={t.cta}
-                      className="px-5 pt-5 xs:px-6  xs:pt-5 "
-                      listClassName="absolute left-5 xs:left-6 right-5 top-[3.9rem] bottom-0 text-sm"
-                    />
+                  <div className="flex flex-col h-full">
+                    <div className="px-5 pt-5 xs:px-6  xs:pt-5 ">
+                      <p className="fs-xl c-base11">{t.cta}</p>
+                    </div>
                     <div className="lt-xs:h-4"></div>
                     <div className="grid items-end pl-10  xs:pl-16 pt-3 ">
                       <div className=" relative isolate ">

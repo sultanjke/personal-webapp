@@ -225,6 +225,8 @@ function DotGrid({ rows, cols }) {
       style={{
         backgroundImage: "radial-gradient(circle at 50% 2px, rgb(255 255 255 / 0.1) 1.5px, transparent 2px)",
         backgroundSize: `calc(100% / ${cols}) calc(100% / ${rows})`,
+        // sanitize.css sets no-repeat on every element, which would leave a single dot
+        backgroundRepeat: "repeat",
         maskImage: "linear-gradient(to bottom, transparent 0%, black 20%, black 40%, transparent 60%)",
         WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 20%, black 40%, transparent 60%)",
       }}

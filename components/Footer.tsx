@@ -1,6 +1,5 @@
 import { SocialIcons } from "./ui/social-icons";
-import { TextLoop } from "./ui/text-loop";
-import { LinkPreview } from "./ui/link-preview";
+import { ClaudeThinking } from "./home-page-sections/ClaudeThinking";
 import { getDictionary, type Locale } from "@/i18n";
 
 const footerSocials = [
@@ -69,16 +68,13 @@ const Footer = ({ locale }: { locale: Locale }) => {
         <div className="max-w-page mx-auto">
           <div className="b-t-1 b-base4 mt-4 pt-8 pb-8 text-sm">
             <div className="flex items-center justify-between gap-4 text-left">
-              <TextLoop className="text-xs text-zinc-500">
-                <span>© 2026 {t.name}</span>
-                <ul>
-                  {t.footer.openSourcePrefix}
-                  <LinkPreview url={"https://github.com/sultanjke/personal-webapp"} className="linkClass">
-                    {/* fine dashed underline: .dashed-underline in globals.css */}
-                    <span className="dashed-underline c-base12">{t.footer.openSourceLink}</span>
-                  </LinkPreview>
-                </ul>
-              </TextLoop>
+              {/* English: an easter egg, Claude Code's thinking line cycling through its thinking words; the other
+                  languages show the copyright instead */}
+              {t.footer.thinking ? (
+                <ClaudeThinking phrase={t.footer.thinking} className="grow min-w-0 text-sm" />
+              ) : (
+                <span className="text-xs text-zinc-500">{t.footer.copyright}</span>
+              )}
               <div className="flex justify-end">
                 <SocialIcons socials={footerSocials} size="sm" />
               </div>
@@ -104,6 +100,8 @@ function DotGrid({ rows, cols }) {
       style={{
         backgroundImage: PLUS_PATTERN,
         backgroundSize: `calc(100% / ${cols}) calc(100% / ${rows})`,
+        // sanitize.css sets no-repeat on every element, which would leave a single plus
+        backgroundRepeat: "repeat",
         maskImage: "linear-gradient(to top, black 0%, black 20%,  transparent 60%)",
         WebkitMaskImage: "linear-gradient(to top, black  0%, black 20%, transparent 60%)",
       }}

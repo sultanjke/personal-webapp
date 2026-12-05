@@ -3,7 +3,8 @@ import { formatMonth, type Locale, type Localized } from "@/i18n";
 type EducationDataItem = {
   university: Localized;
   logo?: string;
-  website?: string;
+  // the school's site in the page's language (both use /kz, not /kk, for Kazakh)
+  website?: Localized;
   degree: Localized;
   // "YYYY-MM"
   start: string;
@@ -18,7 +19,7 @@ const EDUCATION_DATA: Record<string, EducationDataItem> = {
       ru: "Казахстанско-Британский технический университет",
       kk: "Қазақстан-Британ техникалық университеті",
     },
-    website: "https://kbtu.edu.kz",
+    website: { en: "https://kbtu.edu.kz/en", ru: "https://kbtu.edu.kz/ru", kk: "https://kbtu.edu.kz/kz" },
     degree: {
       en: "Bachelor's Degree in Information Systems",
       ru: "Бакалавриат, информационные системы",
@@ -40,7 +41,11 @@ const EDUCATION_DATA: Record<string, EducationDataItem> = {
       ru: "Высший колледж APEC PetroTechnic",
       kk: "APEC PetroTechnic жоғары колледжі",
     },
-    website: "https://apec.edu.kz",
+    website: {
+      en: "https://www.apec.edu.kz/en",
+      ru: "https://www.apec.edu.kz/ru",
+      kk: "https://www.apec.edu.kz/kz",
+    },
     degree: {
       en: "Associate's Degree in Computer Systems and Software Engineering",
       ru: "Диплом колледжа: вычислительная техника и программное обеспечение",
@@ -62,7 +67,7 @@ export function getEducation(locale: Locale, key: keyof typeof EDUCATION_DATA) {
   return {
     university: item.university[locale],
     logo: item.logo,
-    website: item.website,
+    website: item.website?.[locale],
     degree: item.degree[locale],
     start: formatMonth(locale, item.start),
     end: formatMonth(locale, item.end),

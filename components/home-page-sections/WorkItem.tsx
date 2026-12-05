@@ -28,6 +28,8 @@ type Props = {
   labels: WorkLabels;
   /** seconds the card waits before fading in, once scrolled into view */
   revealDelay?: number;
+  /** caps the card's screenshot (a CSS length), for tall screenshots that would stretch the card */
+  imgMaxHeight?: string;
 };
 
 export default function WorkItem({
@@ -51,6 +53,7 @@ export default function WorkItem({
   githubLink,
   labels,
   revealDelay = 0,
+  imgMaxHeight,
 }: Props) {
   return (
     <ScrollRevealItem className={`${gridRow} ${gridColumn} `} delay={revealDelay}>
@@ -69,6 +72,7 @@ export default function WorkItem({
                 cardImgs,
                 borderGradeintFrom,
                 borderGradeintTo,
+                imgMaxHeight,
               }}
             />
           </button>

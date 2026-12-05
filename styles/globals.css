@@ -659,7 +659,7 @@ html[data-lang-leaving] body {
   }
 }
 
-/* Projects call-to-action easter egg (ClaudeThinking.tsx): Claude Code's thinking line and its words */
+/* Projects call-to-action easter egg (ClaudeThinking.tsx): Claude Code's thinking line */
 /* Claude Code shows in the terminal's font: Consolas in a default VS Code terminal on Windows. Consolas can't be
    hosted, so it's used where installed (Windows), else Inconsolata (an open look-alike, Latin only), else
    JetBrains Mono (for Cyrillic). */
@@ -675,14 +675,4 @@ html[data-lang-leaving] body {
 .text-shimmer.claude-thinking-shimmer {
   --base-color: oklch(0.72 0.13 255);
   --base-gradient-color: oklch(0.9 0.06 255);
-}
-.claude-thinking-words {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  color: rgb(255 255 255 / 0.5);
-  line-height: 1.7;
-  /* fades away down the card, together with each line's growing blur */
-  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.55) 35%, transparent 85%);
 }

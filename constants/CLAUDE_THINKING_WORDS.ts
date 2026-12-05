@@ -1,5 +1,5 @@
 // The words Claude Code shows while it's thinking ("Seasoning…", "Meandering…"), as listed in Claude Code 2.1.335,
-// in its order (alphabetical). Used for the easter egg on the Projects call-to-action card (ClaudeThinking.tsx).
+// in its order (alphabetical). Used for the easter egg in the footer (ClaudeThinking.tsx).
 export const CLAUDE_THINKING_WORDS = [
   "Accomplishing",
   "Actioning",

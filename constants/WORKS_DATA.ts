@@ -148,13 +148,14 @@ const WORKS_DATA = defineWorks({
       ru: "Сайт-портфолио с моими работами",
       kk: "Жұмыстарымды көрсететін портфолио сайты",
     },
-    tools: ["NextJS", "TypeScript", "React", "Tailwind CSS", "Framer Motion", "Radix UI"],
+    tools: ["NextJS", "TypeScript", "React", "UnoCSS", "Motion", "Radix UI"],
     description: {
-      en: "A portfolio website to showcase my works, built with Next.js, React, and integrated with MetaMask for web3 functionalities.",
-      ru: "Сайт-портфолио с моими работами на Next.js и React, с интеграцией MetaMask для web3-функций.",
-      kk: "Next.js және React негізінде жасалған, web3 мүмкіндіктері үшін MetaMask-пен біріктірілген, жұмыстарымды көрсететін портфолио сайты.",
+      en: "A portfolio website to showcase my works, built with Next.js, React and TypeScript, styled with UnoCSS and animated with Motion.",
+      ru: "Сайт-портфолио с моими работами, созданный на Next.js, React и TypeScript, со стилями на UnoCSS и анимациями на Motion.",
+      kk: "Next.js, React және TypeScript негізінде жасалған, UnoCSS арқылы безендірілген және Motion арқылы анимацияланған, жұмыстарымды көрсететін портфолио сайты.",
     },
     imgs: [Portfolio],
+    githubLink: "https://github.com/sultanjke/personal-webapp",
     whatIDid: {
       en: [
         "Designed and developed the entire portfolio website from scratch, focusing on responsive design and user experience.",

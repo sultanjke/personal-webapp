@@ -24,7 +24,7 @@ const kk: Dictionary = {
   },
   works: {
     heading: "Жобалар",
-    cta: "Seasoning...",
+    cta: "Бірге жұмыс істеп көрейік!",
     openDetails: "Жоба туралы толығырақ",
     liveWebsite: "Сайтты ашу",
     source: "Бастапқы код",
@@ -71,8 +71,8 @@ const kk: Dictionary = {
     emailMe: "Хат жазу",
   },
   footer: {
-    openSourcePrefix: "Жобаның коды ",
-    openSourceLink: "ашық",
+    thinking: "",
+    copyright: "© 2026 Sultan Mecheyev",
   },
   dates: {
     present: "қазір",

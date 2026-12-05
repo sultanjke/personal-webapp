@@ -23,7 +23,7 @@ const ru: Dictionary = {
   },
   works: {
     heading: "Проекты",
-    cta: "Seasoning...",
+    cta: "Давайте попробуем вместе поработать!",
     openDetails: "Открыть подробности проекта",
     liveWebsite: "Открыть сайт",
     source: "Исходный код",
@@ -71,8 +71,8 @@ const ru: Dictionary = {
     emailMe: "Написать на почту",
   },
   footer: {
-    openSourcePrefix: "Проект с ",
-    openSourceLink: "исходным кодом",
+    thinking: "",
+    copyright: "© 2026 Sultan Mecheyev",
   },
   dates: {
     present: "сейчас",

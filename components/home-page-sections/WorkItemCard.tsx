@@ -50,6 +50,7 @@ type Props = {
   borderColor?: string;
   borderGradeintFrom: string;
   borderGradeintTo?: string;
+  imgMaxHeight?: string;
 };
 
 export default function WorkItemCard({
@@ -61,10 +62,18 @@ export default function WorkItemCard({
   gradient,
   borderGradeintFrom,
   borderGradeintTo,
+  imgMaxHeight,
 }: Props) {
   return (
     <CardContainer {...{ title, gradient, borderGradeintFrom, borderGradeintTo }}>
-      <CardContent title={title} subtitle={subtitle} imgs={imgs} cardImg={cardImg} cardImgs={cardImgs} />
+      <CardContent
+        title={title}
+        subtitle={subtitle}
+        imgs={imgs}
+        cardImg={cardImg}
+        cardImgs={cardImgs}
+        imgMaxHeight={imgMaxHeight}
+      />
     </CardContainer>
   );
 }
@@ -178,12 +187,14 @@ function CardContent({
   imgs,
   cardImg,
   cardImgs,
+  imgMaxHeight,
 }: {
   title: string;
   subtitle: string;
   imgs: StaticImageData[];
   cardImg?: StaticImageData;
   cardImgs?: StaticImageData[];
+  imgMaxHeight?: string;
 }) {
   const previewImg = cardImg ?? imgs[0];
   const stackImgs = cardImgs && cardImgs.length > 0 ? cardImgs.slice(0, 3) : previewImg ? [previewImg] : [];
@@ -208,7 +219,8 @@ function CardContent({
                 quality={50}
                 className="block w-full min-w-0 rd-lt-3 shadow-xl object-cover object-top absolute top-0 left-0 right-0 bottom-0 sm:blur-15 opacity-15 -z-10"
               />
-              <div style={STACK_MASK}>
+              {/* with imgMaxHeight the screenshot is cut there; the mask fades the cut box, so it still fades out */}
+              <div style={imgMaxHeight ? { ...STACK_MASK, maxHeight: imgMaxHeight, overflow: "hidden" } : STACK_MASK}>
                 <div className="relative">
                   {stackImgs.map((img, index) => (
                     <div

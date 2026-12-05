@@ -31,7 +31,8 @@ const en = {
   },
   works: {
     heading: "Works",
-    cta: "Seasoning...",
+    /** the call-to-action card at the end of the Works grid (links to Contact) */
+    cta: "Let's try to collaborate together!",
     openDetails: "Open Work Details",
     liveWebsite: "Live Website",
     source: "Source",
@@ -82,9 +83,11 @@ const en = {
     emailMe: "Email Me",
   },
   footer: {
-    // "Project is open-sourced", with the last part linking to the repository
-    openSourcePrefix: "Project is ",
-    openSourceLink: "open-sourced",
+    /** shown as Claude Code's thinking line (ClaudeThinking.tsx), cycling through its words; English only: the
+     *  other languages leave it empty, and their footer shows `copyright` instead */
+    thinking: "Seasoning...",
+    /** shown when there's no thinking line; empty in English, which has the thinking line */
+    copyright: "",
   },
   dates: {
     present: "Present",
