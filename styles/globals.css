@@ -473,6 +473,89 @@ p a,
   transition: --fade-to-opacity 1s ease;
 }
 
+/* Reveal on scroll ========== (components/ui/scroll-reveal.tsx, started by components/ui/reveal-script.ts)
+   ScrollReveal: hidden 24px low until it scrolls into view, then it fades up, --reveal-delay late. RevealGroup: its
+   .reveal-tile items rise from 96% of their size one after another (--reveal-i × --reveal-stagger), like the Tools
+   tiles. The reveal script sets data-revealed: "" to animate, "instant" when the page is already past the element.
+   CSS transitions, which the browser runs on its own (and which pausing off-screen animations, below, never holds);
+   once they end the elements keep no transform, filter or GPU layer. The blur is only for screens with a mouse: on
+   phones a blurred card is a large offscreen surface, and a fast swipe reveals several at once. With reduced motion
+   everything is simply shown. */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  [data-reveal-group]:not([data-revealed]) > .reveal-tile {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .scroll-reveal[data-reveal-blur]:not([data-revealed]) {
+    filter: blur(8px);
+  }
+}
+.scroll-reveal {
+  transition-property: opacity, transform, filter;
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.scroll-reveal[data-revealed="instant"] {
+  transition: none;
+}
+/* a tile's whole transition: the reveal, then the tiles' own (RevealGroup's itemTransition) */
+[data-reveal-group] > .reveal-tile {
+  --reveal-tile-delay: calc(var(--reveal-i, 0) * var(--reveal-stagger, 0s));
+  transition:
+    opacity var(--reveal-duration, 0.5s) var(--reveal-ease, ease) var(--reveal-tile-delay),
+    transform var(--reveal-duration, 0.5s) var(--reveal-ease, ease) var(--reveal-tile-delay),
+    var(--reveal-item-transition, filter 0s);
+}
+[data-reveal-group][data-revealed="instant"] > .reveal-tile {
+  --reveal-duration: 0s;
+  --reveal-stagger: 0s;
+}
+
+/* The hero sentence's entrance (BlurRevealWords / BlurRevealWord, components/ui/blur-reveal-words.tsx): the sentence
+   fades in while its words blur up into place one after another, --blur-reveal-delay + --blur-reveal-i ×
+   --blur-reveal-stagger late, each over --blur-reveal-duration (the timing of the motion version it replaces). It
+   starts once the fonts are in (html.reveal-ready, from the reveal script, 1.5 s at most), without waiting for
+   React, and leaves no filter or transform on the words. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reveal-ready) .blur-reveal-words {
+    opacity: 0;
+  }
+  html:not(.reveal-ready) .blur-reveal-word {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(10px);
+  }
+}
+.blur-reveal-words {
+  transition: opacity 0.3s cubic-bezier(0.25, 0.1, 0.35, 1);
+}
+.blur-reveal-word {
+  transition-property: opacity, filter, transform;
+  transition-duration: var(--blur-reveal-duration, 0.6s);
+  transition-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  transition-delay: calc(var(--blur-reveal-delay, 0s) + var(--blur-reveal-i, 0) * var(--blur-reveal-stagger, 0s));
+}
+
+/* Endless decorative animations (the hero's cursor, dashes and sparkles, the Experience beams, the About gradient
+   and caret, the footer shimmer) pause while their section is more than 200px off screen: data-offscreen, set by
+   the reveal script on each <section> and the <footer>. Otherwise they'd keep the main thread busy every frame
+   wherever you are on the page. It holds every CSS animation in there, so one that must finish (an entrance) has
+   to be a transition, like the reveals above. */
+[data-offscreen],
+[data-offscreen]::before,
+[data-offscreen]::after,
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
 
 /* Dropdown menu (components/ui/dropdown-menu.tsx) ========== */
 /* shadcn's open/close animation (fade + zoom from the trigger), which it gets from tw-animate-css.
@@ -607,6 +690,16 @@ html[data-lang-leaving] body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* the sweep, --shimmer-duration long (TextShimmer); as CSS it pauses off screen with the other endless animations */
+  animation: text-shimmer var(--shimmer-duration, 2s) linear infinite;
+}
+@keyframes text-shimmer {
+  from {
+    background-position: 100% center;
+  }
+  to {
+    background-position: 0% center;
+  }
 }
 @media (forced-colors: active) {
   .text-shimmer {

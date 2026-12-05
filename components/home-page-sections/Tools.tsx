@@ -6,8 +6,7 @@ import Space from "../ui/Space";
 import Button from "../ui/button";
 import ToolTip from "../ui/Tooltip";
 import { useState, useRef, useEffect } from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
-import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { RevealGroup, ScrollReveal } from "@/components/ui/scroll-reveal";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import { PostgreSQL } from "developer-icons";
@@ -47,10 +46,8 @@ export default function Tools({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  const reduceMotion = useReducedMotion();
-
   return (
-    <section className="relative isolate">
+    <section className="relative isolate" suppressHydrationWarning>
       <BluredCircle radius={200} top="100%" left="60%" color="c-bronze2A" blur="200px" className="hidden md:block" />
       <BluredCircle radius={200} top="50%" left="70%" color="c-sage2A " blur="200px" className="hidden md:block" />
       <BluredCircle
@@ -114,13 +111,15 @@ export default function Tools({ locale }: { locale: Locale }) {
         </ScrollReveal>
         <Space size="h-4" />
 
-        {/* the tiles fade up one after another once the grid scrolls into view */}
-        <motion.ul
+        {/* the tiles fade up one after another once the grid scrolls into view, and fade to grey and back over 1s
+            when a category is picked (their own transition, which the reveal's CSS sets for them) */}
+        <RevealGroup
           className="toolkit__grid"
-          initial={reduceMotion ? false : "hidden"}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={TILES_REVEAL}
+          amount={0.15}
+          stagger={0.035}
+          duration={0.55}
+          ease="cubic-bezier(0.22, 1, 0.36, 1)"
+          itemTransition="filter 1s cubic-bezier(0.4, 0, 0.2, 1)"
         >
           <Li
             className="c-white"
@@ -336,18 +335,11 @@ export default function Tools({ locale }: { locale: Locale }) {
           />
           {/* <Li className="  bg-amber4 dark"
           src="/tool-logos/javascript.svg" alt="JavaScript" size="w-9/10" /> */}
-        </motion.ul>
+        </RevealGroup>
       </div>
     </section>
   );
 }
-
-// the tools grid's reveal: the grid staggers its tiles; each fades up and settles from a touch smaller
-const TILES_REVEAL: Variants = { visible: { transition: { staggerChildren: 0.035 } } };
-const TILE_REVEAL: Variants = {
-  hidden: { opacity: 0, y: 16, scale: 0.96 },
-  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
-};
 
 // logos drawn in white (or with white parts): in the light theme they're inverted, keeping their hues
 // (.tool-logo-mono in globals.css)
@@ -366,15 +358,16 @@ const MONO_LOGOS = new Set([
 
 function Li(props) {
   const gradient = props.spotlightColor ? generateGlowGradient(props.spotlightColor) : undefined;
+  // greyed out while another category is picked; otherwise no filter at all, since even grayscale(0) makes the
+  // browser render the tile through a filter. A reveal-tile of the grid's RevealGroup, which sets its transition.
   return (
-    <motion.li
-      variants={TILE_REVEAL}
-      className={`toolkit__grid-item empty:b-transparent bg-origin-border relative isolate ${props.className} ${
-        props.gridPosition
-      }
-      ${props.glowingCategory && !props.isGlowing ? "grayscale-95" : "grayscale-0"}
-      transition-filter duration-1s ease
+    <li
+      className={`reveal-tile toolkit__grid-item empty:b-transparent bg-origin-border relative isolate ${
+        props.className
+      } ${props.gridPosition}
+      ${props.glowingCategory && !props.isGlowing ? "grayscale-95" : ""}
       `}
+      suppressHydrationWarning
     >
       {!props.isMobile && (
         <GlowingEffect
@@ -417,11 +410,12 @@ function Li(props) {
           <img
             src={props.src}
             alt={props.alt}
+            fetchPriority="low"
             className={`object-cover  ${props?.size} ${MONO_LOGOS.has(props.src) ? "tool-logo-mono" : ""}`}
           />
         )}
       </div>
-    </motion.li>
+    </li>
   );
 }
 

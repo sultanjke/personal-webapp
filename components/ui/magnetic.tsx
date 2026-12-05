@@ -66,12 +66,37 @@ const Magnetic = React.forwardRef<HTMLDivElement, MagneticProps>(
       [active, onlyOnHover, range, strength, rawX, rawY]
     );
 
+    // follows the mouse only while it can be in range: while the element is within `range` of the screen
     React.useEffect(() => {
       if (disableOnTouch && isTouchDevice) return;
       const handle = (e: MouseEvent) => compute(e);
-      window.addEventListener("mousemove", handle);
-      return () => window.removeEventListener("mousemove", handle);
-    }, [compute, disableOnTouch, isTouchDevice]);
+      const element = localRef.current;
+      if (!element || typeof IntersectionObserver === "undefined") {
+        window.addEventListener("mousemove", handle);
+        return () => window.removeEventListener("mousemove", handle);
+      }
+      let listening = false;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const near = entries[entries.length - 1].isIntersecting;
+          if (near === listening) return;
+          listening = near;
+          if (near) {
+            window.addEventListener("mousemove", handle);
+          } else {
+            window.removeEventListener("mousemove", handle);
+            rawX.set(0);
+            rawY.set(0);
+          }
+        },
+        { rootMargin: `${range}px` }
+      );
+      observer.observe(element);
+      return () => {
+        observer.disconnect();
+        window.removeEventListener("mousemove", handle);
+      };
+    }, [compute, disableOnTouch, isTouchDevice, range, rawX, rawY]);
 
     return (
       <motion.div

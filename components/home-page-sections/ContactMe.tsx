@@ -8,20 +8,47 @@ import Space from "../ui/Space";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
 import { Magnetic } from "@/components/ui/magnetic";
 import { getCalApi } from "@calcom/embed-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { getDictionary, type Locale } from "@/i18n";
+
+// "Schedule a call" opens Cal.com's booking modal. Its script (app.cal.com/embed/embed.js) loads only once it may
+// be needed, not with the page: when Contact comes within 1000px of the screen, or the button is pointed at,
+// focused or clicked. A click before it's in opens the modal as soon as it arrives (the Cal API queues calls).
+let calApi: ReturnType<typeof getCalApi> | undefined;
+function loadCal() {
+  calApi ??= getCalApi({ namespace: "30min" }).then((cal) => {
+    cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
+    return cal;
+  });
+  return calApi;
+}
+function openCal() {
+  loadCal().then((cal) => cal("modal", { calLink: "mecheyev/30min", config: { layout: "month_view" } }));
+}
 
 export default function ContactMe({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).contact;
+  const ref = useRef<HTMLElement>(null);
   useEffect(() => {
-    (async function () {
-      const cal = await getCalApi({ namespace: "30min" });
-      cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
-    })();
+    const section = ref.current;
+    if (!section || typeof IntersectionObserver === "undefined") {
+      loadCal();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        loadCal();
+      },
+      { rootMargin: "1000px 0px" }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <section className="relative isolate">
+    <section ref={ref} className="relative isolate" suppressHydrationWarning>
       <div className="mx-auto max-w-page  ">
         <div className="max-w-page mx-auto b-base5">
           <ScrollReveal as="h2" className="H1" id="contact">
@@ -38,12 +65,7 @@ export default function ContactMe({ locale }: { locale: Locale }) {
           <ScrollReveal as="ul" className="grid xs:flex  gap-4 " delay={0.24}>
             <li>
               <Magnetic>
-                <GlassButton
-                  white
-                  data-cal-namespace="30min"
-                  data-cal-link="mecheyev/30min"
-                  data-cal-config='{"layout":"month_view"}'
-                >
+                <GlassButton white onClick={openCal} onPointerEnter={loadCal} onFocus={loadCal}>
                   <Icon name="bf-i-ph-phone" className="-mb-0.2em" />
                   {t.scheduleCall}
                 </GlassButton>

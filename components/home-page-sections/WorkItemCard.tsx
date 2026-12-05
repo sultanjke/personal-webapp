@@ -166,14 +166,16 @@ function CardGlow({ gradient }) {
 //   );
 // }
 
+// The card's grain: noise.svg's feTurbulence pre-rendered to a 100px tile at 2x (public/static/noise.webp), the same
+// grain. As an SVG filter the noise is computed while the page paints, which is slow in Safari, mostly on iPhones.
 function GlassFrostEffectLayer() {
   return (
     <div
       className="-z-10"
       style={{
         gridArea: "1/1/-1/-1",
-        backgroundImage: "url('/static/noise.svg')",
-        backgroundSize: "auto",
+        backgroundImage: "url('/static/noise.webp')",
+        backgroundSize: "100px 100px",
         backgroundRepeat: "repeat",
         // backdropFilter: "blur(10px)",
       }}

@@ -21,16 +21,25 @@ const FRAME_MS = 120;
 const SWITCH_MS = 2400;
 const MOVE = { duration: 0.6, ease: [0.22, 1, 0.36, 1] } as const;
 
-/** the spinner glyph, cycling; in a fixed-width box so the text after it doesn't shift between glyphs */
+/**
+ * the spinner glyph, cycling while any of it is on screen (elsewhere it would re-render the footer 8 times a second
+ * for nobody); in a fixed-width box so the text after it doesn't shift between glyphs
+ */
 function SpinnerGlyph() {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const onScreen = useInView(ref);
   const [frame, setFrame] = useState(1);
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || !onScreen) return;
     const timer = window.setInterval(() => setFrame((f) => (f + 1) % FRAMES.length), FRAME_MS);
     return () => window.clearInterval(timer);
-  }, [reduce]);
-  return <span className="claude-thinking-glyph">{FRAMES[reduce ? 1 : frame]}</span>;
+  }, [reduce, onScreen]);
+  return (
+    <span ref={ref} className="claude-thinking-glyph">
+      {FRAMES[reduce ? 1 : frame]}
+    </span>
+  );
 }
 
 /**

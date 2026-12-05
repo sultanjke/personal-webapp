@@ -7,7 +7,7 @@ import BluredCircle from "./BluredCircle";
 
 export default function Certifications() {
   return (
-    <section className="relative">
+    <section className="relative" suppressHydrationWarning>
       <BluredCircle radius={200} top="20%" left="5%" color="c-purple2" blur="200px" />
       <BluredCircle radius={250} top="10rem" left="80%" color="c-pink1 opacity-50" blur="200px" />
 

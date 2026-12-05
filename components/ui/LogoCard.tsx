@@ -46,12 +46,13 @@ export const LOGOS: Record<string, LogoConfig> = {
   "/icons/ncoc.svg": { height: 28, aspect: 429.988 / 392.94 },
 };
 
-// Grayscale grain, desaturated inside the SVG (feColorMatrix) rather than with a CSS `filter`,
-// which would give each card its own offscreen surface on iOS.
-const noise = (opacity: number) =>
-  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='${opacity}'/%3E%3C/svg%3E")`;
-const CARD_NOISE = noise(0.09);
-const MARK_NOISE = noise(0.6);
+// Grayscale grain, pre-rendered to 100px tiles at 2x: an SVG with feTurbulence (baseFrequency 0.9, 3 octaves) and
+// feColorMatrix desaturating it, at opacity 0.09 for the card and 0.6 for the watermark. As an SVG filter the noise is
+// computed while the page paints, which is slow in Safari, mostly on iPhones. Set backgroundSize to NOISE_TILE and
+// backgroundRepeat to repeat (sanitize.css sets no-repeat on everything).
+const CARD_NOISE = "url('/static/noise-card.webp')";
+const MARK_NOISE = "url('/static/noise-mark.webp')";
+const NOISE_TILE = "100px 100px";
 
 // Soften the watermark toward the card's right and bottom edges.
 const rightFade = gradientMask({
@@ -112,6 +113,7 @@ function LogoWatermark({ logo }: { logo: string }) {
         alt=""
         aria-hidden="true"
         draggable={false}
+        fetchPriority="low"
         className="logo-watermark hidden sm:block absolute pointer-events-none blur-14 opacity-12"
         style={box}
       />
@@ -122,6 +124,8 @@ function LogoWatermark({ logo }: { logo: string }) {
           ...box,
           backgroundColor: "rgb(28 32 36 / 0.1)",
           backgroundImage: MARK_NOISE,
+          backgroundSize: NOISE_TILE,
+          backgroundRepeat: "repeat",
           ...watermarkMask(url),
         }}
       />
@@ -199,7 +203,12 @@ export default function LogoCard({
     <>
       <span
         className="absolute inset-0 -z-10 pointer-events-none"
-        style={{ backgroundImage: CARD_NOISE, backgroundRepeat: "repeat", borderRadius: "inherit" }}
+        style={{
+          backgroundImage: CARD_NOISE,
+          backgroundSize: NOISE_TILE,
+          backgroundRepeat: "repeat",
+          borderRadius: "inherit",
+        }}
       />
       {watermark && logo && <LogoWatermark logo={logo} />}
       <span className="h-7 flex items-center justify-between gap-2">
@@ -210,6 +219,7 @@ export default function LogoCard({
           <img
             src={logo}
             alt=""
+            fetchPriority="low"
             className="w-auto grayscale opacity-50 transition duration-200 group-hover:grayscale-0 group-hover:opacity-100"
             style={{ height: LOGOS[logo]?.height ?? 24 }}
             draggable={false}

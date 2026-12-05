@@ -4,7 +4,7 @@ import Space from "../ui/Space";
 import { gradientMask } from "../ui/GradientMask";
 import MouseCursor from "./MouseCursor";
 import { getDictionary, type HeroWord, type Locale } from "@/i18n";
-import { BlurRevealWord, BlurRevealWords } from "@/components/ui/blur-reveal";
+import { BlurRevealWord, BlurRevealWords } from "@/components/ui/blur-reveal-words";
 
 type HeroText = ReturnType<typeof getDictionary>["hero"];
 
@@ -19,7 +19,7 @@ export default function Hero({ locale }: { locale: Locale }) {
 function DesktopHero({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).hero;
   return (
-    <section className="relative ">
+    <section className="relative " suppressHydrationWarning>
       <div className="absolute top-2 left-50% -translate-x-50% w-full overflow-clip select-none pointer-events-none">
         <DotGrid rows={24} cols={24} />
       </div>
@@ -51,9 +51,10 @@ function Greeting({ text }: { text: string }) {
 
 // The sentence is a set of individually styled words, laid out in the language's word order
 // (`order` in the dictionaries). Each group of words stays on one line. On load the words blur up into place one
-// after another (BlurReveal's effect, a word at a time so each keeps its styling).
+// after another, in that order (BlurReveal's effect, a word at a time so each keeps its styling).
 function HeroSentence({ t, locale }: { t: HeroText; locale: Locale }) {
   const lastWord = t.order[t.order.length - 1].at(-1);
+  const turn = Object.fromEntries(t.order.flat().map((word, i) => [word, i])) as Record<HeroWord, number>;
   const words: Record<HeroWord, JSX.Element> = {
     i: <IWord text={t.i} />,
     design: <DesignWord text={t.design} />,
@@ -86,13 +87,13 @@ function HeroSentence({ t, locale }: { t: HeroText; locale: Locale }) {
           <Fragment key={group.join("-")}>
             {index > 0 && ` `}
             {group.length === 1 ? (
-              <BlurRevealWord>{words[group[0]]}</BlurRevealWord>
+              <BlurRevealWord index={turn[group[0]]}>{words[group[0]]}</BlurRevealWord>
             ) : (
               <span className="whitespace-nowrap">
                 {group.map((word, i) => (
                   <Fragment key={word}>
                     {i > 0 && ` `}
-                    <BlurRevealWord>{words[word]}</BlurRevealWord>
+                    <BlurRevealWord index={turn[word]}>{words[word]}</BlurRevealWord>
                   </Fragment>
                 ))}
               </span>

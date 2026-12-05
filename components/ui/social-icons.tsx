@@ -109,6 +109,7 @@ export function SocialIcons({
                   alt=""
                   aria-hidden="true"
                   draggable={false}
+                  fetchPriority="low"
                   className={`absolute inset-0 size-full transition-opacity duration-300 ease-out ${
                     isHovered ? "opacity-100" : "opacity-0"
                   }`}

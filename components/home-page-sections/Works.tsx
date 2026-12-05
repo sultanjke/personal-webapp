@@ -6,9 +6,23 @@ import { getDictionary, type Locale } from "@/i18n";
 import { CardContainer } from "./WorkItemCard";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
 import { ScrollRevealItem } from "@/components/ui/scroll-reveal";
+import type { CSSProperties } from "react";
 
 // the right-hand column's cards fade in a step after the left-hand ones next to them
 const SECOND_COLUMN_DELAY = 0.15;
+
+// The call-to-action card's glow, drawn without a blur filter (whose offscreen surface is costly on iPhones): the
+// gradient reaches 30px past the glow's top and left edges and the mask fades it in over 60px there, and to half at
+// the card's right edge, the falloff the former `blur(15px)` gave it. Prefixed properties first, so browsers that
+// support the standard ones use `intersect`.
+const CTA_GLOW_FADES =
+  "linear-gradient(to bottom, transparent, #000 60px), linear-gradient(to right, transparent, #000 60px), linear-gradient(to left, rgb(0 0 0 / 0.5), #000 30px)";
+const CTA_GLOW_MASK = {
+  WebkitMaskImage: CTA_GLOW_FADES,
+  maskImage: CTA_GLOW_FADES,
+  WebkitMaskComposite: "source-in",
+  maskComposite: "intersect",
+} as CSSProperties;
 
 export default function Works({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).works;
@@ -21,7 +35,7 @@ export default function Works({ locale }: { locale: Locale }) {
     whatIDid: t.whatIDid,
   };
   return (
-    <section className="relative">
+    <section className="relative" suppressHydrationWarning>
       <div className="mx-auto max-w-page">
         <h2 className="H1" id="works">
           {t.heading}
@@ -120,9 +134,13 @@ export default function Works({ locale }: { locale: Locale }) {
                     <div className="lt-xs:h-4"></div>
                     <div className="grid items-end pl-10  xs:pl-16 pt-3 ">
                       <div className=" relative isolate ">
-                        {/* blured image */}
-                        {/* <Image */}
-                        <div className="w-full h-50 rd-tl-6 bg-gradient-to-br from-white/20 to-transparent blur-15 translate-y-5 " />
+                        {/* soft light behind the arrow (CTA_GLOW_MASK) */}
+                        <div className="w-full h-50 relative top-5">
+                          <div
+                            className="absolute -top-7.5 -left-7.5 right-0 bottom-0 bg-gradient-to-br from-white/20 to-transparent"
+                            style={CTA_GLOW_MASK}
+                          />
+                        </div>
                         <div className="absolute mt-auto flex justify-end right-5 bottom-5 xs:right-6  xs:bottom-5 ">
                           <div className="aspect-ratio-1/1 rd-full  w-12 h-12 flex justify-center items-center  bg-gradient-to-br from-transparent via-transparent via-30%  hover:to-base3A relative">
                             <GradientBorderOverlay from="from-base6A" via="via-base3A" direction="135deg" />

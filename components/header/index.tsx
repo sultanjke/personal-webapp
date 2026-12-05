@@ -24,7 +24,12 @@ function MobileHeader({ locale }: { locale: Locale }) {
   return (
     <div className="w-full max-w-page mx-auto flex items-center gap-3">
       <HamburgerButton label={getDictionary(locale).nav.openMenu} />
-      <Link href={localeHome(locale)} className="fs-sm fw-300 c-base11 tracking-wider font-display flex items-center">
+      {/* prefetch={false}: it links to the page you're on, so prefetching would only download it again */}
+      <Link
+        href={localeHome(locale)}
+        prefetch={false}
+        className="fs-sm fw-300 c-base11 tracking-wider font-display flex items-center"
+      >
         mecheyev.xyz
       </Link>
       <LanguageSwitcher locale={locale} className="mis-auto" />

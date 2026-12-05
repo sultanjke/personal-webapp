@@ -11,7 +11,7 @@ import { ScrollReveal, ScrollRevealItem } from "@/components/ui/scroll-reveal";
 export default function Education({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).education;
   return (
-    <section className="relative">
+    <section className="relative" suppressHydrationWarning>
       <BluredCircle radius={200} top="20%" left="5%" color="c-purple2" blur="200px" />
 
       <div className="mx-auto max-w-page">
@@ -80,7 +80,14 @@ function EducationItem({
       <div className="pis-2">
         <h3 className="">
           <div className="flex items-center gap-2">
-            {logo && <img src={logo} alt={university} className="w-8 h-8 object-contain bg-white rounded-md" />}
+            {logo && (
+              <img
+                src={logo}
+                alt={university}
+                fetchPriority="low"
+                className="w-8 h-8 object-contain bg-white rounded-md"
+              />
+            )}
             <div className="H5 line-height-0.8 tracking-wide">{university}</div>
             {website && (
               <a

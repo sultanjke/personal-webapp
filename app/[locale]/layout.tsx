@@ -12,6 +12,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/header";
 import SideMenu from "@/components/SideNav";
 import GlobalProvider from "@/components/Provider";
+import { REVEAL_SCRIPT } from "@/components/ui/reveal-script";
 import { getDictionary, isLocale, localeHome, locales, OG_LOCALES, SITE_URL, type Locale } from "@/i18n";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -101,7 +102,8 @@ export default async function RootLayout({ children, params }: { children: React
   if (!isLocale(locale)) notFound();
 
   return (
-    <html className="dark-theme style-scroll-bar" lang={locale}>
+    // suppressHydrationWarning: the reveal script (below) adds the reveal-ready class before React hydrates
+    <html className="dark-theme style-scroll-bar" lang={locale} suppressHydrationWarning>
       <head>
         <script defer data-domain="mecheyev.xyz" src="https://plausible.io/js/script.js"></script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale)) }} />
@@ -118,6 +120,9 @@ export default async function RootLayout({ children, params }: { children: React
             {<SideMenu locale={locale} />}
           </div>
         </GlobalProvider>
+        {/* scroll reveals, the hero's entrance and pausing off-screen animations, before React loads
+            (components/ui/reveal-script.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
       </body>
     </html>
   );

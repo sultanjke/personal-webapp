@@ -2,7 +2,7 @@
 
 import { memo, useCallback, useEffect, useRef } from "react";
 import { cn } from "@/utils/utils";
-import { animate } from "motion/react";
+import { animate, type AnimationPlaybackControls } from "motion/react";
 
 interface GlowingEffectProps {
   blur?: number;
@@ -36,10 +36,25 @@ const GlowingEffect = memo(
     const containerRef = useRef<HTMLDivElement>(null);
     const lastPosition = useRef({ x: 0, y: 0 });
     const animationFrameRef = useRef<number>(0);
+    // Changes to the upstream component, for smoothness (it looks the same): it only measures itself while the
+    // pointer could be near it (`near`: within `proximity` of the screen), it writes --active only when that
+    // changes, and a new turn of the angle replaces the running one instead of piling up on it.
+    const near = useRef(true);
+    const active = useRef(false);
+    const turn = useRef<AnimationPlaybackControls>();
+
+    const setActive = useCallback((element: HTMLElement, isActive: boolean) => {
+      if (active.current === isActive) return;
+      active.current = isActive;
+      element.style.setProperty("--active", isActive ? "1" : "0");
+    }, []);
 
     const handleMove = useCallback(
       (e?: MouseEvent | { x: number; y: number }) => {
-        if (!containerRef.current) return;
+        if (e) {
+          lastPosition.current = { x: e.x, y: e.y };
+        }
+        if (!containerRef.current || !near.current) return;
 
         if (animationFrameRef.current) {
           cancelAnimationFrame(animationFrameRef.current);
@@ -50,19 +65,15 @@ const GlowingEffect = memo(
           if (!element) return;
 
           const { left, top, width, height } = element.getBoundingClientRect();
-          const mouseX = e?.x ?? lastPosition.current.x;
-          const mouseY = e?.y ?? lastPosition.current.y;
-
-          if (e) {
-            lastPosition.current = { x: mouseX, y: mouseY };
-          }
+          const mouseX = lastPosition.current.x;
+          const mouseY = lastPosition.current.y;
 
           const center = [left + width * 0.5, top + height * 0.5];
           const distanceFromCenter = Math.hypot(mouseX - center[0], mouseY - center[1]);
           const inactiveRadius = 0.5 * Math.min(width, height) * inactiveZone;
 
           if (distanceFromCenter < inactiveRadius) {
-            element.style.setProperty("--active", "0");
+            setActive(element, false);
             return;
           }
 
@@ -72,7 +83,7 @@ const GlowingEffect = memo(
             mouseY > top - proximity &&
             mouseY < top + height + proximity;
 
-          element.style.setProperty("--active", isActive ? "1" : "0");
+          setActive(element, isActive);
 
           if (!isActive) return;
 
@@ -82,7 +93,8 @@ const GlowingEffect = memo(
           const angleDiff = ((targetAngle - currentAngle + 180) % 360) - 180;
           const newAngle = currentAngle + angleDiff;
 
-          animate(currentAngle, newAngle, {
+          turn.current?.stop();
+          turn.current = animate(currentAngle, newAngle, {
             duration: movementDuration,
             ease: [0.16, 1, 0.3, 1],
             onUpdate: (value) => {
@@ -91,7 +103,7 @@ const GlowingEffect = memo(
           });
         });
       },
-      [inactiveZone, proximity, movementDuration]
+      [inactiveZone, proximity, movementDuration, setActive]
     );
 
     useEffect(() => {
@@ -105,22 +117,44 @@ const GlowingEffect = memo(
         passive: true,
       });
 
+      // near the screen or not (the pointer is always on it); on the way back, catch up with where the pointer is
+      const element = containerRef.current;
+      const observer =
+        element && typeof IntersectionObserver !== "undefined"
+          ? new IntersectionObserver(
+              (entries) => {
+                const entry = entries[entries.length - 1];
+                near.current = entry.isIntersecting;
+                if (entry.isIntersecting) handleMove();
+                else setActive(element, false);
+              },
+              { rootMargin: `${proximity}px` }
+            )
+          : undefined;
+      if (element) observer?.observe(element);
+
       return () => {
         if (animationFrameRef.current) {
           cancelAnimationFrame(animationFrameRef.current);
         }
+        observer?.disconnect();
+        near.current = true;
         window.removeEventListener("scroll", handleScroll);
         document.body.removeEventListener("pointermove", handlePointerMove);
       };
-    }, [handleMove, disabled]);
+    }, [handleMove, disabled, forceActive, proximity, setActive]);
+
+    useEffect(() => () => turn.current?.stop(), []);
 
     useEffect(() => {
       const element = containerRef.current;
       if (!element) return;
       if (forceActive) {
+        active.current = true;
         element.style.setProperty("--active", "1");
         element.style.setProperty("--start", "0");
       } else if (disabled) {
+        active.current = false;
         element.style.setProperty("--active", "0");
       }
     }, [forceActive, disabled]);

@@ -17,7 +17,7 @@ export default function Experiences({ locale }: { locale: Locale }) {
   const currentRow = currentIndex === -1 ? -1 : Math.floor(currentIndex / 2);
 
   return (
-    <section className="relative">
+    <section className="relative" suppressHydrationWarning>
       <BluredCircle radius={200} top="20%" left="95%" color="c-gold2" blur="200px" />
       <BluredCircle radius={250} top="10rem" left="20%" color="c-sky1 opacity-50" blur="200px" />
 

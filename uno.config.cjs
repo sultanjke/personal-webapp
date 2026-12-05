@@ -26,9 +26,22 @@ const themeAliases = {
       .join('')}}`,
 }
 
+// The transform utilities (translate-*, rotate-*, scale-*, and the bf-i-* icons' scale and nudge) are all written as
+// one transform list that also holds translateZ(), rotateX(), rotateY(), rotateZ() and scaleZ(), zero or not. Safari
+// gives every element with a 3D transform function its own GPU layer, and the content painted over such an element
+// then needs layers too: dozens of layers that, on iPhones, used up the tab's memory until Safari reloaded the page.
+// The site uses no 3D transforms, so the 3D functions are dropped, which renders exactly the same.
+const TRANSFORM_3D_FUNCTIONS = / (?:translateZ|rotateX|rotateY|rotateZ|scaleZ)\(var\(--un-[a-z-]+\)\)/g
+const transformsIn2D = (util) => {
+  for (const entry of util.entries) {
+    if (entry[0] === 'transform' && typeof entry[1] === 'string') entry[1] = entry[1].replace(TRANSFORM_3D_FUNCTIONS, '')
+  }
+}
+
 module.exports = defineConfig({
   rules,
   preflights: [themeAliases],
+  postprocess: [transformsIn2D],
   shortcuts,
   theme: {
     color: {

@@ -1,5 +1,7 @@
 /* JetBrains Mono (https://github.com/JetBrains/JetBrainsMono, SIL Open Font License 1.1: ../OFL.txt).
-   Only the regular weight: it's used for the About Me "Developer" word. Covers Latin and Cyrillic, Kazakh included. */
+   Only the regular weight: it's used for the About Me "Developer" word. Subset to the scripts the site can show with
+   it (Latin, Cyrillic with Kazakh, punctuation, arrows, dingbats such as the footer spinner's ✶), 92 KB to 51 KB,
+   with every layout feature and the hinting kept, so the text renders exactly as with the full font. */
 @font-face {
   font-display: swap;
   font-family: JetBrainsMono;
