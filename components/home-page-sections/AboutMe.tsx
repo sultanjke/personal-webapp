@@ -2,6 +2,8 @@ import Space from "../ui/Space";
 import BluredCircle from "./BluredCircle";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import SITE_TEXT from "@/constants/SITE_TEXT";
+import { SIGNATURE } from "@/constants/SIGNATURE";
+import { Signature } from "@/components/ui/signature";
 
 export default function AboutMe() {
   // the first paragraph is also the page's meta description (app/layout.tsx)
@@ -22,6 +24,9 @@ export default function AboutMe() {
             </ScrollReveal>
           ))}
         </div>
+        <Space size="h-6" />
+        {/* my signature under the text, written in once it's scrolled into view */}
+        <Signature signature={SIGNATURE} color="#ffffff" delay={0.3} inView />
       </div>
     </section>
   );
