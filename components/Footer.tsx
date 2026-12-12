@@ -1,6 +1,6 @@
 import { SocialIcons } from "./ui/social-icons";
 import { ClaudeThinking } from "./home-page-sections/ClaudeThinking";
-import { getDictionary, type Locale } from "@/i18n";
+import SITE_TEXT from "@/constants/SITE_TEXT";
 
 const footerSocials = [
   {
@@ -55,8 +55,7 @@ const footerSocials = [
   },
 ];
 
-const Footer = ({ locale }: { locale: Locale }) => {
-  const t = getDictionary(locale);
+const Footer = () => {
   return (
     <>
       <div className="h-20"></div>
@@ -68,13 +67,8 @@ const Footer = ({ locale }: { locale: Locale }) => {
         <div className="max-w-page mx-auto">
           <div className="b-t-1 b-base4 mt-4 pt-8 pb-8 text-sm">
             <div className="flex items-center justify-between gap-4 text-left">
-              {/* English: an easter egg, Claude Code's thinking line cycling through its thinking words; the other
-                  languages show the copyright instead */}
-              {t.footer.thinking ? (
-                <ClaudeThinking phrase={t.footer.thinking} className="grow min-w-0 text-sm" />
-              ) : (
-                <span className="text-xs text-zinc-500">{t.footer.copyright}</span>
-              )}
+              {/* an easter egg: Claude Code's thinking line, cycling through its thinking words */}
+              <ClaudeThinking phrase={SITE_TEXT.footer.thinking} className="grow min-w-0 text-sm" />
               <div className="flex justify-end">
                 <SocialIcons socials={footerSocials} size="sm" />
               </div>

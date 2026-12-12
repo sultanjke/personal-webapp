@@ -3,21 +3,21 @@ import { Fragment } from "react";
 import Space from "../ui/Space";
 import { gradientMask } from "../ui/GradientMask";
 import MouseCursor from "./MouseCursor";
-import { getDictionary, type HeroWord, type Locale } from "@/i18n";
+import SITE_TEXT, { type HeroWord } from "@/constants/SITE_TEXT";
 import { BlurRevealWord, BlurRevealWords } from "@/components/ui/blur-reveal-words";
 
-type HeroText = ReturnType<typeof getDictionary>["hero"];
+type HeroText = (typeof SITE_TEXT)["hero"];
 
-export default function Hero({ locale }: { locale: Locale }) {
+export default function Hero() {
   return (
     <div className="">
-      <DesktopHero locale={locale} />
+      <DesktopHero />
     </div>
   );
 }
 
-function DesktopHero({ locale }: { locale: Locale }) {
-  const t = getDictionary(locale).hero;
+function DesktopHero() {
+  const t = SITE_TEXT.hero;
   return (
     <section className="relative " suppressHydrationWarning>
       <div className="absolute top-2 left-50% -translate-x-50% w-full overflow-clip select-none pointer-events-none">
@@ -32,7 +32,7 @@ function DesktopHero({ locale }: { locale: Locale }) {
           <Space size="h-6 sm:h-20" />
           <Greeting text={t.greeting} />
           <Space size="h-6 md:h-20" />
-          <HeroSentence t={t} locale={locale} />
+          <HeroSentence t={t} />
         </div>
       </div>
     </section>
@@ -49,10 +49,10 @@ function Greeting({ text }: { text: string }) {
   );
 }
 
-// The sentence is a set of individually styled words, laid out in the language's word order
-// (`order` in the dictionaries). Each group of words stays on one line. On load the words blur up into place one
+// The sentence is a set of individually styled words, laid out in word order
+// (`hero.order` in constants/SITE_TEXT.ts). Each group of words stays on one line. On load the words blur up into place one
 // after another, in that order (BlurReveal's effect, a word at a time so each keeps its styling).
-function HeroSentence({ t, locale }: { t: HeroText; locale: Locale }) {
+function HeroSentence({ t }: { t: HeroText }) {
   const lastWord = t.order[t.order.length - 1].at(-1);
   const turn = Object.fromEntries(t.order.flat().map((word, i) => [word, i])) as Record<HeroWord, number>;
   const words: Record<HeroWord, JSX.Element> = {
@@ -60,7 +60,7 @@ function HeroSentence({ t, locale }: { t: HeroText; locale: Locale }) {
     design: <DesignWord text={t.design} />,
     and: <AndWord text={t.and} />,
     develop: <DevelopeWord {...t.develop} />,
-    // ends the sentence on its own line in English; mid-sentence (Kazakh) it flows with the other words
+    // ends the sentence on its own line; mid-sentence it would flow with the other words
     webApps: <WebApplicationsWord full={t.webApps} short={t.webAppsShort} inline={lastWord !== "webApps"} />,
   };
   return (
@@ -79,7 +79,7 @@ function HeroSentence({ t, locale }: { t: HeroText; locale: Locale }) {
         speedReveal={0.2}
         className={`
          lt-md:grid justify-start justify-items-start items-start content-center
-         font-display ${locale === "en" ? "fs-5xl" : "fs-4xl"} sm:fs-6xl
+         font-display fs-5xl sm:fs-6xl
          md:text-center
          `}
       >

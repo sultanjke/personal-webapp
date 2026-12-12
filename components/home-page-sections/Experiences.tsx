@@ -1,5 +1,5 @@
 import { getExperiences, type Experience } from "@/constants/EXPERIENCES_DATA";
-import { getDictionary, type Dictionary, type Locale } from "@/i18n";
+import SITE_TEXT from "@/constants/SITE_TEXT";
 import Space from "../ui/Space";
 import BluredCircle from "./BluredCircle";
 import Icon from "../ui/Icon";
@@ -9,9 +9,9 @@ import SkillChips from "../ui/SkillChips";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
-export default function Experiences({ locale }: { locale: Locale }) {
-  const t = getDictionary(locale).experience;
-  const experiences = getExperiences(locale);
+export default function Experiences() {
+  const t = SITE_TEXT.experience;
+  const experiences = getExperiences();
   // the role still in progress (no end date) gets a framed "Current position" box
   const currentIndex = experiences.findIndex((item) => item.current);
   const currentRow = currentIndex === -1 ? -1 : Math.floor(currentIndex / 2);
@@ -65,7 +65,7 @@ function ExperienceCard({
   besideCurrent,
   t,
   revealDelay,
-}: Experience & { row: string; besideCurrent: boolean; t: Dictionary["experience"]; revealDelay: number }) {
+}: Experience & { row: string; besideCurrent: boolean; t: (typeof SITE_TEXT)["experience"]; revealDelay: number }) {
   const details = [
     location && { icon: "bf-i-ph-map-pin", text: location },
     format && { icon: "bf-i-ph-monitor", text: t.formats[format] },

@@ -57,7 +57,7 @@ export default function ExpandableCard({
   group?: string;
   /** height of the details left showing (faded out) while collapsed, e.g. "2rem"; none by default */
   peek?: string;
-  /** the toggle's accessible name follows "<name>: " with these, in the page's language */
+  /** the toggle's accessible name follows "<name>: " with these */
   toggleLabels?: { show: string; hide: string };
   className?: string;
   children: ReactNode;

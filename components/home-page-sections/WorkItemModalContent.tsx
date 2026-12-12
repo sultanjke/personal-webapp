@@ -4,7 +4,7 @@ import { StaticImageData } from "next/image";
 
 type Category = "UI Design" | "Front End" | "Back End";
 
-/** the modal's texts in the page's language (works.* in the dictionaries) */
+/** the modal's texts (works.* in constants/SITE_TEXT.ts) */
 export type WorkLabels = {
   openDetails: string;
   liveWebsite: string;
@@ -139,4 +139,3 @@ function Tools({ tools, heading }: { tools: string[]; heading: string }) {
     </div>
   );
 }
-

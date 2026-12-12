@@ -5,21 +5,21 @@ import MobileOnly from "./ui/MobileOnly";
 import Button from "./ui/button";
 import Icon from "@/components/ui/Icon";
 import { useGlobalContex } from "./Provider";
-import { getDictionary, localeHome, type Locale } from "@/i18n";
+import SITE_TEXT from "@/constants/SITE_TEXT";
 
 const NavContext = createContext<{ isCollapsed: boolean; setIsCollapsed: (v: boolean) => void }>({
   isCollapsed: false,
   setIsCollapsed: () => {},
 });
 
-export default function SideMenu({ locale }: { locale: Locale }) {
+export default function SideMenu() {
   const { isSideMenuOpen } = useGlobalContex();
   return (
     <>
-      <MobileSideMenuOverlay label={getDictionary(locale).nav.closeMenu} />
+      <MobileSideMenuOverlay label={SITE_TEXT.nav.closeMenu} />
       <MobileOnly>
         <div className={` aside w-sidebar bg-gray2 z-30 h-full  ${isSideMenuOpen && "drawer-open"}`}>
-          <SideNav locale={locale} className={`text-sm  shd-titned-3  h-full `} />
+          <SideNav className={`text-sm  shd-titned-3  h-full `} />
         </div>
       </MobileOnly>
     </>
@@ -42,7 +42,7 @@ const MobileSideMenuOverlay = ({ label }: { label: string }) => {
   );
 };
 
-function SideNav({ locale, className }: { locale: Locale; className: string }) {
+function SideNav({ className }: { className: string }) {
   const { isSideMenuOpen, setIsSideMenuOpen } = useGlobalContex();
   const [isCollapsed, _setIsCollapsed] = useState(false);
 
@@ -60,7 +60,7 @@ function SideNav({ locale, className }: { locale: Locale; className: string }) {
               variation="text"
               className="!rd-full"
               iconButton
-              aria-label={getDictionary(locale).nav.closeMenu}
+              aria-label={SITE_TEXT.nav.closeMenu}
               onClick={() => {
                 setIsSideMenuOpen(false);
               }}
@@ -70,7 +70,7 @@ function SideNav({ locale, className }: { locale: Locale; className: string }) {
           </div>
         </MobileOnly>
         <div className="p-4 flex flex-col gap-6 sm:gap-3 text-lg  ">
-          <PublicWebsiteNav locale={locale} setIsSideMenuOpen={setIsSideMenuOpen} />
+          <PublicWebsiteNav setIsSideMenuOpen={setIsSideMenuOpen} />
         </div>
       </nav>
     </NavContext.Provider>
@@ -86,14 +86,14 @@ function NavLink({ href, className, children, onClick }) {
   );
 }
 
-function PublicWebsiteNav({ locale, setIsSideMenuOpen }) {
-  const t = getDictionary(locale).nav;
+function PublicWebsiteNav({ setIsSideMenuOpen }) {
+  const t = SITE_TEXT.nav;
   return (
     <>
       <div className="h-2"></div>
 
       <NavLink
-        href={localeHome(locale)}
+        href="/"
         className="hover:c-base11"
         onClick={() => {
           setIsSideMenuOpen(false);

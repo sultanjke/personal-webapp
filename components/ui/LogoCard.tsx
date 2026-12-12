@@ -193,7 +193,7 @@ export default function LogoCard({
   expandable?: boolean;
   /** expandable cards with the same group (inside an ExpandableGroup) open and close together */
   expandGroup?: string;
-  /** expandable cards: the toggle's accessible name, in the page's language (see ExpandableCard) */
+  /** expandable cards: the toggle's accessible name (see ExpandableCard) */
   toggleLabels?: { show: string; hide: string };
   /** modal body, or the expandable card's details */
   children: ReactNode;

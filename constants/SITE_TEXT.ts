@@ -1,12 +1,9 @@
-// UI texts of the site in English. ru.ts and kk.ts must have exactly the same shape (typed as Dictionary).
-// Portfolio content (works, experiences, education) is translated in constants/*_DATA.ts instead.
+// The site's UI texts. Portfolio content (works, experiences, education) lives in constants/*_DATA.ts instead.
 
 /** the words of the hero sentence, which each have their own styling (components/home-page-sections/Hero.tsx) */
 export type HeroWord = "i" | "design" | "and" | "develop" | "webApps";
 
-const en = {
-  /** the site's name in visible text (metadata keeps "Sultan Mecheyev" in every language) */
-  name: "Sultan Mecheyev",
+const SITE_TEXT = {
   nav: {
     works: "Works",
     tools: "Tools",
@@ -14,7 +11,6 @@ const en = {
     contactMe: "Contact Me",
     openMenu: "Open Menu",
     closeMenu: "Close Menu",
-    language: "Language",
   },
   hero: {
     greeting: "Hello. I'm Sultan.",
@@ -70,10 +66,8 @@ const en = {
     paragraphs: [
       "A 20-year-old, rapidly developing software engineer, focused on creating innovative solutions. My skills include a wide range of programming languages, experience developing client-server and web applications, and working effectively in a team.",
       "I help businesses create user experiences that give them a competitive edge",
-      // {developer} and {designer} are replaced by `roles`, animated when the paragraph scrolls into view
-      "and over the past few years, I've worked with various teams as both a {developer} and {designer}.",
+      "and over the past few years, I've worked with various teams as both a Developer and Designer.",
     ],
-    roles: { developer: "Developer", designer: "Designer" },
   },
   contact: {
     heading: "Contact Me",
@@ -83,31 +77,9 @@ const en = {
     emailMe: "Email Me",
   },
   footer: {
-    /** shown as Claude Code's thinking line (ClaudeThinking.tsx), cycling through its words; English only: the
-     *  other languages leave it empty, and their footer shows `copyright` instead */
+    /** shown as Claude Code's thinking line (ClaudeThinking.tsx), cycling through its words */
     thinking: "Seasoning...",
-    /** shown when there's no thinking line; empty in English, which has the thinking line */
-    copyright: "",
-  },
-  dates: {
-    present: "Present",
-    months: [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December",
-    ],
-    monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   },
 };
 
-export type Dictionary = typeof en;
-export default en;
+export default SITE_TEXT;

@@ -10,7 +10,7 @@ import { RevealGroup, ScrollReveal } from "@/components/ui/scroll-reveal";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import { PostgreSQL } from "developer-icons";
-import { getDictionary, type Locale } from "@/i18n";
+import SITE_TEXT from "@/constants/SITE_TEXT";
 
 function generateGlowGradient(color: string) {
   return `radial-gradient(circle, ${color} 10%, transparent 20%),
@@ -27,8 +27,8 @@ function generateGlowGradient(color: string) {
   )`;
 }
 
-export default function Tools({ locale }: { locale: Locale }) {
-  const t = getDictionary(locale).tools;
+export default function Tools() {
+  const t = SITE_TEXT.tools;
   const [glowingCategory, setGlowingCategory] = useState<"favorite" | "most-used" | "painful" | null>(null);
   const [isToolitip1Open, setIsTooltip1Open] = useState<boolean>(false);
   const [isToolitip2Open, setIsTooltip2Open] = useState<boolean>(false);

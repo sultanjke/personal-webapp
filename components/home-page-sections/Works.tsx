@@ -2,7 +2,7 @@ import Icon from "@/components/ui/Icon";
 import Space from "../ui/Space";
 import WorkItem from "./WorkItem";
 import { getWork } from "@/constants/WORKS_DATA";
-import { getDictionary, type Locale } from "@/i18n";
+import SITE_TEXT from "@/constants/SITE_TEXT";
 import { CardContainer } from "./WorkItemCard";
 import GradientBorderOverlay from "../ui/GradientBorderOverlay";
 import { ScrollRevealItem } from "@/components/ui/scroll-reveal";
@@ -24,8 +24,8 @@ const CTA_GLOW_MASK = {
   maskComposite: "intersect",
 } as CSSProperties;
 
-export default function Works({ locale }: { locale: Locale }) {
-  const t = getDictionary(locale).works;
+export default function Works() {
+  const t = SITE_TEXT.works;
   // the work modal's texts
   const labels = {
     openDetails: t.openDetails,
@@ -43,7 +43,7 @@ export default function Works({ locale }: { locale: Locale }) {
         <Space size="h-8" />
         <ul className="grid gap-4 !lt-xs:grid-cols-1 " style={{ gridTemplateColumns: "3fr 2fr" }}>
           <WorkItem
-            {...getWork(locale, "shanyraq")}
+            {...getWork("shanyraq")}
             labels={labels}
             gridRow="xs:g-row-1/4"
             gridColumn="xs:g-col-1/2"
@@ -53,7 +53,7 @@ export default function Works({ locale }: { locale: Locale }) {
             linkToProject="https://shanyraq.tech/"
           />
           <WorkItem
-            {...getWork(locale, "washly")}
+            {...getWork("washly")}
             labels={labels}
             gridRow="xs:g-row-3/5"
             gridColumn="xs:g-col-2/3"
@@ -64,7 +64,7 @@ export default function Works({ locale }: { locale: Locale }) {
             linkToProject="https://washly-landing.vercel.app/"
           />
           <WorkItem
-            {...getWork(locale, "stockify")}
+            {...getWork("stockify")}
             labels={labels}
             gridRow="xs:g-row-1/3"
             gridColumn="xs:g-col-2/3"
@@ -75,7 +75,7 @@ export default function Works({ locale }: { locale: Locale }) {
             linkToProject="https://stockify-client.onrender.com/"
           />
           <WorkItem
-            {...getWork(locale, "apecpetrotechnic")}
+            {...getWork("apecpetrotechnic")}
             labels={labels}
             gridRow="xs:g-row-4/6"
             gridColumn="xs:g-col-1/2"
@@ -84,7 +84,7 @@ export default function Works({ locale }: { locale: Locale }) {
             borderGradeintFrom="from-[#0F6E52]/90"
           />
           <WorkItem
-            {...getWork(locale, "kbc")}
+            {...getWork("kbc")}
             labels={labels}
             // its screenshot is tall (2:3) and would stretch the card; capped so the card is exactly as tall as
             // Shanyraq, the other three-row card (595px: about 95px of title and padding + 500px of screenshot)
@@ -96,7 +96,7 @@ export default function Works({ locale }: { locale: Locale }) {
             borderGradeintFrom="from-[#462D45]/90"
           />
           <WorkItem
-            {...getWork(locale, "mecheyevs")}
+            {...getWork("mecheyevs")}
             labels={labels}
             gridRow="xs:g-row-5/7"
             gridColumn="xs:g-col-2/3"

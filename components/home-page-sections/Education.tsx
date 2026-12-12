@@ -1,5 +1,5 @@
 import { getEducation } from "@/constants/EDUCATION_DATA";
-import { getDictionary, type Locale } from "@/i18n";
+import SITE_TEXT from "@/constants/SITE_TEXT";
 import Icon from "../ui/Icon";
 import DesktopOnly from "../ui/DesktopOnly";
 import GradientMask from "../ui/GradientMask";
@@ -8,8 +8,8 @@ import Space from "../ui/Space";
 import BluredCircle from "./BluredCircle";
 import { ScrollReveal, ScrollRevealItem } from "@/components/ui/scroll-reveal";
 
-export default function Education({ locale }: { locale: Locale }) {
-  const t = getDictionary(locale).education;
+export default function Education() {
+  const t = SITE_TEXT.education;
   return (
     <section className="relative" suppressHydrationWarning>
       <BluredCircle radius={200} top="20%" left="5%" color="c-purple2" blur="200px" />
@@ -32,16 +32,8 @@ export default function Education({ locale }: { locale: Locale }) {
           >
             <div className="w-2px b-base5A b-dashed b-l-2 h-full"></div>
           </GradientMask>
-          <EducationItem
-            {...getEducation(locale, "kbtu")}
-            visitWebsite={t.visitWebsite}
-            revealDelay={0}
-          ></EducationItem>
-          <EducationItem
-            {...getEducation(locale, "apec")}
-            visitWebsite={t.visitWebsite}
-            revealDelay={0.12}
-          ></EducationItem>
+          <EducationItem {...getEducation("kbtu")} visitWebsite={t.visitWebsite} revealDelay={0}></EducationItem>
+          <EducationItem {...getEducation("apec")} visitWebsite={t.visitWebsite} revealDelay={0.12}></EducationItem>
         </ul>
       </div>
     </section>

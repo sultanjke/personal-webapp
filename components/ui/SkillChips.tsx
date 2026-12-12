@@ -12,7 +12,7 @@ export default function SkillChips({
 }: {
   skills?: string[];
   variant?: keyof typeof CHIP_STYLES;
-  /** the list's accessible name, in the page's language */
+  /** the list's accessible name */
   label?: string;
   className?: string;
 }) {

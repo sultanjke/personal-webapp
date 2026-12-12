@@ -21,6 +21,12 @@ const nextConfig = {
         destination: "https://www.mecheyev.xyz/:path*",
         permanent: true,
       },
+      // the site used to have Russian and Kazakh versions (and /en for English): old links land on the home page
+      {
+        source: "/:lang(en|ru|kk)",
+        destination: "/",
+        permanent: true,
+      },
     ];
   },
 };

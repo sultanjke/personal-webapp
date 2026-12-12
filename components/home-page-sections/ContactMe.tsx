@@ -9,7 +9,7 @@ import GradientBorderOverlay from "../ui/GradientBorderOverlay";
 import { Magnetic } from "@/components/ui/magnetic";
 import { getCalApi } from "@calcom/embed-react";
 import { useEffect, useRef } from "react";
-import { getDictionary, type Locale } from "@/i18n";
+import SITE_TEXT from "@/constants/SITE_TEXT";
 
 // "Schedule a call" opens Cal.com's booking modal. Its script (app.cal.com/embed/embed.js) loads only once it may
 // be needed, not with the page: when Contact comes within 1000px of the screen, or the button is pointed at,
@@ -26,8 +26,8 @@ function openCal() {
   loadCal().then((cal) => cal("modal", { calLink: "mecheyev/30min", config: { layout: "month_view" } }));
 }
 
-export default function ContactMe({ locale }: { locale: Locale }) {
-  const t = getDictionary(locale).contact;
+export default function ContactMe() {
+  const t = SITE_TEXT.contact;
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const section = ref.current;
